@@ -1,0 +1,20 @@
+/* An image-led presentation within the current portfolio's visual system. */
+.story-content{padding-bottom:24px}
+.story-heading{display:block;padding-top:36px;padding-bottom:28px}
+.story-heading .detail-meta{margin-bottom:12px}
+.story-heading #project-title{margin-bottom:12px}
+.story-visit{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;font-size:13px;text-decoration:none;color:var(--ink)}
+.story-visit .ui-icon{width:16px;height:16px;transition:transform var(--flow-shift) var(--flow-ease)}
+.story-visit:hover{text-decoration:underline;text-underline-offset:5px}
+.story-visit:hover .ui-icon{transform:translate(2px,-2px)}
+.story-media{margin:0}
+.story-section{margin:0 0 36px}
+.story-media .identity-grid figure:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}
+.story-media .story-website-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.story-media .story-website-grid img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+@media(max-width:600px){
+ .story-heading{padding-top:28px;padding-bottom:20px}
+ .story-media .story-website-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .story-media .story-website-grid figure:last-child{grid-column:1/-1;width:calc((100% - 10px)/2);justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){.story-visit .ui-icon{transition:none}}
