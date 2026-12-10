@@ -432,6 +432,222 @@ const projects = [
     "role": "Full brand identity."
   },
   {
+    "id": "web-poston",
+    "name": "Poston",
+    "category": "Web",
+    "description": "Social planner",
+    "tagline": "A Mac workspace for planning posts, managing channels and following what connects.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://leolunelove.github.io/poston/",
+    "media": [
+      {
+        "src": "assets/web/poston.webp",
+        "caption": "Poston website",
+        "alt": "Poston — social planner website."
+      }
+    ]
+  },
+  {
+    "id": "web-pasteboard",
+    "name": "Pasteboard",
+    "category": "Web",
+    "description": "Visual workspace",
+    "tagline": "An infinite worktable for images, notes, colours and ideas on your Mac.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://leolunelove.github.io/pasteboard/",
+    "media": [
+      {
+        "src": "assets/web/pasteboard.webp",
+        "caption": "Pasteboard website",
+        "alt": "Pasteboard — visual workspace website."
+      }
+    ]
+  },
+  {
+    "id": "web-rockside",
+    "name": "Rockside",
+    "category": "Web",
+    "description": "Talent agency",
+    "tagline": "A home for models, actors and creators in Gibraltar, with opportunities beyond the Rock.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://rockside.world/",
+    "media": [
+      {
+        "src": "assets/web/rockside.webp",
+        "caption": "Rockside website",
+        "alt": "Rockside — talent agency website."
+      }
+    ]
+  },
+  {
+    "id": "web-brandbun",
+    "name": "Brandbun",
+    "category": "Web",
+    "description": "Brand guides",
+    "tagline": "Logos, colours, typography and files, together in one simple brand guide.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://brandbun.ink/",
+    "media": [
+      {
+        "src": "assets/web/brandbun.webp",
+        "caption": "Brandbun website",
+        "alt": "Brandbun — brand guides website."
+      }
+    ]
+  },
+  {
+    "id": "web-monkey4media",
+    "name": "Monkey4Media",
+    "category": "Web",
+    "description": "Film showcase",
+    "tagline": "An independent home for original films and the people behind them.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://www.monkey4media.com/",
+    "media": [
+      {
+        "src": "assets/web/monkey4media.webp",
+        "caption": "Monkey4Media website",
+        "alt": "Monkey4Media — film showcase website."
+      }
+    ]
+  },
+  {
+    "id": "web-rewindtv",
+    "name": "RewindTV",
+    "category": "Web",
+    "description": "Online television",
+    "tagline": "Drop into live channels, rediscover old favourites and find something good to watch.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://tv.leolune.fun/",
+    "media": [
+      {
+        "src": "assets/web/rewindtv.webp",
+        "caption": "RewindTV website",
+        "alt": "RewindTV — online television website."
+      }
+    ]
+  },
+  {
+    "id": "web-fallingblocks",
+    "name": "FallingBlocks",
+    "category": "Web",
+    "description": "Block puzzle",
+    "tagline": "Stack blocks and clear lines in endless play or a 40-line sprint.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://fallingblocks.vip/",
+    "media": [
+      {
+        "src": "assets/web/fallingblocks.webp",
+        "caption": "FallingBlocks website",
+        "alt": "FallingBlocks — block puzzle website."
+      }
+    ]
+  },
+  {
+    "id": "web-steamachieve",
+    "name": "SteamAchieve",
+    "category": "Web",
+    "description": "Achievement tracker",
+    "tagline": "Keep track of your Steam library, achievements and your next 100%.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://steam.leolune.fun/",
+    "media": [
+      {
+        "src": "assets/web/steamachieve.webp",
+        "caption": "SteamAchieve website",
+        "alt": "SteamAchieve — achievement tracker website."
+      }
+    ]
+  },
+  {
+    "id": "web-littleboard",
+    "name": "Littleboard",
+    "category": "Web",
+    "description": "Shared task board",
+    "tagline": "A calm place for what’s next, on your own or shared with someone.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://littleboard.cc/",
+    "media": [
+      {
+        "src": "assets/web/littleboard.webp",
+        "caption": "Littleboard website",
+        "alt": "Littleboard — shared task board website."
+      }
+    ]
+  },
+  {
+    "id": "web-pocketcompress",
+    "name": "PocketCompress",
+    "category": "Web",
+    "description": "Image tool",
+    "tagline": "Compress PNGs or convert images, with all processing kept in your browser.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://pocketcompress.leolune.fun/",
+    "media": [
+      {
+        "src": "assets/web/pocketcompress.webp",
+        "caption": "PocketCompress website",
+        "alt": "PocketCompress — image tool website."
+      }
+    ]
+  },
+  {
+    "id": "web-tether",
+    "name": "Tether",
+    "category": "Web",
+    "description": "Voice space",
+    "tagline": "One shared voice space for two people. Listen, reply and pass it across.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://leolunelove.github.io/Tether/",
+    "media": [
+      {
+        "src": "assets/web/tether.webp",
+        "caption": "Tether interface",
+        "alt": "Tether welcome screen with options to start a space, join an invitation or try a sample."
+      }
+    ]
+  },
+  {
+    "id": "web-memos",
+    "name": "Memos",
+    "category": "Web",
+    "description": "Voice recorder",
+    "tagline": "A little recorder for thoughts, melodies and reminders, saved in your browser.",
+    "detail": "",
+    "symbol": "↗",
+    "bg": "#e8e7e2",
+    "url": "https://leolunelove.github.io/memos/",
+    "media": [
+      {
+        "src": "assets/web/memos.webp",
+        "caption": "Memos website",
+        "alt": "Memos — voice recorder website."
+      }
+    ]
+  },
+  {
     "id": "web-gibjack",
     "name": "Gibjack",
     "category": "Web",
