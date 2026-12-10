@@ -600,6 +600,573 @@ const projects = [
     "media": []
   },
   {
+    "id": "art-borderlands-3-moze",
+    "name": "Borderlands 3 Moze",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/borderlands-3-moze-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/borderlands-3-moze.png",
+        "preview": "assets/artwork/borderlands-3-moze-preview.webp",
+        "caption": "Borderlands 3 Moze",
+        "alt": "Borderlands 3 Moze"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-healthy-people",
+    "name": "Healthy People",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/healthy-people-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/healthy-people.png",
+        "preview": "assets/artwork/healthy-people-preview.webp",
+        "caption": "Healthy People",
+        "alt": "Healthy People"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-bite-of-distress",
+    "name": "Bite Of Distress",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/bite-of-distress-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/bite-of-distress.png",
+        "preview": "assets/artwork/bite-of-distress-preview.webp",
+        "caption": "Bite Of Distress",
+        "alt": "Bite Of Distress"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-so-soon",
+    "name": "So Soon",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/so-soon-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/so-soon.png",
+        "preview": "assets/artwork/so-soon-preview.webp",
+        "caption": "So Soon",
+        "alt": "So Soon"
+      }
+    ],
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "id": "art-made-home",
+    "name": "Made Home",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/made-home-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/made-home.png",
+        "preview": "assets/artwork/made-home-preview.webp",
+        "caption": "Made Home",
+        "alt": "Made Home"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-wow-ethan",
+    "name": "Great Moves. Keep It Up.",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/wow-ethan-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/wow-ethan.png",
+        "preview": "assets/artwork/wow-ethan-preview.webp",
+        "caption": "Great Moves. Keep It Up.",
+        "alt": "Great Moves. Keep It Up."
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-moody",
+    "name": "Moody",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/moody-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/moody.png",
+        "preview": "assets/artwork/moody-preview.webp",
+        "caption": "Moody",
+        "alt": "Moody"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-i-hope-this-email-finds-you-well",
+    "name": "I Hope This Email Finds You Well",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/i-hope-this-email-finds-you-well-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/i-hope-this-email-finds-you-well.png",
+        "preview": "assets/artwork/i-hope-this-email-finds-you-well-preview.webp",
+        "caption": "I Hope This Email Finds You Well",
+        "alt": "I Hope This Email Finds You Well"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-scary-nights",
+    "name": "Scary Nights",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/scary-nights-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/scary-nights.png",
+        "preview": "assets/artwork/scary-nights-preview.webp",
+        "caption": "Scary Nights",
+        "alt": "Scary Nights"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-as-written",
+    "name": "As Written",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/as-written-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/as-written.png",
+        "preview": "assets/artwork/as-written-preview.webp",
+        "caption": "As Written",
+        "alt": "As Written"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-im-half-crazy",
+    "name": "I’m Half Crazy",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/im-half-crazy-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/im-half-crazy.png",
+        "preview": "assets/artwork/im-half-crazy-preview.webp",
+        "caption": "I’m Half Crazy",
+        "alt": "I’m Half Crazy"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-i-want-to-beat-somebody-up",
+    "name": "I Want To Beat Somebody Up",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/i-want-to-beat-somebody-up-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/i-want-to-beat-somebody-up.png",
+        "preview": "assets/artwork/i-want-to-beat-somebody-up-preview.webp",
+        "caption": "I Want To Beat Somebody Up",
+        "alt": "I Want To Beat Somebody Up"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-xtcy",
+    "name": "XTCY",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/xtcy-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/xtcy.png",
+        "preview": "assets/artwork/xtcy-preview.webp",
+        "caption": "XTCY",
+        "alt": "XTCY"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-slide-might",
+    "name": "Slide Might",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/slide-might-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/slide-might.png",
+        "preview": "assets/artwork/slide-might-preview.webp",
+        "caption": "Slide Might",
+        "alt": "Slide Might"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-for-the-hoodie",
+    "name": "For The Hoodie",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/for-the-hoodie-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/for-the-hoodie.png",
+        "preview": "assets/artwork/for-the-hoodie-preview.webp",
+        "caption": "For The Hoodie",
+        "alt": "For The Hoodie"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-cry-for-you",
+    "name": "Cry For You",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/cry-for-you-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/cry-for-you.png",
+        "preview": "assets/artwork/cry-for-you-preview.webp",
+        "caption": "Cry For You",
+        "alt": "Cry For You"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-why",
+    "name": "Why",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/why-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/why.png",
+        "preview": "assets/artwork/why-preview.webp",
+        "caption": "Why",
+        "alt": "Why"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-high-and-lows",
+    "name": "High And Lows",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/high-and-lows-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/high-and-lows.png",
+        "preview": "assets/artwork/high-and-lows-preview.webp",
+        "caption": "High And Lows",
+        "alt": "High And Lows"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-selfie",
+    "name": "Selfie",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/selfie-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/selfie.png",
+        "preview": "assets/artwork/selfie-preview.webp",
+        "caption": "Selfie",
+        "alt": "Selfie"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-who-made-you-king",
+    "name": "Who Made You King",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/who-made-you-king-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/who-made-you-king.png",
+        "preview": "assets/artwork/who-made-you-king-preview.webp",
+        "caption": "Who Made You King",
+        "alt": "Who Made You King"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-famous",
+    "name": "Famous",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/famous-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/famous.png",
+        "preview": "assets/artwork/famous-preview.webp",
+        "caption": "Famous",
+        "alt": "Famous"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-smoking-crack-is-bad",
+    "name": "Smoking Crack Is Bad",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/smoking-crack-is-bad-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/smoking-crack-is-bad.png",
+        "preview": "assets/artwork/smoking-crack-is-bad-preview.webp",
+        "caption": "Smoking Crack Is Bad",
+        "alt": "Smoking Crack Is Bad"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-sensory",
+    "name": "Sensory",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/sensory-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/sensory.png",
+        "preview": "assets/artwork/sensory-preview.webp",
+        "caption": "Sensory",
+        "alt": "Sensory"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-fingertips-1",
+    "name": "Fingertips",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/fingertips-1-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/fingertips-1.png",
+        "preview": "assets/artwork/fingertips-1-preview.webp",
+        "caption": "Fingertips",
+        "alt": "Fingertips"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-blue-sky-drifting-by",
+    "name": "Blue Sky Drifting By",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/blue-sky-drifting-by-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/blue-sky-drifting-by.png",
+        "preview": "assets/artwork/blue-sky-drifting-by-preview.webp",
+        "caption": "Blue Sky Drifting By",
+        "alt": "Blue Sky Drifting By"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-oddly-specific",
+    "name": "Oddly Specific",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/oddly-specific-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/oddly-specific.png",
+        "preview": "assets/artwork/oddly-specific-preview.webp",
+        "caption": "Oddly Specific",
+        "alt": "Oddly Specific"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "id": "art-hothat",
+    "name": "Hot Hat",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/hothat-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/hothat.png",
+        "preview": "assets/artwork/hothat-preview.webp",
+        "caption": "Hot Hat",
+        "alt": "Hot Hat"
+      }
+    ],
+    "width": 1080,
+    "height": 1440
+  },
+  {
     "id": "art-fear",
     "name": "Fear",
     "category": "Artwork",
