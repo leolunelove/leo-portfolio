@@ -39,6 +39,13 @@ async function flowClose(node,after){
  }
 }
 const visibleProjects=projects.filter(project=>!project.hidden);
+// Shuffle artwork once per page load; search and lightbox navigation share this order.
+const artworkSlots=visibleProjects.flatMap((project,index)=>project.category==='Artwork'?[index]:[]);
+for(let i=artworkSlots.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1));
+ const a=artworkSlots[i],b=artworkSlots[j];
+ [visibleProjects[a],visibleProjects[b]]=[visibleProjects[b],visibleProjects[a]];
+}
 const groups=['Branding','Web','Artwork','Media'].map(name=>({name,tone:'#faf9f6'}));
 const collection=document.querySelector('#collection'),dialog=document.querySelector('#project-dialog'),surface=document.querySelector('#project-surface');
 let navigationRevision=0;
