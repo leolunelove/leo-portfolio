@@ -92,7 +92,7 @@ function prepareImages(root){
  });
 }
 
-function render(category=selectedCategory){const swapping=category!==selectedCategory;++revealGeneration;revealObserver?.disconnect();selectedCategory=category;searchInput.placeholder=searchLabels[category];searchClear.hidden=!searchInput.value.length;collection.setAttribute('aria-label',category+' projects');const query=searchInput.value.trim().toLowerCase();const shown=visibleProjects.filter(p=>p.category===category&&`${p.name} ${p.description}`.toLowerCase().includes(query));collection.className='collection layout-'+category.toLowerCase();collection.innerHTML=category==='Media'?mediaLibrary(shown):category==='Web'?webLibrary(shown):shown.map(p=>`<button class="item" data-project="${p.id}" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(p.name)}"><span class="thumb" style="--icon-bg:${p.bg}">${icon(p)}</span><span class="item-copy"><span class="item-name">${escapeHTML(p.name)}</span><span class="item-desc">${escapeHTML(p.description)}</span></span><svg class="chevron" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 7 7-7 7"/></svg></button>`).join('');if(!shown.length)collection.innerHTML=`<div class="empty"><strong>${emptyLabels[category]}</strong><p>Try a different name or clear your search.</p><button id="clear-search">Clear search</button></div>`;document.querySelector('#count').textContent=`${shown.length} ${shown.length===1?'project':'projects'}`;document.querySelector('#collection-title').textContent=category;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));positionFilter(swapping);prepareImages(collection);if(swapping)revealCollection();}
+function render(category=selectedCategory){const swapping=category!==selectedCategory;const restoreTop=swapping&&searchInput.getBoundingClientRect().top<filterNav.getBoundingClientRect().bottom;++revealGeneration;revealObserver?.disconnect();selectedCategory=category;searchInput.placeholder=searchLabels[category];searchClear.hidden=!searchInput.value.length;collection.setAttribute('aria-label',category+' projects');const query=searchInput.value.trim().toLowerCase();const shown=visibleProjects.filter(p=>p.category===category&&`${p.name} ${p.description} ${p.tagline||''}`.toLowerCase().includes(query));collection.className='collection layout-'+category.toLowerCase();collection.innerHTML=category==='Media'?mediaLibrary(shown):category==='Web'?webLibrary(shown):shown.map(p=>`<button class="item" data-project="${p.id}" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(p.name)}"><span class="thumb" style="--icon-bg:${p.bg}">${icon(p)}</span><span class="item-copy"><span class="item-name">${escapeHTML(p.name)}</span><span class="item-desc">${escapeHTML(p.description)}</span></span><svg class="chevron" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 7 7-7 7"/></svg></button>`).join('');if(!shown.length)collection.innerHTML=`<div class="empty"><strong>${emptyLabels[category]}</strong><p>Try a different name or clear your search.</p><button id="clear-search">Clear search</button></div>`;document.querySelector('#count').textContent=`${shown.length} ${shown.length===1?'project':'projects'}`;document.querySelector('#collection-title').textContent=category;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));positionFilter(swapping);prepareImages(collection);if(swapping){if(restoreTop){const top=scrollY+searchInput.closest('.search').getBoundingClientRect().top-filterNav.getBoundingClientRect().height-36;scrollTo({top:Math.max(0,top),behavior:reduced.matches?'instant':'smooth'});}revealCollection();}}
 let revealObserver;
 let revealGeneration=0;
 function revealCollection(){
@@ -123,10 +123,11 @@ function revealCollection(){
  cards.forEach(card=>revealObserver.observe(card));
 }
 function webLibrary(items){return items.map((p,index)=>{
- const domain=p.url?new URL(p.url).hostname.replace(/^www\./,''):'';
+ const address=p.url?new URL(p.url):null;
+ const domain=address?address.hostname.replace(/^www\./,'')+(address.hostname.endsWith('.github.io')?address.pathname.replace(/\/$/,''):''):'';
  return `<button class="item web-row" data-project="${p.id}" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(p.name)}"><span class="web-index" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span class="item-copy"><span class="item-name">${escapeHTML(p.name)}</span><span class="web-domain">${escapeHTML(domain)}</span></span><span class="web-kind">${escapeHTML(p.description)}</span><span class="web-arrow" aria-hidden="true">${controlIcon('outward')}</span></button>`;
 }).join('')}
-function mediaLibrary(items){const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}"><span class="media-poster"><img src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:''}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
+function mediaLibrary(items){const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}"><span class="media-poster"><img src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:''}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid media-film-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
 function selectMedia(id,videoIndex=0){
  const p=visibleProjects.find(p=>p.id===id),video=p?.videos?.[videoIndex];
  if(!video||closingDialogs.has(mediaDialog))return;
@@ -282,7 +283,7 @@ function showImage(index,{origin=null,direction=0}={}){
  if(!imageProject?.media?.length||closingDialogs.has(imageViewer))return;
  const previousIndex=imageIndex;
  imageIndex=(index+imageProject.media.length)%imageProject.media.length;
- if(displayedImageIndex===imageIndex&&!imageViewer.classList.contains('image-failed')){++imageRequest;imageViewer.classList.remove('image-loading');return;}
+ if(displayedImageIndex===imageIndex&&!imageViewer.classList.contains('image-failed')&&!imageViewer.classList.contains('image-preview')){++imageRequest;imageViewer.classList.remove('image-loading');return;}
  direction=direction||Math.sign(index-previousIndex);
  const item=imageProject.media[imageIndex],img=imageViewer.querySelector('.viewer-image:not(.viewer-outgoing)'),error=imageViewer.querySelector('.viewer-error');
  const request=++imageRequest,decoded=new Image();decoded.src=item.src;
@@ -297,7 +298,7 @@ function showImage(index,{origin=null,direction=0}={}){
    img.before(outgoing);
   }
   img.src=item.src;img.alt=item.alt||item.caption||'';img.hidden=false;
-  displayedImageIndex=imageIndex;imageViewer.classList.remove('image-loading','image-failed');updateImageControls();
+  displayedImageIndex=imageIndex;imageViewer.classList.remove('image-loading','image-failed','image-preview');updateImageControls();
   const target=paintedImageRect(img);
   if(origin&&target&&origin.width&&origin.top+origin.height>0&&origin.top<innerHeight){
    imageMotion(img,[{transform:imageTransform(origin,target),opacity:.85},{transform:'none',opacity:1}],motion.morph);
@@ -321,7 +322,7 @@ function openImage(index,trigger,project=active){
   const visible=Array.from(collection.querySelectorAll('[data-project]')).map(b=>visibleProjects.find(p=>p.id===b.dataset.project)).filter(p=>p?.category==='Artwork');
   const artworks=visible.length?visible:visibleProjects.filter(p=>p.category==='Artwork');
   index=Math.max(0,artworks.findIndex(p=>p.id===project.id));
-  imageProject={name:'Artwork',category:'Artwork',media:artworks.flatMap(p=>p.media.map(m=>({...m,projectId:p.id})))};
+  imageProject={name:'Artwork',category:'Artwork',media:artworks.flatMap(p=>p.media.map(m=>({...m,preview:m.preview||p.icon,projectId:p.id})))};
  }
  const img=imageViewer.querySelector('.viewer-image:not(.viewer-outgoing)');img.removeAttribute('src');img.hidden=true;
  imageViewer.querySelector('.viewer-project').textContent=imageProject.name;
@@ -329,10 +330,21 @@ function openImage(index,trigger,project=active){
  const single=imageProject.media.length===1;
  imageViewer.querySelector('.viewer-prev').disabled=single;
  imageViewer.querySelector('.viewer-next').disabled=single;
- imageViewer.classList.remove('image-failed');
+ imageViewer.classList.remove('image-failed','image-preview');
  imageViewer.querySelector('.viewer-thumbs').innerHTML=project.category==='Artwork'?'':imageProject.media.map((m,i)=>`<button data-view-image="${i}" aria-label="View image ${i+1}: ${escapeHTML(m.caption)}" aria-pressed="false"><img src="${escapeHTML(m.preview || m.src)}" alt="" loading="lazy"></button>`).join('');
  imageViewer.classList.toggle('artwork-viewer',imageProject.category==='Artwork');imageViewer.classList.toggle('single-image',single);presentDialog(imageViewer);imageViewer.scrollTop=0;
- imageViewer.focus({preventScroll:true});flowIn(imageViewer);showImage(index,{origin});
+ // Paint the cached feed image immediately while its original decodes.
+ const item=imageProject.media[index],preview=item.preview&&item.preview!==item.src?item.preview:null;
+ if(preview){
+  img.src=preview;img.alt=item.alt||item.caption||'';img.hidden=false;
+  imageIndex=index;displayedImageIndex=index;imageViewer.classList.add('image-preview');updateImageControls();
+  img.decode().then(()=>{
+   if(!imageViewer.open||closingDialogs.has(imageViewer)||imageIndex!==index||!imageViewer.classList.contains('image-preview'))return;
+   const target=paintedImageRect(img);
+   if(origin&&target&&!reduced.matches)imageMotion(img,[{transform:imageTransform(origin,target),opacity:.85},{transform:'none',opacity:1}],motion.morph);
+  }).catch(()=>{});
+ }
+ imageViewer.focus({preventScroll:true});flowIn(imageViewer);showImage(index,{origin:preview?null:origin});
 }
 async function closeImage(updateHistory=true){
  if(!imageViewer.open||closingDialogs.has(imageViewer))return;

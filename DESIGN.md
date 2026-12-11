@@ -49,13 +49,13 @@ Pair identity boards in two columns and group website screenshots below. Use the
 
 ## 6. Interaction states and behavior
 
-- Search project names and descriptions within the active discipline. Clear the query when changing disciplines. Keep the active filter a no-op when selected again.
+- Search project names, descriptions and short summaries within the active discipline. Clear the query when changing disciplines. Keep the active filter a no-op when selected again.
 - Name the active discipline in the search placeholder and empty state. Offer **Clear search** beside a filled query and in empty results. Return focus to search after clearing. Let Escape clear a query before it dismisses anything else.
-- Stagger cards on discipline changes. Keep the card frame still on hover. Use the existing image scale, arrow, or underline feedback.
+- Stagger cards on discipline changes. If the visitor has scrolled beyond search, return to the start of the new collection. Keep the card frame still on hover. Use the existing image scale, arrow, or underline feedback.
 - Keep the contact close control visible while its form scrolls on short screens. Reject whitespace-only name and message entries with specific recovery copy.
 - Give Artwork and Media a project hash on opening. Replace the artwork hash as the image changes; keep playlist changes within the same media project. Browser Back closes the viewer and Forward restores it.
 - Support Escape and a visible close control in dialogs. Restore focus to the opener or the visible artwork tile used for the return transition. Preserve project hash links and browser Back behavior.
-- Let artwork visitors use arrows, Left and Right keys, image halves, or swipe. Close on outside click. Keep the previous image until the next decodes, ignore stale loads, and offer **Try again** on failure.
+- Let artwork visitors use arrows, Left and Right keys, image halves, or swipe. Close on outside click. Show a cached preview immediately when available, then blend to the original. Keep the previous image until the next decodes, ignore stale loads, and offer **Try again** on failure.
 - Load Web embeds on request. Let the preview reverse smoothly and unload it on close. Keep the direct site link available if the embed fails.
 - Cover a loading video player with its poster. Preserve playlist focus and selection on video changes. Keep **View on YouTube** available and unload the player on close.
 - Keep contact fields labelled and validate required values and email format. Hand off to an email draft and describe the next step accurately.
@@ -88,7 +88,7 @@ Pair identity boards in two columns and group website screenshots below. Use the
 | Condition | Behavior |
 | --- | --- |
 | Above `950px` | Use three columns for Branding and Artwork. At `950px` and below use two. |
-| Media library | Use three columns above `850px`, two at `850px` and below, and one at `600px` and below. |
+| Media library | Use three columns for channel collections above `850px`, two at `850px` and below, and one at `600px` and below. Individual films use two columns above `600px` and one below. |
 | Width `700px` and below | Expand the discipline control to the available width. Allow safe-area padding in viewers. |
 | Width `600px` and below | Use `20px` shell gutters. Move the hero clock below contact, move Web type to the next row, and stack contact fields. Keep the two-column Branding and Artwork layouts. |
 | Cinema at least `1000px` wide and `601px` tall | Use the `248px` side playlist when there are multiple videos. Use a horizontal playlist at other sizes. |

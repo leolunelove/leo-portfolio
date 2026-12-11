@@ -388,3 +388,14 @@ html.keyboard-navigation #search-clear:focus{outline-offset:-5px}
 @media(max-width:600px){.contact-top::before{inset:-24px -24px -8px}}
 
 #contact-form [aria-invalid="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* Keep the existing composition, with calmer wrapping and balanced film covers. */
+.hero h1{text-wrap:balance}
+.media-film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#contact-dialog{scrollbar-width:thin;scrollbar-color:#c9c5bc transparent}
+#contact-dialog::-webkit-scrollbar{width:5px}
+#contact-dialog::-webkit-scrollbar-thumb{background:#c9c5bc;border-radius:10px}
+@media(max-width:600px){
+ .media-film-grid{grid-template-columns:minmax(0,1fr)}
+ #contact-dialog{scrollbar-gutter:auto}
+}
