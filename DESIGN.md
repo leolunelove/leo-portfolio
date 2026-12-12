@@ -56,6 +56,7 @@ Pair identity boards in two columns and group website screenshots below. Use the
 - Give Artwork and Media a project hash on opening. Replace the artwork hash as the image changes; keep playlist changes within the same media project. Browser Back closes the viewer and Forward restores it.
 - Support Escape and a visible close control in dialogs. Restore focus to the opener or the visible artwork tile used for the return transition. Preserve project hash links and browser Back behavior.
 - Let artwork visitors use arrows, Left and Right keys, image halves, or swipe. Close on outside click. Show a cached preview immediately when available, then blend to the original. Keep the previous image until the next decodes, ignore stale loads, and offer **Try again** on failure.
+- Serve 480px and 800px WebP browsing variants with responsive image sources. Keep full-size images for the lightbox. Reuse the selected tile's cached variant on opening, then warm only the next full image after decoding and during idle time. Skip warming with data saving enabled, on 2G connections, and while the page is hidden.
 - Load Web embeds on request. Let the preview reverse smoothly and unload it on close. Keep the direct site link available if the embed fails.
 - Cover a loading video player with its poster. Preserve playlist focus and selection on video changes. Keep **View on YouTube** available and unload the player on close.
 - Keep contact fields labelled and validate required values and email format. Hand off to an email draft and describe the next step accurately.

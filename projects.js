@@ -6,145 +6,192 @@ const projects = [
     "description": "Branding & Identity",
     "tagline": "Quick access to your brand assets and information, without anything getting in the way.",
     "detail": "",
-    "icon": "assets/brandbun/11-brand-signoff.png",
+    "icon": "assets/branding/brandbun/11-preview.webp",
     "bg": "#19191d",
     "width": 1920,
     "height": 1080,
     "media": [
       {
-        "src": "assets/brandbun/01-visual-reveal.png",
+        "src": "assets/branding/brandbun/01.webp",
         "caption": "Visual reveal",
         "alt": "The white bun mark and lowercase Brandbun wordmark on an ink background, with the line A little home for everything your brand is.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/01-small.webp"
       },
       {
-        "src": "assets/brandbun/02-brand-purpose.png",
+        "src": "assets/branding/brandbun/02.webp",
         "caption": "Good brands deserve a home",
         "alt": "The Brandbun mark alongside an introduction to the tool for creating, collecting and sharing brand guides.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/02-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/02-small.webp"
       },
       {
-        "src": "assets/brandbun/03-mark-character.png",
+        "src": "assets/branding/brandbun/03.webp",
         "caption": "A little ink. A lot of character.",
         "alt": "Three treatments of the bun mark show its soft shape, two cuts and simple silhouette.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/03-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/03-small.webp"
       },
       {
-        "src": "assets/brandbun/04-logo-mark.png",
+        "src": "assets/branding/brandbun/04.webp",
         "caption": "Logo mark",
         "alt": "The two-cut bun silhouette in ink on a warm paper background.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/04-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/04-small.webp"
       },
       {
-        "src": "assets/brandbun/05-horizontal-lockup.png",
+        "src": "assets/branding/brandbun/05.webp",
         "caption": "Horizontal lockup",
         "alt": "The bun mark sits to the left of the lowercase Brandbun wordmark.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/05-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/05-small.webp"
       },
       {
-        "src": "assets/brandbun/06-stacked-and-mark-only.png",
+        "src": "assets/branding/brandbun/06.webp",
         "caption": "Stacked and mark-only versions",
         "alt": "A white stacked Brandbun lockup on ink beside the ink bun mark on white.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/06-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/06-small.webp"
       },
       {
-        "src": "assets/brandbun/07-clear-space-and-scale.png",
+        "src": "assets/branding/brandbun/07.webp",
         "caption": "Clear space and scale",
         "alt": "The bun mark with a clear-space guide and three examples of its size on screen.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/07-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/07-small.webp"
       },
       {
-        "src": "assets/brandbun/08-colour-palette.png",
+        "src": "assets/branding/brandbun/08.webp",
         "caption": "Monochrome palette",
         "alt": "Five Brandbun colour swatches labelled Ink, Paper, White, Stone and Grey.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/08-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/08-small.webp"
       },
       {
-        "src": "assets/brandbun/09-typography.png",
+        "src": "assets/branding/brandbun/09.webp",
         "caption": "Typography",
         "alt": "A type specimen showing bold display text, semibold headings and three body weights.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/09-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/09-small.webp"
       },
       {
-        "src": "assets/brandbun/10-wordmark.png",
+        "src": "assets/branding/brandbun/10.webp",
         "caption": "Wordmark",
         "alt": "The lowercase Brandbun wordmark repeated in three tones on an ink background.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/10-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/10-small.webp"
       },
       {
-        "src": "assets/brandbun/11-brand-signoff.png",
+        "src": "assets/branding/brandbun/11.webp",
         "caption": "Brand sign-off",
         "alt": "The stacked white Brandbun mark and wordmark on an ink background.",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/brandbun/11-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/11-small.webp"
       },
       {
-        "src": "assets/brandbun/12-website-logo-closeup.png",
+        "src": "assets/branding/brandbun/12.webp",
         "caption": "Logo close-up",
         "alt": "An angled, grain-textured close-up of the Brandbun symbol and wordmark on screen.",
         "width": 2160,
         "height": 2880,
         "kind": "website",
-        "preview": "assets/brandbun/12-website-logo-closeup-preview.jpg"
+        "preview": "assets/branding/brandbun/12-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/12-small.webp"
       },
       {
-        "src": "assets/brandbun/13-website-brand-essentials.png",
+        "src": "assets/branding/brandbun/13.webp",
         "caption": "Brand essentials",
         "alt": "Brandbun’s own guide with navigation for Overview, Logos, Colours, Typography, Assets and Links.",
         "width": 1080,
         "height": 1440,
         "kind": "website",
-        "preview": "assets/brandbun/13-website-brand-essentials-preview.jpg"
+        "preview": "assets/branding/brandbun/13-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/13-small.webp"
       },
       {
-        "src": "assets/brandbun/14-website-brand-book.png",
+        "src": "assets/branding/brandbun/14.webp",
         "caption": "The brand book",
         "alt": "The Brandbun brand book cover and introduction, with links to logos, colours, type and assets.",
         "width": 2160,
         "height": 2880,
         "kind": "website",
-        "preview": "assets/brandbun/14-website-brand-book-preview.jpg"
+        "preview": "assets/branding/brandbun/14-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/14-small.webp"
       },
       {
-        "src": "assets/brandbun/15-website-primary-logo.png",
+        "src": "assets/branding/brandbun/15.webp",
         "caption": "Primary logo inspector",
         "alt": "The primary logo open beside background choices and download and copy controls.",
         "width": 1080,
         "height": 1440,
         "kind": "website",
-        "preview": "assets/brandbun/15-website-primary-logo-preview.jpg"
+        "preview": "assets/branding/brandbun/15-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/15-small.webp"
       },
       {
-        "src": "assets/brandbun/16-website-colours.png",
+        "src": "assets/branding/brandbun/16.webp",
         "caption": "Colours",
         "alt": "The Brandbun Colours page showing Ink and Paper swatches with their colour values.",
         "width": 1080,
         "height": 1440,
         "kind": "website",
-        "preview": "assets/brandbun/16-website-colours-preview.jpg"
+        "preview": "assets/branding/brandbun/16-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/16-small.webp"
       },
       {
-        "src": "assets/brandbun/17-website-logos.png",
+        "src": "assets/branding/brandbun/17.webp",
         "caption": "Logo library",
         "alt": "The Logos page with a search field, the primary lockup and other logo variants.",
         "width": 2160,
         "height": 2880,
         "kind": "website",
-        "preview": "assets/brandbun/17-website-logos-preview.jpg"
+        "preview": "assets/branding/brandbun/17-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/brandbun/17-small.webp"
       }
     ],
     "url": "https://brandbun.ink/",
-    "role": "Brand identity, product design and development."
+    "role": "Brand identity, product design and development.",
+    "iconSmall": "assets/branding/brandbun/11-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "calpernia",
@@ -153,19 +200,26 @@ const projects = [
     "description": "Branding & Identity",
     "tagline": "A refreshed identity for an affordable hemp and CBD lifestyle shop.",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/thumbnail.9a874f82.png",
+    "icon": "assets/branding/calpernia/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/thumbnail.9a874f82.png",
+        "src": "assets/branding/calpernia/01.webp",
         "caption": "Calpernia",
         "alt": "Calpernia — Branding & Identity",
         "width": 1400,
-        "height": 1096
+        "height": 1096,
+        "preview": "assets/branding/calpernia/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Brand refresh, logo, colour palette and graphics."
+    "role": "Brand refresh, logo, colour palette and graphics.",
+    "iconSmall": "assets/branding/calpernia/01-small.webp",
+    "iconWidth": 800,
+    "width": 1400,
+    "height": 1096
   },
   {
     "id": "remedy",
@@ -174,19 +228,26 @@ const projects = [
     "description": "Branding & Identity",
     "tagline": "A hemp and CBD lifestyle brand centred on calm and balance.",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/01.10122c17.png",
+    "icon": "assets/branding/remedy/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/01.10122c17.png",
+        "src": "assets/branding/remedy/01.webp",
         "caption": "Remedy",
         "alt": "Remedy — Branding & Identity",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/remedy/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/remedy/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Brand identity, packaging and labels."
+    "role": "Brand identity, packaging and labels.",
+    "iconSmall": "assets/branding/remedy/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "flowstone",
@@ -195,19 +256,26 @@ const projects = [
     "description": "Branding & Identity",
     "tagline": "Brand identity and packaging for a hemp and CBD lifestyle brand.",
     "detail": "",
-    "icon": "_assets/v11/c1d6d13aee00cc46ffd522f446232424cae77065.png",
+    "icon": "assets/branding/flowstone/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/c1d6d13aee00cc46ffd522f446232424cae77065.png",
+        "src": "assets/branding/flowstone/01.webp",
         "caption": "Flowstone",
         "alt": "Flowstone — Branding & Identity",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/flowstone/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Brand identity and packaging."
+    "role": "Brand identity and packaging.",
+    "iconSmall": "assets/branding/flowstone/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "bluebuff",
@@ -216,19 +284,26 @@ const projects = [
     "description": "Identity System",
     "tagline": "A brand concept for an esports tracking platform.",
     "detail": "",
-    "icon": "_assets/v11/41e86778cb88f475673662647df3f53ba11aeb84.png",
+    "icon": "assets/branding/bluebuff/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/41e86778cb88f475673662647df3f53ba11aeb84.png",
+        "src": "assets/branding/bluebuff/01.webp",
         "caption": "BlueBuff",
         "alt": "BlueBuff — Identity System",
         "width": 3840,
-        "height": 2160
+        "height": 2160,
+        "preview": "assets/branding/bluebuff/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/bluebuff/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Logo, brand voice and mascot design."
+    "role": "Logo, brand voice and mascot design.",
+    "iconSmall": "assets/branding/bluebuff/01-small.webp",
+    "iconWidth": 800,
+    "width": 3840,
+    "height": 2160
   },
   {
     "id": "designguy",
@@ -237,19 +312,26 @@ const projects = [
     "description": "Personal Branding",
     "tagline": "A personal brand for freelance design work.",
     "detail": "",
-    "icon": "_assets/v11/a2598fed2f2836478fa8ed7ea439b532aa165f0d.png",
+    "icon": "assets/branding/designguy/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/a2598fed2f2836478fa8ed7ea439b532aa165f0d.png",
+        "src": "assets/branding/designguy/01.webp",
         "caption": "DesignGuy",
         "alt": "DesignGuy — Personal Branding",
         "width": 3840,
-        "height": 2160
+        "height": 2160,
+        "preview": "assets/branding/designguy/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/designguy/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Logo, website design and brand graphics."
+    "role": "Logo, website design and brand graphics.",
+    "iconSmall": "assets/branding/designguy/01-small.webp",
+    "iconWidth": 800,
+    "width": 3840,
+    "height": 2160
   },
   {
     "id": "3flow",
@@ -258,19 +340,26 @@ const projects = [
     "description": "Visual Identity",
     "tagline": "A two-person creative agency that offered branding, websites and video editing by subscription.",
     "detail": "",
-    "icon": "_assets/v11/bd8a6f9c5222eebb4c0de06e1820583f5b616520.png",
+    "icon": "assets/branding/3flow/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/bd8a6f9c5222eebb4c0de06e1820583f5b616520.png",
+        "src": "assets/branding/3flow/01.webp",
         "caption": "3Flow",
         "alt": "3Flow — Visual Identity",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/3flow/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/3flow/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Agency identity, client websites and video editing."
+    "role": "Agency identity, client websites and video editing.",
+    "iconSmall": "assets/branding/3flow/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "phonepaper",
@@ -280,16 +369,25 @@ const projects = [
     "description": "Brand Identity",
     "tagline": "Brand Identity",
     "detail": "",
-    "icon": "_assets/v11/7455007a00e2d24be40c4407804010740bee7d8e.png",
+    "icon": "assets/branding/phonepaper/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/7455007a00e2d24be40c4407804010740bee7d8e.png",
+        "src": "assets/branding/phonepaper/01.webp",
         "caption": "Phonepaper",
-        "alt": "Phonepaper — Brand Identity"
+        "alt": "Phonepaper — Brand Identity",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/phonepaper/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/phonepaper/01-small.webp"
       }
     ],
-    "url": null
+    "url": null,
+    "iconSmall": "assets/branding/phonepaper/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "serenity-now",
@@ -298,19 +396,26 @@ const projects = [
     "description": "Brand Identity",
     "tagline": "A YouTube music promotion channel with a relaxed, laid-back feel.",
     "detail": "",
-    "icon": "_assets/v11/7276dbfb850674d502fc7eff8d5940d65e4fcb27.png",
+    "icon": "assets/branding/serenity-now/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/7276dbfb850674d502fc7eff8d5940d65e4fcb27.png",
+        "src": "assets/branding/serenity-now/01.webp",
         "caption": "Serenity Now",
         "alt": "Serenity Now — Brand Identity",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/serenity-now/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/serenity-now/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Full brand identity."
+    "role": "Full brand identity.",
+    "iconSmall": "assets/branding/serenity-now/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "mushlife",
@@ -319,19 +424,26 @@ const projects = [
     "description": "Brand Identity",
     "tagline": "A mushroom brand selling grow kits and lion’s mane gummies.",
     "detail": "",
-    "icon": "_assets/v11/566ab007b817ba06d13528f688e252f3b915dc22.png",
+    "icon": "assets/branding/mushlife/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/566ab007b817ba06d13528f688e252f3b915dc22.png",
+        "src": "assets/branding/mushlife/01.webp",
         "caption": "MushLife",
         "alt": "MushLife — Brand Identity",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/mushlife/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/mushlife/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Logo, packaging and website design."
+    "role": "Logo, packaging and website design.",
+    "iconSmall": "assets/branding/mushlife/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "lovemushsupplies",
@@ -340,19 +452,26 @@ const projects = [
     "description": "Branding & Packaging",
     "tagline": "Wholesale gourmet mushrooms for restaurants.",
     "detail": "",
-    "icon": "_assets/v11/b306864c2caa3f5b5211f8c79fac3b75e9effc8a.png",
+    "icon": "assets/branding/lovemushsupplies/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/b306864c2caa3f5b5211f8c79fac3b75e9effc8a.png",
+        "src": "assets/branding/lovemushsupplies/01.webp",
         "caption": "LoveMushSupplies",
         "alt": "LoveMushSupplies — Branding & Packaging",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/lovemushsupplies/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/lovemushsupplies/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Brand identity, packaging and website design."
+    "role": "Brand identity, packaging and website design.",
+    "iconSmall": "assets/branding/lovemushsupplies/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "coverbat",
@@ -362,16 +481,25 @@ const projects = [
     "description": "Brand Identity",
     "tagline": "Brand Identity",
     "detail": "",
-    "icon": "_assets/v11/53e1153cf48b1aa89006b2e38e3888e8ca1fe8f3.png",
+    "icon": "assets/branding/coverbat/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/53e1153cf48b1aa89006b2e38e3888e8ca1fe8f3.png",
+        "src": "assets/branding/coverbat/01.webp",
         "caption": "Coverbat",
-        "alt": "Coverbat — Brand Identity"
+        "alt": "Coverbat — Brand Identity",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/coverbat/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/coverbat/01-small.webp"
       }
     ],
-    "url": null
+    "url": null,
+    "iconSmall": "assets/branding/coverbat/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "posterhub",
@@ -381,16 +509,25 @@ const projects = [
     "description": "Brand Identity",
     "tagline": "Brand Identity",
     "detail": "",
-    "icon": "_assets/v11/006ce8ddffcbff6603af6199393d5d10e24b0bbf.png",
+    "icon": "assets/branding/posterhub/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/006ce8ddffcbff6603af6199393d5d10e24b0bbf.png",
+        "src": "assets/branding/posterhub/01.webp",
         "caption": "PosterHub",
-        "alt": "PosterHub — Brand Identity"
+        "alt": "PosterHub — Brand Identity",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/posterhub/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/posterhub/01-small.webp"
       }
     ],
-    "url": null
+    "url": null,
+    "iconSmall": "assets/branding/posterhub/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "silken",
@@ -400,16 +537,25 @@ const projects = [
     "description": "Brand Identity",
     "tagline": "Brand Identity",
     "detail": "",
-    "icon": "_assets/v11/715fb1cad70a54662af8a7a126d3a2912b2be9a7.png",
+    "icon": "assets/branding/silken/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/715fb1cad70a54662af8a7a126d3a2912b2be9a7.png",
+        "src": "assets/branding/silken/01.webp",
         "caption": "Silken",
-        "alt": "Silken — Brand Identity"
+        "alt": "Silken — Brand Identity",
+        "width": 3840,
+        "height": 2160,
+        "preview": "assets/branding/silken/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/silken/01-small.webp"
       }
     ],
-    "url": null
+    "url": null,
+    "iconSmall": "assets/branding/silken/01-small.webp",
+    "iconWidth": 800,
+    "width": 3840,
+    "height": 2160
   },
   {
     "id": "scanwave",
@@ -419,16 +565,25 @@ const projects = [
     "description": "Artist Branding",
     "tagline": "Artist Branding",
     "detail": "",
-    "icon": "_assets/v11/4d6014e4f0b0c5206578c21bbc5ed330f50dbbce.png",
+    "icon": "assets/branding/scanwave/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/4d6014e4f0b0c5206578c21bbc5ed330f50dbbce.png",
+        "src": "assets/branding/scanwave/01.webp",
         "caption": "Scanwave",
-        "alt": "Scanwave — Artist Branding"
+        "alt": "Scanwave — Artist Branding",
+        "width": 3840,
+        "height": 2160,
+        "preview": "assets/branding/scanwave/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/scanwave/01-small.webp"
       }
     ],
-    "url": null
+    "url": null,
+    "iconSmall": "assets/branding/scanwave/01-small.webp",
+    "iconWidth": 800,
+    "width": 3840,
+    "height": 2160
   },
   {
     "id": "itpd-movies",
@@ -437,19 +592,26 @@ const projects = [
     "description": "Classic cinema and full-length vintage films.",
     "tagline": "A YouTube channel sharing classic cinema and vintage films.",
     "detail": "",
-    "icon": "_assets/v11/a237c059d8982b627777cee70c420543826b0917.png",
+    "icon": "assets/branding/itpd-movies/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "_assets/v11/a237c059d8982b627777cee70c420543826b0917.png",
+        "src": "assets/branding/itpd-movies/01.webp",
         "caption": "ITPD Movies",
         "alt": "ITPD Movies — Brand Identity",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "preview": "assets/branding/itpd-movies/01-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/itpd-movies/01-small.webp"
       }
     ],
     "url": null,
-    "role": "Full brand identity."
+    "role": "Full brand identity.",
+    "iconSmall": "assets/branding/itpd-movies/01-small.webp",
+    "iconWidth": 800,
+    "width": 1920,
+    "height": 1080
   },
   {
     "id": "web-poston",
@@ -867,111 +1029,141 @@ const projects = [
     "url": "https://clotildebriquet.com/",
     "media": []
   },
-    {
-      "id": "art-you-dont-drag-anyone-else-with-you",
-      "name": "You Don't Drag Anyone Else With You",
-      "category": "Artwork",
-      "description": "Artwork",
-      "tagline": "Artwork by Leo Lune",
-      "detail": "",
-      "icon": "assets/artwork/you-dont-drag-anyone-else-with-you-preview.webp",
-      "bg": "#eceae5",
-      "url": null,
-      "media": [
-        {
-          "src": "assets/artwork/you-dont-drag-anyone-else-with-you.png",
-          "preview": "assets/artwork/you-dont-drag-anyone-else-with-you-preview.webp",
-          "caption": "You Don't Drag Anyone Else With You",
-          "alt": "You Don't Drag Anyone Else With You"
-        }
-      ],
-      "width": 1080,
-      "height": 1440
-    },
-    {
-      "id": "art-start-again",
-      "name": "Start Again",
-      "category": "Artwork",
-      "description": "Artwork",
-      "tagline": "Artwork by Leo Lune",
-      "detail": "",
-      "icon": "assets/artwork/start-again-preview.webp",
-      "bg": "#eceae5",
-      "url": null,
-      "media": [
-        {
-          "src": "assets/artwork/start-again.png",
-          "preview": "assets/artwork/start-again-preview.webp",
-          "caption": "Start Again",
-          "alt": "Start Again"
-        }
-      ],
-      "width": 1080,
-      "height": 1440
-    },
-    {
-      "id": "art-would-you-want-it",
-      "name": "Would You Want It?",
-      "category": "Artwork",
-      "description": "Artwork",
-      "tagline": "Artwork by Leo Lune",
-      "detail": "",
-      "icon": "assets/artwork/would-you-want-it-preview.webp",
-      "bg": "#eceae5",
-      "url": null,
-      "media": [
-        {
-          "src": "assets/artwork/would-you-want-it.png",
-          "preview": "assets/artwork/would-you-want-it-preview.webp",
-          "caption": "Would You Want It?",
-          "alt": "Would You Want It?"
-        }
-      ],
-      "width": 1080,
-      "height": 1440
-    },
-    {
-      "id": "art-sk8r",
-      "name": "SK8R",
-      "category": "Artwork",
-      "description": "Artwork",
-      "tagline": "Artwork by Leo Lune",
-      "detail": "",
-      "icon": "assets/artwork/sk8r-preview.webp",
-      "bg": "#eceae5",
-      "url": null,
-      "media": [
-        {
-          "src": "assets/artwork/sk8r.png",
-          "preview": "assets/artwork/sk8r-preview.webp",
-          "caption": "SK8R",
-          "alt": "SK8R"
-        }
-      ],
-      "width": 1080,
-      "height": 1440
-    },
-    {
-      "id": "art-dark-triad",
-      "name": "Dark Triad",
-      "category": "Artwork",
-      "description": "Artwork",
-      "tagline": "Artwork by Leo Lune",
-      "detail": "",
-      "icon": "assets/artwork/dark-triad-preview.webp",
-      "bg": "#eceae5",
-      "url": null,
-      "media": [
-        {
-          "src": "assets/artwork/dark-triad.png",
-          "preview": "assets/artwork/dark-triad-preview.webp",
-          "caption": "Dark Triad",
-          "alt": "Dark Triad"
-        }
-      ],
-      "width": 1080,
-      "height": 1440
-    },
+  {
+    "id": "art-you-dont-drag-anyone-else-with-you",
+    "name": "You Don't Drag Anyone Else With You",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/you-dont-drag-anyone-else-with-you-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/you-dont-drag-anyone-else-with-you.webp",
+        "preview": "assets/artwork/you-dont-drag-anyone-else-with-you-preview.webp",
+        "caption": "You Don't Drag Anyone Else With You",
+        "alt": "You Don't Drag Anyone Else With You",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/you-dont-drag-anyone-else-with-you-small.webp"
+      }
+    ],
+    "width": 1080,
+    "height": 1440,
+    "iconSmall": "assets/artwork/you-dont-drag-anyone-else-with-you-small.webp",
+    "iconWidth": 800
+  },
+  {
+    "id": "art-start-again",
+    "name": "Start Again",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/start-again-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/start-again.webp",
+        "preview": "assets/artwork/start-again-preview.webp",
+        "caption": "Start Again",
+        "alt": "Start Again",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/start-again-small.webp"
+      }
+    ],
+    "width": 1080,
+    "height": 1440,
+    "iconSmall": "assets/artwork/start-again-small.webp",
+    "iconWidth": 800
+  },
+  {
+    "id": "art-would-you-want-it",
+    "name": "Would You Want It?",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/would-you-want-it-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/would-you-want-it.webp",
+        "preview": "assets/artwork/would-you-want-it-preview.webp",
+        "caption": "Would You Want It?",
+        "alt": "Would You Want It?",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/would-you-want-it-small.webp"
+      }
+    ],
+    "width": 1080,
+    "height": 1440,
+    "iconSmall": "assets/artwork/would-you-want-it-small.webp",
+    "iconWidth": 800
+  },
+  {
+    "id": "art-sk8r",
+    "name": "SK8R",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/sk8r-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/sk8r.webp",
+        "preview": "assets/artwork/sk8r-preview.webp",
+        "caption": "SK8R",
+        "alt": "SK8R",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/sk8r-small.webp"
+      }
+    ],
+    "width": 1080,
+    "height": 1440,
+    "iconSmall": "assets/artwork/sk8r-small.webp",
+    "iconWidth": 800
+  },
+  {
+    "id": "art-dark-triad",
+    "name": "Dark Triad",
+    "category": "Artwork",
+    "description": "Artwork",
+    "tagline": "Artwork by Leo Lune",
+    "detail": "",
+    "icon": "assets/artwork/dark-triad-preview.webp",
+    "bg": "#eceae5",
+    "url": null,
+    "media": [
+      {
+        "src": "assets/artwork/dark-triad.webp",
+        "preview": "assets/artwork/dark-triad-preview.webp",
+        "caption": "Dark Triad",
+        "alt": "Dark Triad",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/dark-triad-small.webp"
+      }
+    ],
+    "width": 1080,
+    "height": 1440,
+    "iconSmall": "assets/artwork/dark-triad-small.webp",
+    "iconWidth": 800
+  },
   {
     "id": "art-borderlands-3-moze",
     "name": "Borderlands 3 Moze",
@@ -984,14 +1176,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/borderlands-3-moze.png",
+        "src": "assets/artwork/borderlands-3-moze.webp",
         "preview": "assets/artwork/borderlands-3-moze-preview.webp",
         "caption": "Borderlands 3 Moze",
-        "alt": "Borderlands 3 Moze"
+        "alt": "Borderlands 3 Moze",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/borderlands-3-moze-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/borderlands-3-moze-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-healthy-people",
@@ -1005,14 +1203,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/healthy-people.png",
+        "src": "assets/artwork/healthy-people.webp",
         "preview": "assets/artwork/healthy-people-preview.webp",
         "caption": "Healthy People",
-        "alt": "Healthy People"
+        "alt": "Healthy People",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/healthy-people-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/healthy-people-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-bite-of-distress",
@@ -1026,14 +1230,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/bite-of-distress.png",
+        "src": "assets/artwork/bite-of-distress.webp",
         "preview": "assets/artwork/bite-of-distress-preview.webp",
         "caption": "Bite Of Distress",
-        "alt": "Bite Of Distress"
+        "alt": "Bite Of Distress",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/bite-of-distress-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/bite-of-distress-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-so-soon",
@@ -1047,14 +1257,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/so-soon.png",
+        "src": "assets/artwork/so-soon.webp",
         "preview": "assets/artwork/so-soon-preview.webp",
         "caption": "So Soon",
-        "alt": "So Soon"
+        "alt": "So Soon",
+        "width": 1086,
+        "height": 1448,
+        "previewWidth": 800,
+        "small": "assets/artwork/so-soon-small.webp"
       }
     ],
     "width": 1086,
-    "height": 1448
+    "height": 1448,
+    "iconSmall": "assets/artwork/so-soon-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-made-home",
@@ -1068,14 +1284,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/made-home.png",
+        "src": "assets/artwork/made-home.webp",
         "preview": "assets/artwork/made-home-preview.webp",
         "caption": "Made Home",
-        "alt": "Made Home"
+        "alt": "Made Home",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/made-home-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/made-home-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-wow-ethan",
@@ -1089,14 +1311,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/wow-ethan.png",
+        "src": "assets/artwork/wow-ethan.webp",
         "preview": "assets/artwork/wow-ethan-preview.webp",
         "caption": "Great Moves. Keep It Up.",
-        "alt": "Great Moves. Keep It Up."
+        "alt": "Great Moves. Keep It Up.",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/wow-ethan-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/wow-ethan-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-moody",
@@ -1110,14 +1338,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/moody.png",
+        "src": "assets/artwork/moody.webp",
         "preview": "assets/artwork/moody-preview.webp",
         "caption": "Moody",
-        "alt": "Moody"
+        "alt": "Moody",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/moody-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/moody-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-i-hope-this-email-finds-you-well",
@@ -1131,14 +1365,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/i-hope-this-email-finds-you-well.png",
+        "src": "assets/artwork/i-hope-this-email-finds-you-well.webp",
         "preview": "assets/artwork/i-hope-this-email-finds-you-well-preview.webp",
         "caption": "I Hope This Email Finds You Well",
-        "alt": "I Hope This Email Finds You Well"
+        "alt": "I Hope This Email Finds You Well",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/i-hope-this-email-finds-you-well-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/i-hope-this-email-finds-you-well-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-scary-nights",
@@ -1152,14 +1392,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/scary-nights.png",
+        "src": "assets/artwork/scary-nights.webp",
         "preview": "assets/artwork/scary-nights-preview.webp",
         "caption": "Scary Nights",
-        "alt": "Scary Nights"
+        "alt": "Scary Nights",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/scary-nights-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/scary-nights-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-as-written",
@@ -1173,14 +1419,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/as-written.png",
+        "src": "assets/artwork/as-written.webp",
         "preview": "assets/artwork/as-written-preview.webp",
         "caption": "As Written",
-        "alt": "As Written"
+        "alt": "As Written",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/as-written-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/as-written-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-im-half-crazy",
@@ -1194,14 +1446,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/im-half-crazy.png",
+        "src": "assets/artwork/im-half-crazy.webp",
         "preview": "assets/artwork/im-half-crazy-preview.webp",
         "caption": "I’m Half Crazy",
-        "alt": "I’m Half Crazy"
+        "alt": "I’m Half Crazy",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/im-half-crazy-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/im-half-crazy-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-i-want-to-beat-somebody-up",
@@ -1215,14 +1473,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/i-want-to-beat-somebody-up.png",
+        "src": "assets/artwork/i-want-to-beat-somebody-up.webp",
         "preview": "assets/artwork/i-want-to-beat-somebody-up-preview.webp",
         "caption": "I Want To Beat Somebody Up",
-        "alt": "I Want To Beat Somebody Up"
+        "alt": "I Want To Beat Somebody Up",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/i-want-to-beat-somebody-up-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/i-want-to-beat-somebody-up-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-xtcy",
@@ -1236,14 +1500,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/xtcy.png",
+        "src": "assets/artwork/xtcy.webp",
         "preview": "assets/artwork/xtcy-preview.webp",
         "caption": "XTCY",
-        "alt": "XTCY"
+        "alt": "XTCY",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/xtcy-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/xtcy-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-slide-might",
@@ -1257,14 +1527,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/slide-might.png",
+        "src": "assets/artwork/slide-might.webp",
         "preview": "assets/artwork/slide-might-preview.webp",
         "caption": "Slide Might",
-        "alt": "Slide Might"
+        "alt": "Slide Might",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/slide-might-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/slide-might-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-for-the-hoodie",
@@ -1278,14 +1554,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/for-the-hoodie.png",
+        "src": "assets/artwork/for-the-hoodie.webp",
         "preview": "assets/artwork/for-the-hoodie-preview.webp",
         "caption": "For The Hoodie",
-        "alt": "For The Hoodie"
+        "alt": "For The Hoodie",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/for-the-hoodie-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/for-the-hoodie-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-cry-for-you",
@@ -1299,14 +1581,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/cry-for-you.png",
+        "src": "assets/artwork/cry-for-you.webp",
         "preview": "assets/artwork/cry-for-you-preview.webp",
         "caption": "Cry For You",
-        "alt": "Cry For You"
+        "alt": "Cry For You",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/cry-for-you-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/cry-for-you-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-why",
@@ -1320,14 +1608,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/why.png",
+        "src": "assets/artwork/why.webp",
         "preview": "assets/artwork/why-preview.webp",
         "caption": "Why",
-        "alt": "Why"
+        "alt": "Why",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/why-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/why-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-high-and-lows",
@@ -1341,14 +1635,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/high-and-lows.png",
+        "src": "assets/artwork/high-and-lows.webp",
         "preview": "assets/artwork/high-and-lows-preview.webp",
         "caption": "High And Lows",
-        "alt": "High And Lows"
+        "alt": "High And Lows",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/high-and-lows-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/high-and-lows-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-selfie",
@@ -1362,14 +1662,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/selfie.png",
+        "src": "assets/artwork/selfie.webp",
         "preview": "assets/artwork/selfie-preview.webp",
         "caption": "Selfie",
-        "alt": "Selfie"
+        "alt": "Selfie",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/selfie-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/selfie-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-who-made-you-king",
@@ -1383,14 +1689,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/who-made-you-king.png",
+        "src": "assets/artwork/who-made-you-king.webp",
         "preview": "assets/artwork/who-made-you-king-preview.webp",
         "caption": "Who Made You King",
-        "alt": "Who Made You King"
+        "alt": "Who Made You King",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/who-made-you-king-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/who-made-you-king-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-famous",
@@ -1404,14 +1716,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/famous.png",
+        "src": "assets/artwork/famous.webp",
         "preview": "assets/artwork/famous-preview.webp",
         "caption": "Famous",
-        "alt": "Famous"
+        "alt": "Famous",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/famous-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/famous-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-smoking-crack-is-bad",
@@ -1425,14 +1743,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/smoking-crack-is-bad.png",
+        "src": "assets/artwork/smoking-crack-is-bad.webp",
         "preview": "assets/artwork/smoking-crack-is-bad-preview.webp",
         "caption": "Smoking Crack Is Bad",
-        "alt": "Smoking Crack Is Bad"
+        "alt": "Smoking Crack Is Bad",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/smoking-crack-is-bad-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/smoking-crack-is-bad-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-sensory",
@@ -1446,14 +1770,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/sensory.png",
+        "src": "assets/artwork/sensory.webp",
         "preview": "assets/artwork/sensory-preview.webp",
         "caption": "Sensory",
-        "alt": "Sensory"
+        "alt": "Sensory",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/sensory-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/sensory-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-fingertips-1",
@@ -1467,14 +1797,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/fingertips-1.png",
+        "src": "assets/artwork/fingertips-1.webp",
         "preview": "assets/artwork/fingertips-1-preview.webp",
         "caption": "Fingertips",
-        "alt": "Fingertips"
+        "alt": "Fingertips",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/fingertips-1-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/fingertips-1-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-blue-sky-drifting-by",
@@ -1488,14 +1824,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/blue-sky-drifting-by.png",
+        "src": "assets/artwork/blue-sky-drifting-by.webp",
         "preview": "assets/artwork/blue-sky-drifting-by-preview.webp",
         "caption": "Blue Sky Drifting By",
-        "alt": "Blue Sky Drifting By"
+        "alt": "Blue Sky Drifting By",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/blue-sky-drifting-by-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/blue-sky-drifting-by-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-oddly-specific",
@@ -1509,14 +1851,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/oddly-specific.png",
+        "src": "assets/artwork/oddly-specific.webp",
         "preview": "assets/artwork/oddly-specific-preview.webp",
         "caption": "Oddly Specific",
-        "alt": "Oddly Specific"
+        "alt": "Oddly Specific",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/oddly-specific-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/oddly-specific-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-hothat",
@@ -1530,14 +1878,20 @@ const projects = [
     "url": null,
     "media": [
       {
-        "src": "assets/artwork/hothat.png",
+        "src": "assets/artwork/hothat.webp",
         "preview": "assets/artwork/hothat-preview.webp",
         "caption": "Hot Hat",
-        "alt": "Hot Hat"
+        "alt": "Hot Hat",
+        "width": 1080,
+        "height": 1440,
+        "previewWidth": 800,
+        "small": "assets/artwork/hothat-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1440
+    "height": 1440,
+    "iconSmall": "assets/artwork/hothat-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-fear",
@@ -1546,18 +1900,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/929fd5536159ac26050cd0088daf73308d693960.png",
+    "icon": "assets/artwork/fear-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/929fd5536159ac26050cd0088daf73308d693960.png",
+        "src": "assets/artwork/fear.webp",
         "caption": "Fear",
-        "alt": "Fear"
+        "alt": "Fear",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/fear-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/fear-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/fear-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-exactly-as-expected",
@@ -1566,18 +1927,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/beb0bc37c2d2325517f7c2d579b444abea591861.png",
+    "icon": "assets/artwork/exactly-as-expected-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/beb0bc37c2d2325517f7c2d579b444abea591861.png",
+        "src": "assets/artwork/exactly-as-expected.webp",
         "caption": "Exactly As Expected",
-        "alt": "Exactly As Expected"
+        "alt": "Exactly As Expected",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/exactly-as-expected-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/exactly-as-expected-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/exactly-as-expected-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-she-want-that-iron-man",
@@ -1586,18 +1954,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/she_want_that_iron_man.99037fc5.png",
+    "icon": "assets/artwork/she-want-that-iron-man-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/she_want_that_iron_man.99037fc5.png",
+        "src": "assets/artwork/she-want-that-iron-man.webp",
         "caption": "She Want That Iron Man",
-        "alt": "She Want That Iron Man"
+        "alt": "She Want That Iron Man",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/she-want-that-iron-man-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/she-want-that-iron-man-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/she-want-that-iron-man-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-spiderman",
@@ -1606,18 +1981,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/fffc2ca8dd9057c283125a4a62c372885e7c3718.png",
+    "icon": "assets/artwork/spiderman-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/fffc2ca8dd9057c283125a4a62c372885e7c3718.png",
+        "src": "assets/artwork/spiderman.webp",
         "caption": "Spiderman",
-        "alt": "Spiderman"
+        "alt": "Spiderman",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/spiderman-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/spiderman-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/spiderman-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-runaway",
@@ -1626,18 +2008,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/runnaway.fdaa82c0.png",
+    "icon": "assets/artwork/runaway-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/runnaway.fdaa82c0.png",
+        "src": "assets/artwork/runaway.webp",
         "caption": "Runaway",
-        "alt": "Runaway"
+        "alt": "Runaway",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/runaway-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/runaway-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/runaway-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-stylish",
@@ -1646,18 +2035,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/4a01a1479a16e7d0f0bcad0d2a22d628ec1ca52a.png",
+    "icon": "assets/artwork/stylish-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/4a01a1479a16e7d0f0bcad0d2a22d628ec1ca52a.png",
+        "src": "assets/artwork/stylish.webp",
         "caption": "Stylish",
-        "alt": "Stylish"
+        "alt": "Stylish",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/stylish-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/stylish-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/stylish-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-need-a-hand",
@@ -1666,18 +2062,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/need_a_hand.d909c646.png",
+    "icon": "assets/artwork/need-a-hand-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/need_a_hand.d909c646.png",
+        "src": "assets/artwork/need-a-hand.webp",
         "caption": "Need A Hand",
-        "alt": "Need A Hand"
+        "alt": "Need A Hand",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/need-a-hand-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/need-a-hand-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/need-a-hand-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-dead-air",
@@ -1686,18 +2089,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/3d3b2a6f97a95b42a3a0e936880af28b7d016a55.png",
+    "icon": "assets/artwork/dead-air-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/3d3b2a6f97a95b42a3a0e936880af28b7d016a55.png",
+        "src": "assets/artwork/dead-air.webp",
         "caption": "Dead Air",
-        "alt": "Dead Air"
+        "alt": "Dead Air",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/dead-air-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/dead-air-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/dead-air-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-one-thousand",
@@ -1706,18 +2116,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/one_thousand.905c456e.png",
+    "icon": "assets/artwork/one-thousand-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/one_thousand.905c456e.png",
+        "src": "assets/artwork/one-thousand.webp",
         "caption": "One Thousand",
-        "alt": "One Thousand"
+        "alt": "One Thousand",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/one-thousand-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/one-thousand-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/one-thousand-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-i-don-t-want-you",
@@ -1726,18 +2143,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/f9c0c841f9a3b066e8fe457cca5e973a713ed55c.png",
+    "icon": "assets/artwork/i-don-t-want-you-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/f9c0c841f9a3b066e8fe457cca5e973a713ed55c.png",
+        "src": "assets/artwork/i-don-t-want-you.webp",
         "caption": "I Don't Want You",
-        "alt": "I Don't Want You"
+        "alt": "I Don't Want You",
+        "width": 4096,
+        "height": 4096,
+        "preview": "assets/artwork/i-don-t-want-you-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/i-don-t-want-you-small.webp"
       }
     ],
     "width": 4096,
-    "height": 4096
+    "height": 4096,
+    "iconSmall": "assets/artwork/i-don-t-want-you-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-vision",
@@ -1746,18 +2170,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/vision.5fd48749.png",
+    "icon": "assets/artwork/vision-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/vision.5fd48749.png",
+        "src": "assets/artwork/vision.webp",
         "caption": "Vision",
-        "alt": "Vision"
+        "alt": "Vision",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/vision-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/vision-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/vision-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-ghost",
@@ -1766,18 +2197,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/2bb3cd1a2140ea9551c382b18a99ec1ed9bdad7a.png",
+    "icon": "assets/artwork/ghost-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/2bb3cd1a2140ea9551c382b18a99ec1ed9bdad7a.png",
+        "src": "assets/artwork/ghost.webp",
         "caption": "Ghost",
-        "alt": "Ghost"
+        "alt": "Ghost",
+        "width": 900,
+        "height": 900,
+        "preview": "assets/artwork/ghost-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/ghost-small.webp"
       }
     ],
     "width": 900,
-    "height": 900
+    "height": 900,
+    "iconSmall": "assets/artwork/ghost-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-despite-everything",
@@ -1786,18 +2224,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/despite_everything.64047ac7.png",
+    "icon": "assets/artwork/despite-everything-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/despite_everything.64047ac7.png",
+        "src": "assets/artwork/despite-everything.webp",
         "caption": "Despite Everything",
-        "alt": "Despite Everything"
+        "alt": "Despite Everything",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/despite-everything-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/despite-everything-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/despite-everything-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-out-of-this-world",
@@ -1806,18 +2251,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/4efc21880685a6f7866db8eb05f38012c7d4adb6.png",
+    "icon": "assets/artwork/out-of-this-world-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/4efc21880685a6f7866db8eb05f38012c7d4adb6.png",
+        "src": "assets/artwork/out-of-this-world.webp",
         "caption": "Out Of This World",
-        "alt": "Out Of This World"
+        "alt": "Out Of This World",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/out-of-this-world-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/out-of-this-world-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/out-of-this-world-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-red-lips",
@@ -1826,18 +2278,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/red_lips.cf5ac102.png",
+    "icon": "assets/artwork/red-lips-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/red_lips.cf5ac102.png",
+        "src": "assets/artwork/red-lips.webp",
         "caption": "Red Lips",
-        "alt": "Red Lips"
+        "alt": "Red Lips",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/red-lips-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/red-lips-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/red-lips-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-bully-live",
@@ -1846,18 +2305,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/BULLY_LIVE.c920ff35.png",
+    "icon": "assets/artwork/bully-live-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/BULLY_LIVE.c920ff35.png",
+        "src": "assets/artwork/bully-live.webp",
         "caption": "Bully Live",
-        "alt": "Bully Live"
+        "alt": "Bully Live",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/bully-live-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/bully-live-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/bully-live-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-can-i-kick-it",
@@ -1866,18 +2332,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/f37e1e681be0a504972d02ebbc97bc962337f3c2.png",
+    "icon": "assets/artwork/can-i-kick-it-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/f37e1e681be0a504972d02ebbc97bc962337f3c2.png",
+        "src": "assets/artwork/can-i-kick-it.webp",
         "caption": "Can I Kick It?",
-        "alt": "Can I Kick It?"
+        "alt": "Can I Kick It?",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/can-i-kick-it-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/can-i-kick-it-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/can-i-kick-it-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-partner-clean",
@@ -1886,18 +2359,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/partner_clean.6f0e184b.png",
+    "icon": "assets/artwork/partner-clean-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/partner_clean.6f0e184b.png",
+        "src": "assets/artwork/partner-clean.webp",
         "caption": "Partner Clean",
-        "alt": "Partner Clean"
+        "alt": "Partner Clean",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/partner-clean-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/partner-clean-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/partner-clean-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-till-3am",
@@ -1906,18 +2386,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/till_3am.eb773e10.png",
+    "icon": "assets/artwork/till-3am-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/till_3am.eb773e10.png",
+        "src": "assets/artwork/till-3am.webp",
         "caption": "Till 3am",
-        "alt": "Till 3am"
+        "alt": "Till 3am",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/till-3am-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/till-3am-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/till-3am-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-can-you-say-the-same",
@@ -1926,18 +2413,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/can_you_say_the_same.dafdb021.png",
+    "icon": "assets/artwork/can-you-say-the-same-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/can_you_say_the_same.dafdb021.png",
+        "src": "assets/artwork/can-you-say-the-same.webp",
         "caption": "Can You Say The Same",
-        "alt": "Can You Say The Same"
+        "alt": "Can You Say The Same",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/can-you-say-the-same-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/can-you-say-the-same-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/can-you-say-the-same-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-we-don-t-trust-you",
@@ -1946,18 +2440,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/a4b88ab94a06341acdb1606000b7184de7b12ef6.png",
+    "icon": "assets/artwork/we-don-t-trust-you-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/a4b88ab94a06341acdb1606000b7184de7b12ef6.png",
+        "src": "assets/artwork/we-don-t-trust-you.webp",
         "caption": "We Don't Trust You",
-        "alt": "We Don't Trust You"
+        "alt": "We Don't Trust You",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/we-don-t-trust-you-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/we-don-t-trust-you-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/we-don-t-trust-you-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-kylo-ren-stand",
@@ -1966,18 +2467,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/kylo_ren_stand.4396fb9e.png",
+    "icon": "assets/artwork/kylo-ren-stand-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/kylo_ren_stand.4396fb9e.png",
+        "src": "assets/artwork/kylo-ren-stand.webp",
         "caption": "Kylo Ren Stand",
-        "alt": "Kylo Ren Stand"
+        "alt": "Kylo Ren Stand",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/kylo-ren-stand-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/kylo-ren-stand-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/kylo-ren-stand-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-we-go-next",
@@ -1986,18 +2494,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/we_go_next.205a1069.png",
+    "icon": "assets/artwork/we-go-next-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/we_go_next.205a1069.png",
+        "src": "assets/artwork/we-go-next.webp",
         "caption": "We Go Next",
-        "alt": "We Go Next"
+        "alt": "We Go Next",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/we-go-next-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/we-go-next-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/we-go-next-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-euphoric",
@@ -2006,18 +2521,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/euphoric.ba113150.png",
+    "icon": "assets/artwork/euphoric-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/euphoric.ba113150.png",
+        "src": "assets/artwork/euphoric.webp",
         "caption": "Euphoric",
-        "alt": "Euphoric"
+        "alt": "Euphoric",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/euphoric-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/euphoric-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/euphoric-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-all-day",
@@ -2026,18 +2548,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/d965c55321af360f6a3c59e5f4cfd499cfe74230.png",
+    "icon": "assets/artwork/all-day-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/d965c55321af360f6a3c59e5f4cfd499cfe74230.png",
+        "src": "assets/artwork/all-day.webp",
         "caption": "All Day",
-        "alt": "All Day"
+        "alt": "All Day",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/all-day-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/all-day-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/all-day-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-marty-supreme-ii",
@@ -2046,18 +2575,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/51f047fcb3ebfa2a27d349cc558c1016f07c71fe.png",
+    "icon": "assets/artwork/marty-supreme-ii-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/51f047fcb3ebfa2a27d349cc558c1016f07c71fe.png",
+        "src": "assets/artwork/marty-supreme-ii.webp",
         "caption": "Marty Supreme II",
-        "alt": "Marty Supreme II"
+        "alt": "Marty Supreme II",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/marty-supreme-ii-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/marty-supreme-ii-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/marty-supreme-ii-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-crystal",
@@ -2066,18 +2602,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/6c0b2614d2a71309374ac71df8eea13bbaaaa02e.png",
+    "icon": "assets/artwork/crystal-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/6c0b2614d2a71309374ac71df8eea13bbaaaa02e.png",
+        "src": "assets/artwork/crystal.webp",
         "caption": "Crystal",
-        "alt": "Crystal"
+        "alt": "Crystal",
+        "width": 900,
+        "height": 900,
+        "preview": "assets/artwork/crystal-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/crystal-small.webp"
       }
     ],
     "width": 900,
-    "height": 900
+    "height": 900,
+    "iconSmall": "assets/artwork/crystal-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-quick-break",
@@ -2086,18 +2629,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/b5fbd7e94bb3b35c7e005c953f8403de3e43c31e.png",
+    "icon": "assets/artwork/quick-break-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/b5fbd7e94bb3b35c7e005c953f8403de3e43c31e.png",
+        "src": "assets/artwork/quick-break.webp",
         "caption": "Quick Break",
-        "alt": "Quick Break"
+        "alt": "Quick Break",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/quick-break-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/quick-break-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/quick-break-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-frog",
@@ -2106,18 +2656,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/4165bc4a025f648e23d505e33867b910c214c10f.png",
+    "icon": "assets/artwork/frog-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/4165bc4a025f648e23d505e33867b910c214c10f.png",
+        "src": "assets/artwork/frog.webp",
         "caption": "Frog",
-        "alt": "Frog"
+        "alt": "Frog",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/frog-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/frog-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/frog-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-the-coldest-story",
@@ -2126,18 +2683,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/b82ce1c9022e58d026a88c41ee577a59d03937f9.png",
+    "icon": "assets/artwork/the-coldest-story-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/b82ce1c9022e58d026a88c41ee577a59d03937f9.png",
+        "src": "assets/artwork/the-coldest-story.webp",
         "caption": "The Coldest Story",
-        "alt": "The Coldest Story"
+        "alt": "The Coldest Story",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/the-coldest-story-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/the-coldest-story-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/the-coldest-story-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-snoopy-sunday",
@@ -2146,18 +2710,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/snoopy_sunday.8ebe1c03.png",
+    "icon": "assets/artwork/snoopy-sunday-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/snoopy_sunday.8ebe1c03.png",
+        "src": "assets/artwork/snoopy-sunday.webp",
         "caption": "Snoopy Sunday",
-        "alt": "Snoopy Sunday"
+        "alt": "Snoopy Sunday",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/snoopy-sunday-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/snoopy-sunday-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/snoopy-sunday-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-playable",
@@ -2166,18 +2737,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/playable.241849fb.png",
+    "icon": "assets/artwork/playable-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/playable.241849fb.png",
+        "src": "assets/artwork/playable.webp",
         "caption": "Playable",
-        "alt": "Playable"
+        "alt": "Playable",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/playable-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/playable-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/playable-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-loving-you-is-easy",
@@ -2186,18 +2764,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/420468b7334a990ff63bd78d0d7bf278655e27ba.png",
+    "icon": "assets/artwork/loving-you-is-easy-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/420468b7334a990ff63bd78d0d7bf278655e27ba.png",
+        "src": "assets/artwork/loving-you-is-easy.webp",
         "caption": "Loving You Is Easy",
-        "alt": "Loving You Is Easy"
+        "alt": "Loving You Is Easy",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/loving-you-is-easy-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/loving-you-is-easy-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/loving-you-is-easy-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-sunken",
@@ -2206,18 +2791,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/sunken.18dba0c2.png",
+    "icon": "assets/artwork/sunken-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/sunken.18dba0c2.png",
+        "src": "assets/artwork/sunken.webp",
         "caption": "Sunken",
-        "alt": "Sunken"
+        "alt": "Sunken",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/sunken-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/sunken-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/sunken-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-marty-supreme",
@@ -2226,18 +2818,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/e00edf4a60264f6fd0e3b3672afb4fdb9a403f63.png",
+    "icon": "assets/artwork/marty-supreme-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/e00edf4a60264f6fd0e3b3672afb4fdb9a403f63.png",
+        "src": "assets/artwork/marty-supreme.webp",
         "caption": "Marty Supreme",
-        "alt": "Marty Supreme"
+        "alt": "Marty Supreme",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/marty-supreme-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/marty-supreme-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/marty-supreme-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-just-you",
@@ -2246,18 +2845,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/just_you.2c6c9d67.png",
+    "icon": "assets/artwork/just-you-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/just_you.2c6c9d67.png",
+        "src": "assets/artwork/just-you.webp",
         "caption": "Just You",
-        "alt": "Just You"
+        "alt": "Just You",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/just-you-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/just-you-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/just-you-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-the-comfort-of-nothing",
@@ -2266,18 +2872,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/116845f258eba5d99aae853785b2ed7abfcd45d4.png",
+    "icon": "assets/artwork/the-comfort-of-nothing-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/116845f258eba5d99aae853785b2ed7abfcd45d4.png",
+        "src": "assets/artwork/the-comfort-of-nothing.webp",
         "caption": "The Comfort of Nothing",
-        "alt": "The Comfort of Nothing"
+        "alt": "The Comfort of Nothing",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/the-comfort-of-nothing-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/the-comfort-of-nothing-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/the-comfort-of-nothing-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-stress",
@@ -2286,18 +2899,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/4e5291af329eca938e47db78551ed01262179efd.png",
+    "icon": "assets/artwork/stress-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/4e5291af329eca938e47db78551ed01262179efd.png",
+        "src": "assets/artwork/stress.webp",
         "caption": "Stress",
-        "alt": "Stress"
+        "alt": "Stress",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/stress-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/stress-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/stress-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-meet-your-match",
@@ -2306,18 +2926,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/cdb0516bdca48adb5ce84bdc3f0de49797cab21c.png",
+    "icon": "assets/artwork/meet-your-match-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/cdb0516bdca48adb5ce84bdc3f0de49797cab21c.png",
+        "src": "assets/artwork/meet-your-match.webp",
         "caption": "Meet Your Match",
-        "alt": "Meet Your Match"
+        "alt": "Meet Your Match",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/meet-your-match-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/meet-your-match-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/meet-your-match-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-maul",
@@ -2326,18 +2953,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/maul.1549f7c0.png",
+    "icon": "assets/artwork/maul-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/maul.1549f7c0.png",
+        "src": "assets/artwork/maul.webp",
         "caption": "Maul",
-        "alt": "Maul"
+        "alt": "Maul",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/maul-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/maul-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/maul-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-do-something-imperfectly-or-do-nothing-flawlessly",
@@ -2346,18 +2980,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/do_simething_imperfectly_or_do_nothing_flawlessly.496a0802.png",
+    "icon": "assets/artwork/do-something-imperfectly-or-do-nothing-flawlessly-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/do_simething_imperfectly_or_do_nothing_flawlessly.496a0802.png",
+        "src": "assets/artwork/do-something-imperfectly-or-do-nothing-flawlessly.webp",
         "caption": "Do Something Imperfectly Or Do Nothing Flawlessly",
-        "alt": "Do Something Imperfectly Or Do Nothing Flawlessly"
+        "alt": "Do Something Imperfectly Or Do Nothing Flawlessly",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/do-something-imperfectly-or-do-nothing-flawlessly-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/do-something-imperfectly-or-do-nothing-flawlessly-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/do-something-imperfectly-or-do-nothing-flawlessly-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-punk-love",
@@ -2366,18 +3007,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/f59fabe93e2547a2721790a7b92264be05eb664a.png",
+    "icon": "assets/artwork/punk-love-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/f59fabe93e2547a2721790a7b92264be05eb664a.png",
+        "src": "assets/artwork/punk-love.webp",
         "caption": "Punk Love",
-        "alt": "Punk Love"
+        "alt": "Punk Love",
+        "width": 900,
+        "height": 900,
+        "preview": "assets/artwork/punk-love-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/punk-love-small.webp"
       }
     ],
     "width": 900,
-    "height": 900
+    "height": 900,
+    "iconSmall": "assets/artwork/punk-love-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-interstellar",
@@ -2386,18 +3034,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/bdf2f05fbf249d429e1fa63b71486a063ba2b15d.png",
+    "icon": "assets/artwork/interstellar-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/bdf2f05fbf249d429e1fa63b71486a063ba2b15d.png",
+        "src": "assets/artwork/interstellar.webp",
         "caption": "Interstellar",
-        "alt": "Interstellar"
+        "alt": "Interstellar",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/interstellar-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/interstellar-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/interstellar-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-punisher",
@@ -2406,18 +3061,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/Punisher.c2ee9d42.png",
+    "icon": "assets/artwork/punisher-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/Punisher.c2ee9d42.png",
+        "src": "assets/artwork/punisher.webp",
         "caption": "Punisher",
-        "alt": "Punisher"
+        "alt": "Punisher",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/punisher-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/punisher-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/punisher-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-inside",
@@ -2426,18 +3088,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/2e637325bfa95fe7ff8df8e49fd941bc72f75d48.png",
+    "icon": "assets/artwork/inside-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/2e637325bfa95fe7ff8df8e49fd941bc72f75d48.png",
+        "src": "assets/artwork/inside.webp",
         "caption": "Inside",
-        "alt": "Inside"
+        "alt": "Inside",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/inside-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/inside-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/inside-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-pink-dress",
@@ -2446,18 +3115,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/fa641cc36fbd1974def4d6b3e2dcfe419d6d21b4.png",
+    "icon": "assets/artwork/pink-dress-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/fa641cc36fbd1974def4d6b3e2dcfe419d6d21b4.png",
+        "src": "assets/artwork/pink-dress.webp",
         "caption": "Pink Dress",
-        "alt": "Pink Dress"
+        "alt": "Pink Dress",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/pink-dress-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/pink-dress-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/pink-dress-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-6pm-on-monday",
@@ -2466,18 +3142,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/6pm_on_monday.4a5ab2d6.png",
+    "icon": "assets/artwork/6pm-on-monday-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/6pm_on_monday.4a5ab2d6.png",
+        "src": "assets/artwork/6pm-on-monday.webp",
         "caption": "6pm On Monday",
-        "alt": "6pm On Monday"
+        "alt": "6pm On Monday",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/6pm-on-monday-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/6pm-on-monday-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/6pm-on-monday-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-the-bat",
@@ -2486,18 +3169,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/The_Bat.9bfd8a4c.png",
+    "icon": "assets/artwork/the-bat-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/The_Bat.9bfd8a4c.png",
+        "src": "assets/artwork/the-bat.webp",
         "caption": "The Bat",
-        "alt": "The Bat"
+        "alt": "The Bat",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/the-bat-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/the-bat-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/the-bat-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-man-slips-on-banana",
@@ -2506,18 +3196,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/77daa1fe121e404c59da9c01c83c9197ea581290.png",
+    "icon": "assets/artwork/man-slips-on-banana-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/77daa1fe121e404c59da9c01c83c9197ea581290.png",
+        "src": "assets/artwork/man-slips-on-banana.webp",
         "caption": "Man Slips On Banana",
-        "alt": "Man Slips On Banana"
+        "alt": "Man Slips On Banana",
+        "width": 900,
+        "height": 900,
+        "preview": "assets/artwork/man-slips-on-banana-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/man-slips-on-banana-small.webp"
       }
     ],
     "width": 900,
-    "height": 900
+    "height": 900,
+    "iconSmall": "assets/artwork/man-slips-on-banana-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-weekend",
@@ -2526,18 +3223,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/1881059704fb57c51c6aa2c419e63c8be9ffb2a5.png",
+    "icon": "assets/artwork/weekend-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/1881059704fb57c51c6aa2c419e63c8be9ffb2a5.png",
+        "src": "assets/artwork/weekend.webp",
         "caption": "Weekend",
-        "alt": "Weekend"
+        "alt": "Weekend",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/weekend-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/weekend-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/weekend-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-porter-x-skrill",
@@ -2546,18 +3250,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/porter_x_skrill.cd1fcec6.png",
+    "icon": "assets/artwork/porter-x-skrill-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/porter_x_skrill.cd1fcec6.png",
+        "src": "assets/artwork/porter-x-skrill.webp",
         "caption": "Porter x Skrill",
-        "alt": "Porter x Skrill"
+        "alt": "Porter x Skrill",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/porter-x-skrill-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/porter-x-skrill-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/porter-x-skrill-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-themself",
@@ -2566,18 +3277,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/19fa2fa66bc86ceddfbd116b1478f02df0fafd3a.png",
+    "icon": "assets/artwork/themself-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/19fa2fa66bc86ceddfbd116b1478f02df0fafd3a.png",
+        "src": "assets/artwork/themself.webp",
         "caption": "Themself",
-        "alt": "Themself"
+        "alt": "Themself",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/themself-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/themself-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/themself-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-xan",
@@ -2586,18 +3304,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/xan.3ddc4a4f.png",
+    "icon": "assets/artwork/xan-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/xan.3ddc4a4f.png",
+        "src": "assets/artwork/xan.webp",
         "caption": "Xan",
-        "alt": "Xan"
+        "alt": "Xan",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/xan-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/xan-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/xan-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-prawn",
@@ -2606,18 +3331,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/3b0564b8efccc9f9fb72e86991b842744088a9d7.png",
+    "icon": "assets/artwork/prawn-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/3b0564b8efccc9f9fb72e86991b842744088a9d7.png",
+        "src": "assets/artwork/prawn.webp",
         "caption": "Prawn",
-        "alt": "Prawn"
+        "alt": "Prawn",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/prawn-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/prawn-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/prawn-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-should-smile",
@@ -2626,18 +3358,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/should_smile.2d949f77.png",
+    "icon": "assets/artwork/should-smile-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/should_smile.2d949f77.png",
+        "src": "assets/artwork/should-smile.webp",
         "caption": "Should Smile",
-        "alt": "Should Smile"
+        "alt": "Should Smile",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/should-smile-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/should-smile-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/should-smile-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-white-lines",
@@ -2646,18 +3385,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/white_lines.bf39dfc0.png",
+    "icon": "assets/artwork/white-lines-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/white_lines.bf39dfc0.png",
+        "src": "assets/artwork/white-lines.webp",
         "caption": "White Lines",
-        "alt": "White Lines"
+        "alt": "White Lines",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/white-lines-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/white-lines-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/white-lines-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-long-way-ahead",
@@ -2666,18 +3412,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/long_way_ahead.cd92387e.png",
+    "icon": "assets/artwork/long-way-ahead-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/long_way_ahead.cd92387e.png",
+        "src": "assets/artwork/long-way-ahead.webp",
         "caption": "Long Way Ahead",
-        "alt": "Long Way Ahead"
+        "alt": "Long Way Ahead",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/long-way-ahead-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/long-way-ahead-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/long-way-ahead-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-i-thought-of-you-and-made-a-playlist",
@@ -2686,18 +3439,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/i_thought_of_you_and_made_a_playlist.b1bcf30e.png",
+    "icon": "assets/artwork/i-thought-of-you-and-made-a-playlist-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/i_thought_of_you_and_made_a_playlist.b1bcf30e.png",
+        "src": "assets/artwork/i-thought-of-you-and-made-a-playlist.webp",
         "caption": "I Thought Of You And Made A Playlist",
-        "alt": "I Thought Of You And Made A Playlist"
+        "alt": "I Thought Of You And Made A Playlist",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/i-thought-of-you-and-made-a-playlist-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/i-thought-of-you-and-made-a-playlist-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/i-thought-of-you-and-made-a-playlist-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-sleepyhead",
@@ -2706,18 +3466,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/sleepyhead.85ab58f9.png",
+    "icon": "assets/artwork/sleepyhead-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/sleepyhead.85ab58f9.png",
+        "src": "assets/artwork/sleepyhead.webp",
         "caption": "Sleepyhead",
-        "alt": "Sleepyhead"
+        "alt": "Sleepyhead",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/sleepyhead-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/sleepyhead-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/sleepyhead-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-forder",
@@ -2726,18 +3493,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/forder.1eb05c45.png",
+    "icon": "assets/artwork/forder-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/forder.1eb05c45.png",
+        "src": "assets/artwork/forder.webp",
         "caption": "Forder",
-        "alt": "Forder"
+        "alt": "Forder",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/forder-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/forder-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/forder-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-fly-me-away",
@@ -2746,18 +3520,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/eea2c8a64709276115627ce7ebb76e993d2d1cca.png",
+    "icon": "assets/artwork/fly-me-away-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/eea2c8a64709276115627ce7ebb76e993d2d1cca.png",
+        "src": "assets/artwork/fly-me-away.webp",
         "caption": "Fly Me Away",
-        "alt": "Fly Me Away"
+        "alt": "Fly Me Away",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/fly-me-away-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/fly-me-away-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/fly-me-away-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-stay-happy",
@@ -2766,18 +3547,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/f7bae5d0690c5e18b3aa500daa8eaa77f6945625.png",
+    "icon": "assets/artwork/stay-happy-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/f7bae5d0690c5e18b3aa500daa8eaa77f6945625.png",
+        "src": "assets/artwork/stay-happy.webp",
         "caption": "Stay Happy",
-        "alt": "Stay Happy"
+        "alt": "Stay Happy",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/stay-happy-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/stay-happy-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/stay-happy-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-you-need-a-break",
@@ -2786,18 +3574,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/you_need_a_break.4865fbe3.png",
+    "icon": "assets/artwork/you-need-a-break-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/you_need_a_break.4865fbe3.png",
+        "src": "assets/artwork/you-need-a-break.webp",
         "caption": "You Need A Break",
-        "alt": "You Need A Break"
+        "alt": "You Need A Break",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/you-need-a-break-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/you-need-a-break-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/you-need-a-break-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-shawty",
@@ -2806,18 +3601,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/shawty.3e53f075.png",
+    "icon": "assets/artwork/shawty-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/shawty.3e53f075.png",
+        "src": "assets/artwork/shawty.webp",
         "caption": "Shawty",
-        "alt": "Shawty"
+        "alt": "Shawty",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/shawty-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/shawty-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/shawty-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-better-call-saul",
@@ -2826,18 +3628,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/6290d920a7539c5fa12a1e2f99878780d0537d24.png",
+    "icon": "assets/artwork/better-call-saul-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/6290d920a7539c5fa12a1e2f99878780d0537d24.png",
+        "src": "assets/artwork/better-call-saul.webp",
         "caption": "Better Call Saul",
-        "alt": "Better Call Saul"
+        "alt": "Better Call Saul",
+        "width": 1015,
+        "height": 1350,
+        "preview": "assets/artwork/better-call-saul-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/better-call-saul-small.webp"
       }
     ],
     "width": 1015,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/better-call-saul-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-the-last-photograph",
@@ -2846,18 +3655,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/342b917c55c2c14fbac72b81467b481ea5747877.png",
+    "icon": "assets/artwork/the-last-photograph-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/342b917c55c2c14fbac72b81467b481ea5747877.png",
+        "src": "assets/artwork/the-last-photograph.webp",
         "caption": "The Last Photograph",
-        "alt": "The Last Photograph"
+        "alt": "The Last Photograph",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/the-last-photograph-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/the-last-photograph-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/the-last-photograph-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "art-bleach",
@@ -2866,18 +3682,25 @@ const projects = [
     "description": "Artwork",
     "tagline": "Artwork by Leo Lune",
     "detail": "",
-    "icon": "_assets/v11/c69d8961e5b72493d433a24c24e2a7565b7ea592.png",
+    "icon": "assets/artwork/bleach-preview.webp",
     "bg": "#eceae5",
     "url": null,
     "media": [
       {
-        "src": "_assets/v11/c69d8961e5b72493d433a24c24e2a7565b7ea592.png",
+        "src": "assets/artwork/bleach.webp",
         "caption": "Bleach",
-        "alt": "Bleach"
+        "alt": "Bleach",
+        "width": 1080,
+        "height": 1350,
+        "preview": "assets/artwork/bleach-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/artwork/bleach-small.webp"
       }
     ],
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "iconSmall": "assets/artwork/bleach-small.webp",
+    "iconWidth": 800
   },
   {
     "id": "film-fdxEiVy-p94",

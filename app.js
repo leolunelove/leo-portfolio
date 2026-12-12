@@ -51,7 +51,10 @@ const collection=document.querySelector('#collection'),dialog=document.querySele
 let navigationRevision=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,source=null,busy=false,projectClosing=false,pendingProjectClose=null;
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function icon(p){return p.icon?`<img src="${p.icon}" alt="" loading="lazy" decoding="async" ${p.width?`width="${p.width}" height="${p.height}"`:""}>`:`<span>${p.symbol}</span>`}
+function imageSources(src,small,width,sizes){
+ return `src="${escapeHTML(src)}"${small&&small!==src?` srcset="${escapeHTML(small)} 480w, ${escapeHTML(src)} ${width}w" sizes="${sizes}"`:''}`;
+}
+function icon(p){return p.icon?`<img ${imageSources(p.icon,p.iconSmall,p.iconWidth,'(max-width:600px) calc((100vw - 54px)/2), (max-width:950px) calc((100vw - 96px)/2), 400px')} alt="" loading="lazy" decoding="async" ${p.width?`width="${p.width}" height="${p.height}"`:""}>`:`<span>${p.symbol}</span>`}
 function controlIcon(name) {
  const paths = {
   previous: '<path d="m14.5 7-5 5 5 5"/>',
@@ -164,9 +167,10 @@ function projectGallery(project) {
  const screenshots = [];
  project.media.forEach((image, index) => {
   const src = escapeHTML(image.src);
-  const preview = escapeHTML(image.preview || image.src);
+  const preview = image.preview || image.src;
   const size = image.width && image.height ? ` width="${image.width}" height="${image.height}"` : '';
-  const figure = `<figure><a href="${src}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img src="${preview}" alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async"${size}><span class="image-expand" aria-hidden="true">${controlIcon('outward')}</span></a></figure>`;
+  const sizes = project.category === 'Branding' && project.media.length > 1 ? '(max-width:600px) calc((100vw - 54px)/2), 425px' : '(max-width:600px) calc(100vw - 40px), 850px';
+  const figure = `<figure><a href="${src}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img ${imageSources(preview,image.small,image.previewWidth,sizes)} alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async"${size}><span class="image-expand" aria-hidden="true">${controlIcon('outward')}</span></a></figure>`;
   (image.kind === 'website' ? screenshots : identity).push(figure);
  });
 
@@ -306,12 +310,22 @@ function showImage(index,{origin=null,direction=0}={}){
    imageMotion(img,[{opacity:0,transform:`translateX(${direction*12}px)`},{opacity:1,transform:'none'}]);
   }
   if(outgoing)imageMotion(outgoing,[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-direction*8}px)`}],motion.shift).then(()=>outgoing.remove());
+  // Finish the requested image before spending bandwidth on the next one.
+  const connection=navigator.connection;
+  if(imageProject.media.length>1&&!connection?.saveData&&!/2g/.test(connection?.effectiveType||'')){
+   const warmNext=()=>{
+    if(request!==imageRequest||!imageProject||!imageViewer.open||document.hidden||closingDialogs.has(imageViewer))return;
+    const next=imageProject.media[(imageIndex+1)%imageProject.media.length];
+    const preload=new Image();preload.fetchPriority='low';preload.src=next.src;
+   };
+   if('requestIdleCallback' in window)window.requestIdleCallback(warmNext,{timeout:1500});
+   else setTimeout(warmNext,500);
+  }
  }).catch(()=>{
   if(request!==imageRequest||closingDialogs.has(imageViewer))return;
   stopImageMotion();img.hidden=true;displayedImageIndex=-1;
   imageViewer.classList.remove('image-loading');imageViewer.classList.add('image-failed');error.hidden=false;updateImageControls();
  });
- for(const offset of [-1,1]){const adjacent=imageProject.media[(imageIndex+offset+imageProject.media.length)%imageProject.media.length];if(adjacent){const preload=new Image();preload.src=adjacent.src;}}
 }
 function openImage(index,trigger,project=active){
  if(imageViewer.open||closingDialogs.has(imageViewer))return;
@@ -331,10 +345,11 @@ function openImage(index,trigger,project=active){
  imageViewer.querySelector('.viewer-prev').disabled=single;
  imageViewer.querySelector('.viewer-next').disabled=single;
  imageViewer.classList.remove('image-failed','image-preview');
- imageViewer.querySelector('.viewer-thumbs').innerHTML=project.category==='Artwork'?'':imageProject.media.map((m,i)=>`<button data-view-image="${i}" aria-label="View image ${i+1}: ${escapeHTML(m.caption)}" aria-pressed="false"><img src="${escapeHTML(m.preview || m.src)}" alt="" loading="lazy"></button>`).join('');
+ imageViewer.querySelector('.viewer-thumbs').innerHTML=project.category==='Artwork'?'':imageProject.media.map((m,i)=>`<button data-view-image="${i}" aria-label="View image ${i+1}: ${escapeHTML(m.caption)}" aria-pressed="false"><img src="${escapeHTML(m.small || m.preview || m.src)}" alt="" loading="lazy"></button>`).join('');
  imageViewer.classList.toggle('artwork-viewer',imageProject.category==='Artwork');imageViewer.classList.toggle('single-image',single);presentDialog(imageViewer);imageViewer.scrollTop=0;
  // Paint the cached feed image immediately while its original decodes.
- const item=imageProject.media[index],preview=item.preview&&item.preview!==item.src?item.preview:null;
+ const item=imageProject.media[index],cached=trigger?.querySelector('img')?.currentSrc;
+ const preview=cached&&cached!==item.src?cached:item.preview&&item.preview!==item.src?item.preview:null;
  if(preview){
   img.src=preview;img.alt=item.alt||item.caption||'';img.hidden=false;
   imageIndex=index;displayedImageIndex=index;imageViewer.classList.add('image-preview');updateImageControls();
@@ -415,7 +430,10 @@ function closePreview(){
  const button=surface.querySelector('.load-preview');if(button){button.setAttribute('aria-expanded','false');button.textContent='Load preview ↗'}
 }
 
-function updateClock(){document.querySelector('#gi-clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Gibraltar',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date()).toUpperCase()}updateClock();setInterval(updateClock,1000);
+const clockFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Gibraltar',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+const clockLabel=document.querySelector('#gi-clock');
+function updateClock(){clockLabel.textContent=clockFormat.format(new Date()).toUpperCase()}
+updateClock();setInterval(()=>{if(!document.hidden)updateClock()},1000);
 
 collection.addEventListener('click',e=>{const c=e.target.closest('[data-channel]');if(c)selectMedia(c.dataset.channel);const v=e.target.closest('[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video))});
 

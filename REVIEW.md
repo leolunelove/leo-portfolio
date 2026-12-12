@@ -69,3 +69,11 @@ The browser-history interruption test found that Back then Forward during a clos
 Physical touch devices, Safari, native OS preference switching, screen-reader operation and the external email-app handoff were not exercised. YouTube embeds loaded, but every video across all collections was not played. Full network throttling and every third-party website's embedding policy were not tested. A nested branding image viewer still shares its parent's project hash; image-level history is limited to Artwork.
 
 Temporary QA fixture files were removed after checks. Screenshots: [desktop](../portfolio-six-pass-desktop-20261124.jpg), [phone](../portfolio-six-pass-mobile-20261124.jpg).
+
+## Asset optimisation — 12 December 2026
+
+The deployed asset set was reduced from 195.1 MB to approximately 75 MB. Superseded PNG/JPEG exports and the unused standalone Brandbun prototype were removed. Current project descriptions, hidden states, image counts, full image dimensions and transparency were preserved. Images use WebP, with lossless encoding retained where comparable in size, and responsive 480px/800px variants for browsing. Source exports remain recoverable in Git history.
+
+Automated checks covered every referenced image, decoding, full dimensions, alpha preservation, absence of orphaned assets, responsive source markup, unchanged project content, 99 unique artwork records, randomized artwork order, selected-image request priority, data-saving rules, stale request guards and retry recovery. JavaScript syntax and Git whitespace checks passed. Original and optimised artwork/branding samples were visually compared.
+
+Browser automation failed to start with an operating-system permission error in this pass. The browser checks recorded above belong to earlier reviews; current desktop/mobile layout and physical-device checks were not repeated. CSS layout and motion styles were unchanged.
