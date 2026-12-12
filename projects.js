@@ -159,7 +159,9 @@ const projects = [
       {
         "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/thumbnail.9a874f82.png",
         "caption": "Calpernia",
-        "alt": "Calpernia — Branding & Identity"
+        "alt": "Calpernia — Branding & Identity",
+        "width": 1400,
+        "height": 1096
       }
     ],
     "url": null,
@@ -178,7 +180,9 @@ const projects = [
       {
         "src": "_components/v2/18864f981f373a9a6aa98349a87753143411bff2/01.10122c17.png",
         "caption": "Remedy",
-        "alt": "Remedy — Branding & Identity"
+        "alt": "Remedy — Branding & Identity",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -197,7 +201,9 @@ const projects = [
       {
         "src": "_assets/v11/c1d6d13aee00cc46ffd522f446232424cae77065.png",
         "caption": "Flowstone",
-        "alt": "Flowstone — Branding & Identity"
+        "alt": "Flowstone — Branding & Identity",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -216,7 +222,9 @@ const projects = [
       {
         "src": "_assets/v11/41e86778cb88f475673662647df3f53ba11aeb84.png",
         "caption": "BlueBuff",
-        "alt": "BlueBuff — Identity System"
+        "alt": "BlueBuff — Identity System",
+        "width": 3840,
+        "height": 2160
       }
     ],
     "url": null,
@@ -235,7 +243,9 @@ const projects = [
       {
         "src": "_assets/v11/a2598fed2f2836478fa8ed7ea439b532aa165f0d.png",
         "caption": "DesignGuy",
-        "alt": "DesignGuy — Personal Branding"
+        "alt": "DesignGuy — Personal Branding",
+        "width": 3840,
+        "height": 2160
       }
     ],
     "url": null,
@@ -254,7 +264,9 @@ const projects = [
       {
         "src": "_assets/v11/bd8a6f9c5222eebb4c0de06e1820583f5b616520.png",
         "caption": "3Flow",
-        "alt": "3Flow — Visual Identity"
+        "alt": "3Flow — Visual Identity",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -292,7 +304,9 @@ const projects = [
       {
         "src": "_assets/v11/7276dbfb850674d502fc7eff8d5940d65e4fcb27.png",
         "caption": "Serenity Now",
-        "alt": "Serenity Now — Brand Identity"
+        "alt": "Serenity Now — Brand Identity",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -311,7 +325,9 @@ const projects = [
       {
         "src": "_assets/v11/566ab007b817ba06d13528f688e252f3b915dc22.png",
         "caption": "MushLife",
-        "alt": "MushLife — Brand Identity"
+        "alt": "MushLife — Brand Identity",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -330,7 +346,9 @@ const projects = [
       {
         "src": "_assets/v11/b306864c2caa3f5b5211f8c79fac3b75e9effc8a.png",
         "caption": "LoveMushSupplies",
-        "alt": "LoveMushSupplies — Branding & Packaging"
+        "alt": "LoveMushSupplies — Branding & Packaging",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -425,7 +443,9 @@ const projects = [
       {
         "src": "_assets/v11/a237c059d8982b627777cee70c420543826b0917.png",
         "caption": "ITPD Movies",
-        "alt": "ITPD Movies — Brand Identity"
+        "alt": "ITPD Movies — Brand Identity",
+        "width": 1920,
+        "height": 1080
       }
     ],
     "url": null,
@@ -445,7 +465,9 @@ const projects = [
       {
         "src": "assets/web/poston.webp",
         "caption": "Poston website",
-        "alt": "Poston — social planner website."
+        "alt": "Poston — social planner website.",
+        "width": 1265,
+        "height": 712
       }
     ]
   },
@@ -463,7 +485,9 @@ const projects = [
       {
         "src": "assets/web/pasteboard.webp",
         "caption": "Pasteboard website",
-        "alt": "Pasteboard — visual workspace website."
+        "alt": "Pasteboard — visual workspace website.",
+        "width": 1265,
+        "height": 712
       }
     ]
   },
@@ -481,7 +505,9 @@ const projects = [
       {
         "src": "assets/web/rockside.webp",
         "caption": "Rockside website",
-        "alt": "Rockside — talent agency website."
+        "alt": "Rockside — talent agency website.",
+        "width": 1265,
+        "height": 712
       }
     ]
   },
@@ -499,7 +525,9 @@ const projects = [
       {
         "src": "assets/web/brandbun.webp",
         "caption": "Brandbun website",
-        "alt": "Brandbun — brand guides website."
+        "alt": "Brandbun — brand guides website.",
+        "width": 1280,
+        "height": 720
       }
     ]
   },
@@ -517,7 +545,9 @@ const projects = [
       {
         "src": "assets/web/monkey4media.webp",
         "caption": "Monkey4Media website",
-        "alt": "Monkey4Media — film showcase website."
+        "alt": "Monkey4Media — film showcase website.",
+        "width": 1265,
+        "height": 712
       }
     ]
   },
@@ -535,7 +565,9 @@ const projects = [
       {
         "src": "assets/web/rewindtv.webp",
         "caption": "RewindTV website",
-        "alt": "RewindTV — online television website."
+        "alt": "RewindTV — online television website.",
+        "width": 1280,
+        "height": 720
       }
     ]
   },
@@ -553,7 +585,9 @@ const projects = [
       {
         "src": "assets/web/fallingblocks.webp",
         "caption": "FallingBlocks website",
-        "alt": "FallingBlocks — block puzzle website."
+        "alt": "FallingBlocks — block puzzle website.",
+        "width": 1280,
+        "height": 720
       }
     ]
   },
@@ -571,7 +605,9 @@ const projects = [
       {
         "src": "assets/web/steamachieve.webp",
         "caption": "SteamAchieve website",
-        "alt": "SteamAchieve — achievement tracker website."
+        "alt": "SteamAchieve — achievement tracker website.",
+        "width": 1265,
+        "height": 712
       }
     ]
   },
@@ -589,7 +625,9 @@ const projects = [
       {
         "src": "assets/web/littleboard.webp",
         "caption": "Littleboard website",
-        "alt": "Littleboard — shared task board website."
+        "alt": "Littleboard — shared task board website.",
+        "width": 1265,
+        "height": 677
       }
     ]
   },
@@ -607,7 +645,9 @@ const projects = [
       {
         "src": "assets/web/pocketcompress.webp",
         "caption": "PocketCompress website",
-        "alt": "PocketCompress — image tool website."
+        "alt": "PocketCompress — image tool website.",
+        "width": 1280,
+        "height": 720
       }
     ]
   },
@@ -625,7 +665,9 @@ const projects = [
       {
         "src": "assets/web/tether.webp",
         "caption": "Tether interface",
-        "alt": "Tether welcome screen with options to start a space, join an invitation or try a sample."
+        "alt": "Tether welcome screen with options to start a space, join an invitation or try a sample.",
+        "width": 1200,
+        "height": 1600
       }
     ]
   },
@@ -643,7 +685,9 @@ const projects = [
       {
         "src": "assets/web/memos.webp",
         "caption": "Memos website",
-        "alt": "Memos — voice recorder website."
+        "alt": "Memos — voice recorder website.",
+        "width": 1265,
+        "height": 712
       }
     ]
   },
@@ -823,6 +867,111 @@ const projects = [
     "url": "https://clotildebriquet.com/",
     "media": []
   },
+    {
+      "id": "art-you-dont-drag-anyone-else-with-you",
+      "name": "You Don't Drag Anyone Else With You",
+      "category": "Artwork",
+      "description": "Artwork",
+      "tagline": "Artwork by Leo Lune",
+      "detail": "",
+      "icon": "assets/artwork/you-dont-drag-anyone-else-with-you-preview.webp",
+      "bg": "#eceae5",
+      "url": null,
+      "media": [
+        {
+          "src": "assets/artwork/you-dont-drag-anyone-else-with-you.png",
+          "preview": "assets/artwork/you-dont-drag-anyone-else-with-you-preview.webp",
+          "caption": "You Don't Drag Anyone Else With You",
+          "alt": "You Don't Drag Anyone Else With You"
+        }
+      ],
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "art-start-again",
+      "name": "Start Again",
+      "category": "Artwork",
+      "description": "Artwork",
+      "tagline": "Artwork by Leo Lune",
+      "detail": "",
+      "icon": "assets/artwork/start-again-preview.webp",
+      "bg": "#eceae5",
+      "url": null,
+      "media": [
+        {
+          "src": "assets/artwork/start-again.png",
+          "preview": "assets/artwork/start-again-preview.webp",
+          "caption": "Start Again",
+          "alt": "Start Again"
+        }
+      ],
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "art-would-you-want-it",
+      "name": "Would You Want It?",
+      "category": "Artwork",
+      "description": "Artwork",
+      "tagline": "Artwork by Leo Lune",
+      "detail": "",
+      "icon": "assets/artwork/would-you-want-it-preview.webp",
+      "bg": "#eceae5",
+      "url": null,
+      "media": [
+        {
+          "src": "assets/artwork/would-you-want-it.png",
+          "preview": "assets/artwork/would-you-want-it-preview.webp",
+          "caption": "Would You Want It?",
+          "alt": "Would You Want It?"
+        }
+      ],
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "art-sk8r",
+      "name": "SK8R",
+      "category": "Artwork",
+      "description": "Artwork",
+      "tagline": "Artwork by Leo Lune",
+      "detail": "",
+      "icon": "assets/artwork/sk8r-preview.webp",
+      "bg": "#eceae5",
+      "url": null,
+      "media": [
+        {
+          "src": "assets/artwork/sk8r.png",
+          "preview": "assets/artwork/sk8r-preview.webp",
+          "caption": "SK8R",
+          "alt": "SK8R"
+        }
+      ],
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "art-dark-triad",
+      "name": "Dark Triad",
+      "category": "Artwork",
+      "description": "Artwork",
+      "tagline": "Artwork by Leo Lune",
+      "detail": "",
+      "icon": "assets/artwork/dark-triad-preview.webp",
+      "bg": "#eceae5",
+      "url": null,
+      "media": [
+        {
+          "src": "assets/artwork/dark-triad.png",
+          "preview": "assets/artwork/dark-triad-preview.webp",
+          "caption": "Dark Triad",
+          "alt": "Dark Triad"
+        }
+      ],
+      "width": 1080,
+      "height": 1440
+    },
   {
     "id": "art-borderlands-3-moze",
     "name": "Borderlands 3 Moze",
