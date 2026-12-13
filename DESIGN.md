@@ -6,7 +6,7 @@ Use this guide to generate and critique UI for the Leo Lune portfolio, a public 
 
 ## 2. Product and user principles
 
-- Help visitors browse by discipline, find a project, inspect the work, watch a film, visit a site, or contact Leo. Priority audience segments are [NEEDS TEAM INPUT].
+- Help visitors browse by discipline, find a project, inspect the work, watch a film, visit a site, or contact Leo. Design for prospective clients, collaborators, agencies, fellow designers and people discovering Leo’s work.
 - Give each discipline equal standing in navigation. Choose its layout to suit the work.
 - Keep the voice personal, calm, and specific. Let imagery, typography, and small gestures carry the personality.
 - Enhance the approved direction incrementally. Fix an observed friction point before adding visual novelty.
@@ -14,7 +14,7 @@ Use this guide to generate and critique UI for the Leo Lune portfolio, a public 
 
 ## 3. Visual hierarchy and layout rules
 
-- Start with the dark, rounded hero. Anchor the logo upper left, socials upper right, and the headline and contact invitation lower left. Keep the Gibraltar clock lower right on wide screens.
+- Start with the dark, rounded hero. Anchor the logo upper left, socials upper right, and the headline and contact invitation lower left. Keep the Gibraltar clock lower right on wide screens. Let the hero grow with its content. On short landscape screens from 601px wide, arrange social links in a row to keep the introduction visible.
 - Follow with the sticky discipline switcher, search, results, and count. Keep the category heading available to assistive technology.
 - Use the existing `1260px` main shell, `1080px` Web index, and `850px` project-detail content maximums. Reuse their gutters.
 - Give project artwork room to breathe. Keep the footer to copyright and **Apps & experiments**.
@@ -25,7 +25,7 @@ Read the effective CSS cascade before choosing a value. Reuse the matching compo
 
 | Area | Use |
 | --- | --- |
-| Shared colours | `--paper: #faf9f6`, `--ink: #191919`, `--line: #e8e6e1`, `--muted: #858581`, `--accent: #252525`. Check text contrast against its actual surface. |
+| Shared colours | `--paper: #faf9f6`, `--ink: #191919`, `--line: #e8e6e1`, `--muted: #69665f`, `--accent: #252525`. Check text contrast against its actual surface. |
 | Dark surfaces | Reuse the hero `#111` and cinema `#111210` backgrounds for those components. |
 | Typography | Use `--system` for body and headings. Reserve monospace for the clock, row indices, and compact metadata. Use the existing component type styles. |
 | Spacing and radius | Reuse the layout gutters, grid gaps, and component radii in CSS. The wide hero uses `36px` corners and Branding covers use `15px`. |
@@ -39,7 +39,7 @@ Formal type, spacing, radius, and elevation scales are [NEEDS TEAM INPUT].
 | Job | Use |
 | --- | --- |
 | Switch discipline | Use the segmented filter buttons with one moving selection indicator. Start on Branding and keep the order Branding, Web, Artwork, Media. |
-| Browse Branding | Use the image grid with `4:3` covers, project names, and short discipline labels. Open project details and allow image enlargement. |
+| Browse Branding | Use the image grid with `4:3` covers, project names, and short discipline labels that wrap on narrow screens. Open project details and allow image enlargement. |
 | Browse Web | Use the editorial index with a row number, title, hostname when available, type, and arrow. Open details with **Visit website** and an optional live preview when a URL exists. |
 | Browse Artwork | Use natural-aspect masonry and an image-first lightbox. Keep full artwork uncropped and captions out of the viewer. |
 | Browse Media | Separate **Individual projects** from **Channel collections**. Use `16:9` posters and the fullscreen player. Add a playlist when a project contains multiple videos. |
@@ -51,12 +51,12 @@ Pair identity boards in two columns and group website screenshots below. Use the
 
 - Search project names, descriptions and short summaries within the active discipline. Clear the query when changing disciplines. Keep the active filter a no-op when selected again.
 - Name the active discipline in the search placeholder and empty state. Offer **Clear search** beside a filled query and in empty results. Return focus to search after clearing. Let Escape clear a query before it dismisses anything else.
-- Stagger cards on discipline changes. If the visitor has scrolled beyond search, return to the start of the new collection. Keep the card frame still on hover. Use the existing image scale, arrow, or underline feedback.
+- Stagger visible cards on discipline changes by 32ms, capped at 128ms. Reveal frames independently so one slow download cannot hold up its neighbours. If the visitor has scrolled beyond search, return to the start of the new collection. Keep the card frame still on hover. Use the existing image scale, arrow, or underline feedback.
 - Keep the contact close control visible while its form scrolls on short screens. Reject whitespace-only name and message entries with specific recovery copy.
 - Give Artwork and Media a project hash on opening. Replace the artwork hash as the image changes; keep playlist changes within the same media project. Browser Back closes the viewer and Forward restores it.
 - Support Escape and a visible close control in dialogs. Restore focus to the opener or the visible artwork tile used for the return transition. Preserve project hash links and browser Back behavior.
 - Let artwork visitors use arrows, Left and Right keys, image halves, or swipe. Close on outside click. Show a cached preview immediately when available, then blend to the original. Keep the previous image until the next decodes, ignore stale loads, and offer **Try again** on failure.
-- Serve 480px and 800px WebP browsing variants with responsive image sources. Keep full-size images for the lightbox. Reuse the selected tile's cached variant on opening, then warm only the next full image after decoding and during idle time. Skip warming with data saving enabled, on 2G connections, and while the page is hidden.
+- Keep artwork data in the shared `artwork(slug, name, width, height)` helper in `projects.js`. Serve 480px and 800px WebP browsing variants with responsive image sources. Keep full-size images for the lightbox. Reuse the selected tile's cached variant on opening, then warm only the next full image after decoding and during idle time. Skip warming with data saving enabled, on 2G connections, and while the page is hidden.
 - Load Web embeds on request. Let the preview reverse smoothly and unload it on close. Keep the direct site link available if the embed fails.
 - Cover a loading video player with its poster. Preserve playlist focus and selection on video changes. Keep **View on YouTube** available and unload the player on close.
 - Keep contact fields labelled and validate required values and email format. Hand off to an email draft and describe the next step accurately.
@@ -90,8 +90,8 @@ Pair identity boards in two columns and group website screenshots below. Use the
 | --- | --- |
 | Above `950px` | Use three columns for Branding and Artwork. At `950px` and below use two. |
 | Media library | Use three columns for channel collections above `850px`, two at `850px` and below, and one at `600px` and below. Individual films use two columns above `600px` and one below. |
-| Width `700px` and below | Expand the discipline control to the available width. Allow safe-area padding in viewers. |
-| Width `600px` and below | Use `20px` shell gutters. Move the hero clock below contact, move Web type to the next row, and stack contact fields. Keep the two-column Branding and Artwork layouts. |
+| Width `700px` and below | Expand the discipline control to the available width. Place the clock below contact on portrait phones. Put artwork arrows below the image on narrow portrait screens and beside it in landscape. Allow safe-area padding in viewers. |
+| Width `600px` and below | Use `20px` shell gutters. Move Web type to the next row, and stack contact fields. Keep the two-column Branding and Artwork layouts. |
 | Cinema at least `1000px` wide and `601px` tall | Use the `248px` side playlist when there are multiple videos. Use a horizontal playlist at other sizes. |
 | Height `600px` and below | Constrain the `16:9` player to available height and keep the close bar sticky. Allow vertical scrolling where needed. |
 
