@@ -86,6 +86,17 @@ function positionFilter(animate=false){
  filterNav.classList.add('indicator-ready');
 }
 new ResizeObserver(()=>positionFilter()).observe(filterNav);
+// A failed thumbnail can use its other browsing size without fetching the original.
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement)||!img.isConnected||!img.srcset)return;
+ const alternative=img.srcset.split(',').map(entry=>entry.trim().split(' ')[0])
+  .find(path=>new URL(path,document.baseURI).href!==img.currentSrc);
+ if(!alternative)return;
+ img.src=alternative;
+ img.removeAttribute('srcset');
+},true);
+
 function prepareImages(root){
  root.querySelectorAll('img').forEach(img=>{
   if(img.complete&&img.naturalWidth)return;
