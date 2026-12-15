@@ -46,7 +46,7 @@ for(let i=artworkSlots.length-1;i>0;i--){
  const a=artworkSlots[i],b=artworkSlots[j];
  [visibleProjects[a],visibleProjects[b]]=[visibleProjects[b],visibleProjects[a]];
 }
-const groups=['Branding','Web','Artwork','Media'].map(name=>({name,tone:'#faf9f6'}));
+const paper=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
 const collection=document.querySelector('#collection'),dialog=document.querySelector('#project-dialog'),surface=document.querySelector('#project-surface');
 let navigationRevision=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,source=null,busy=false,projectClosing=false,pendingProjectClose=null;
@@ -59,7 +59,7 @@ function controlIcon(name) {
  const paths = {
   previous: '<path d="m14.5 7-5 5 5 5"/>',
   next: '<path d="m9.5 7 5 5-5 5"/>',
-  outward: '<path d="M7 17 17 7M7 7h10v10"/>',
+  expand: '<path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/>',
   close: '<path d="m7 7 10 10M17 7 7 17"/>',
   play: '<path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/>'
  };
@@ -81,7 +81,7 @@ function positionFilter(animate=false){
  filterAnimation?.cancel();
  filterIndicator.style.width=width+'px';filterIndicator.style.transform=`translateX(${left}px)`;
  if(animate&&!reduced.matches&&filterNav.classList.contains('indicator-ready')){
-  filterAnimation=filterIndicator.animate([{transform:`translateX(${before.left-navRect.left+filterNav.scrollLeft}px)`,width:before.width+'px'},{transform:`translateX(${left}px)`,width:width+'px'}],{duration:420,easing:motion.ease});
+  filterAnimation=filterIndicator.animate([{transform:`translateX(${before.left-navRect.left+filterNav.scrollLeft}px)`,width:before.width+'px'},{transform:`translateX(${left}px)`,width:width+'px'}],{duration:motion.shift,easing:motion.ease});
  }
  filterNav.classList.add('indicator-ready');
 }
@@ -107,8 +107,10 @@ function prepareImages(root){
 }
 
 function projectTile(p){
+ const description=p.category==='Artwork'?` aria-describedby="desc-${p.id}"`:'';
  const caption=p.category==='Branding'?'<span class="item-desc">'+escapeHTML(p.description)+'</span>':'';
- return `<button class="item" data-project="${p.id}" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(p.name)}">
+ return `<button class="item" data-project="${p.id}" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(p.name)}"${description}>
+  ${description?`<span hidden id="desc-${p.id}">${escapeHTML(p.artDescription)}</span>`:''}
   <span class="thumb" style="--icon-bg:${p.bg}">${icon(p)}</span>
   <span class="item-copy"><span class="item-name">${escapeHTML(p.name)}</span>${caption}</span>
  </button>`;
@@ -145,7 +147,7 @@ function revealCollection(){
  revealObserver?.disconnect();
  if(reduced.matches)return;
  const artwork=selectedCategory==='Artwork';
- const cards=[...collection.querySelectorAll('.item,.media-project-card')];
+ const cards=[...collection.querySelectorAll('.item,.media-project-card,[data-listing]')];
  cards.forEach(card=>card.classList.add('reveal-pending'));
  revealObserver=new IntersectionObserver(entries=>{
   if(generation!==revealGeneration)return;
@@ -161,11 +163,20 @@ function revealCollection(){
  },{rootMargin:'120px 0px'});
  cards.forEach(card=>revealObserver.observe(card));
 }
-function webLibrary(items){return items.map((p,index)=>{
- const address=p.url?new URL(p.url):null;
- const domain=address?address.hostname.replace(/^www\./,'')+(address.hostname.endsWith('.github.io')?address.pathname.replace(/\/$/,''):''):'';
- return `<button class="item web-row" data-project="${p.id}" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(p.name)}"><span class="web-index" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><span class="item-copy"><span class="item-name">${escapeHTML(p.name)}</span><span class="web-domain">${escapeHTML(domain)}</span></span><span class="web-kind">${escapeHTML(p.description)}</span><span class="web-arrow" aria-hidden="true">${controlIcon('outward')}</span></button>`;
-}).join('')}
+function isListing(p){
+ return p.category==='Web'&&!p.url&&!p.media.length&&!p.detail;
+}
+function webLibrary(items){
+ return items.map((p,index)=>{
+  const address=p.url?new URL(p.url):null;
+  const domain=address?address.hostname.replace(/^www\./,'')+(address.hostname.endsWith('.github.io')?address.pathname.replace(/\/$/,''):''):'';
+  const summary=`<span class="web-index" aria-hidden="true">${String(index+1).padStart(2,'0')}</span>
+   <span class="item-copy"><span class="item-name">${escapeHTML(p.name)}</span>${domain?`<span class="web-domain">${escapeHTML(domain)}</span>`:''}</span>
+   <span class="web-kind">${escapeHTML(p.description)}</span>`;
+  if(isListing(p))return `<div class="web-row" data-listing="${p.id}">${summary}</div>`;
+  return `<button class="item web-row" data-project="${p.id}" aria-haspopup="dialog">${summary}<span class="web-arrow" aria-hidden="true">${controlIcon('next')}</span></button>`;
+ }).join('');
+}
 function mediaLibrary(items){const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}"><span class="media-poster"><img src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:''}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid media-film-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
 function selectMedia(id,videoIndex=0){
  const p=visibleProjects.find(p=>p.id===id),video=p?.videos?.[videoIndex];
@@ -180,7 +191,7 @@ function selectMedia(id,videoIndex=0){
  if(changing){context.querySelector('.watch-meta').outerHTML=meta;}
  else context.innerHTML=meta+(p.videos.length>1?`<div class="video-queue" data-queue-label="${p.mediaType==='channel'?'From the channel':'In this project'} · ${p.videos.length}" aria-label="Videos in ${escapeHTML(p.name)}">${p.videos.map((v,i)=>`<button data-video="${i}" data-owner="${p.id}" aria-pressed="${i===videoIndex}"><img src="https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span>${escapeHTML(v.title)}</span></button>`).join('')}</div>`:'');
  context.querySelectorAll('[data-video]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.video)===videoIndex)));
- if(!mediaDialog.open){if(location.hash!==`#${id}`)history.pushState({project:id},'',`#${id}`);presentDialog(mediaDialog);mediaDialog.scrollTop=0;flowIn(mediaDialog);mediaDialog.querySelector('.media-view-close').focus({preventScroll:true})}
+ if(!mediaDialog.open){if(location.hash!==`#${id}`)pushProject(id);presentDialog(mediaDialog);mediaDialog.scrollTop=0;flowIn(mediaDialog);mediaDialog.querySelector('.media-view-close').focus({preventScroll:true})}
  else flowIn(context.querySelector('.watch-meta'));
 }
 function mountVideo(screen,video){
@@ -206,7 +217,7 @@ function projectGallery(project) {
   const preview = image.preview || image.src;
   const size = image.width && image.height ? ` width="${image.width}" height="${image.height}"` : '';
   const sizes = project.category === 'Branding' && project.media.length > 1 ? '(max-width:600px) calc((100vw - 54px)/2), 425px' : '(max-width:600px) calc(100vw - 40px), 850px';
-  const figure = `<figure><a href="${src}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img ${imageSources(preview,image.small,image.previewWidth,sizes)} alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async"${size}><span class="image-expand" aria-hidden="true">${controlIcon('outward')}</span></a></figure>`;
+  const figure = `<figure><a href="${src}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img ${imageSources(preview,image.small,image.previewWidth,sizes)} alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async"${size}><span class="image-expand" aria-hidden="true">${controlIcon('expand')}</span></a></figure>`;
   (image.kind === 'website' ? screenshots : identity).push(figure);
  });
 
@@ -236,32 +247,40 @@ function details(p) {
    <div class="preview-heading"><h3>Live preview</h3><button class="load-preview" aria-expanded="false" aria-controls="preview-frame">Load preview</button></div>
    <div class="preview-frame" id="preview-frame" hidden></div>
   </section>` : ''}
-  <div class="detail-footer"><span>Leo Lune · ${escapeHTML(p.role||p.description)}</span><button class="detail-close">Back to ${p.category}</button></div>
+  <div class="detail-footer"><span>Leo Lune${p.tagline===(p.role||p.description)?'':' · '+escapeHTML(p.role||p.description)}</span><button class="detail-close">Back to ${p.category}</button></div>
  </div>`;
 }
-const motionEase=motion.ease;
+
 function frameRect(rect,radius='0px'){return `inset(${rect.top}px ${Math.max(0,innerWidth-rect.right)}px ${Math.max(0,innerHeight-rect.bottom)}px ${rect.left}px round ${radius})`}
 function animateSafely(node,frames,options){return node.animate(frames,{...options,fill:'both'})}
 function makeLayer(tone){const layer=document.createElement('div');layer.className='morph-layer';layer.style.background=tone;layer.setAttribute('aria-hidden','true');dialog.append(layer);return layer}
-function sharedElement(from,to,reverse=false){if(!from||!to)return null;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(a.bottom<0||a.top>innerHeight||b.bottom<0||b.top>innerHeight)return null;const clone=to.cloneNode(true);clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');const cs=getComputedStyle(to);Object.assign(clone.style,{position:'fixed',left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',margin:'0',font:cs.font,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight,color:cs.color,background:cs.background,display:cs.display,borderRadius:cs.borderRadius,transformOrigin:'top left',zIndex:'4',pointerEvents:'none',visibility:'visible'});clone.classList.add('shared-ghost');dialog.append(clone);const isText=to.id==='project-title';const scale=isText?parseFloat(getComputedStyle(from).fontSize)/parseFloat(cs.fontSize):a.width/b.width;const start=`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${scale})`;let frames;if(isText){frames=reverse?[{transform:'none',opacity:1},{transform:start,opacity:1}]:[{transform:start,opacity:1},{transform:'none',opacity:1}]}else{const fromStyle=getComputedStyle(from);const small={left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:fromStyle.borderRadius,transform:'none',opacity:1};const large={left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',borderRadius:cs.borderRadius,transform:'none',opacity:1};frames=reverse?[large,small]:[small,large];}from.style.visibility='hidden';to.style.visibility='hidden';return {clone,from,to,animation:animateSafely(clone,frames,{duration:reverse?motion.exit:motion.morph,easing:motionEase})}}
-async function morph(element,opening){const rect=element?.getBoundingClientRect();if(!rect||reduced.matches)return;const tone=groups.find(g=>g.name===active.category).tone;const layer=makeLayer(tone);surface.style.background='transparent';dialog.classList.add('is-morphing');const content=surface.querySelector('.detail-content');const pairs=[];const cardIcon=element.querySelector('.thumb'),detailIcon=surface.querySelector('.detail-icon');const cardTitle=element.querySelector('.item-name'),detailTitle=surface.querySelector('#project-title');
+function sharedElement(from,to,reverse=false){if(!from||!to)return null;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(a.bottom<0||a.top>innerHeight||b.bottom<0||b.top>innerHeight)return null;const clone=to.cloneNode(true);clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');const cs=getComputedStyle(to);Object.assign(clone.style,{position:'fixed',left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',margin:'0',font:cs.font,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight,color:cs.color,background:cs.background,display:cs.display,borderRadius:cs.borderRadius,transformOrigin:'top left',zIndex:'4',pointerEvents:'none',visibility:'visible'});clone.classList.add('shared-ghost');dialog.append(clone);const isText=to.id==='project-title';const scale=isText?parseFloat(getComputedStyle(from).fontSize)/parseFloat(cs.fontSize):a.width/b.width;const start=`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${scale})`;let frames;if(isText){frames=reverse?[{transform:'none',opacity:1},{transform:start,opacity:1}]:[{transform:start,opacity:1},{transform:'none',opacity:1}]}else{const fromStyle=getComputedStyle(from);const small={left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:fromStyle.borderRadius,transform:'none',opacity:1};const large={left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',borderRadius:cs.borderRadius,transform:'none',opacity:1};frames=reverse?[large,small]:[small,large];}from.style.visibility='hidden';to.style.visibility='hidden';return {clone,from,to,animation:animateSafely(clone,frames,{duration:reverse?motion.exit:motion.morph,easing:motion.ease})}}
+async function morph(element,opening){const rect=element?.getBoundingClientRect();if(!rect||reduced.matches)return;const tone=paper;const layer=makeLayer(tone);surface.style.background='transparent';dialog.classList.add('is-morphing');const content=surface.querySelector('.detail-content');const pairs=[];const cardIcon=element.querySelector('.thumb'),detailIcon=surface.querySelector('.detail-icon');const cardTitle=element.querySelector('.item-name'),detailTitle=surface.querySelector('#project-title');
 for(const [a,b] of [[cardIcon,detailIcon],[cardTitle,detailTitle]]){const pair=sharedElement(a,b,!opening);if(pair)pairs.push(pair)}
-const duration=opening?motion.morph:motion.exit;const scroll=dialog.scrollTop;const polygon=(left,top,right,bottom)=>`polygon(${left}px ${top+scroll}px, ${right}px ${top+scroll}px, ${right}px ${bottom+scroll}px, ${left}px ${bottom+scroll}px)`;const smallClip=polygon(rect.left,rect.top,rect.right,rect.bottom),fullClip=polygon(0,0,innerWidth,innerHeight);const contentClip=animateSafely(surface,opening?[{clipPath:smallClip},{clipPath:fullClip}]:[{clipPath:fullClip},{clipPath:smallClip}],{duration,easing:motionEase});
-const shape=animateSafely(layer,opening?[{clipPath:frameRect(rect,getComputedStyle(element).borderRadius),borderRadius:'0px'},{clipPath:'inset(0px 0px 0px 0px round 0px)',borderRadius:'0px'}]:[{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:frameRect(rect,getComputedStyle(element).borderRadius)}],{duration,easing:motionEase});
+const duration=opening?motion.morph:motion.exit;const scroll=dialog.scrollTop;const polygon=(left,top,right,bottom)=>`polygon(${left}px ${top+scroll}px, ${right}px ${top+scroll}px, ${right}px ${bottom+scroll}px, ${left}px ${bottom+scroll}px)`;const smallClip=polygon(rect.left,rect.top,rect.right,rect.bottom),fullClip=polygon(0,0,innerWidth,innerHeight);const contentClip=animateSafely(surface,opening?[{clipPath:smallClip},{clipPath:fullClip}]:[{clipPath:fullClip},{clipPath:smallClip}],{duration,easing:motion.ease});
+const shape=animateSafely(layer,opening?[{clipPath:frameRect(rect,getComputedStyle(element).borderRadius),borderRadius:'0px'},{clipPath:'inset(0px 0px 0px 0px round 0px)',borderRadius:'0px'}]:[{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:frameRect(rect,getComputedStyle(element).borderRadius)}],{duration,easing:motion.ease});
 const reveal=animateSafely(content,opening?[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(5px)'}],{duration:opening?motion.enter:motion.exit,delay:opening?70:0,easing:motion.ease});
-const backdrop=animateSafely(dialog,opening?[{'--veil':'0'},{'--veil':'1'}]:[{'--veil':'1'},{'--veil':'0'}],{duration,easing:motionEase});
+const backdrop=animateSafely(dialog,opening?[{'--veil':'0'},{'--veil':'1'}]:[{'--veil':'1'},{'--veil':'0'}],{duration,easing:motion.ease});
 try{await Promise.all([shape.finished,reveal.finished,contentClip.finished,...pairs.map(p=>p.animation.finished)])}catch{}finally{surface.style.background=tone;for(const pair of pairs){pair.from.style.visibility='';pair.to.style.visibility='';pair.clone.remove()}shape.cancel();reveal.cancel();contentClip.cancel();backdrop.cancel();layer.remove();dialog.classList.remove('is-morphing')}
 }
-async function openProject(p,element,writeHistory=true){if(busy||dialog.open)return;busy=true;pendingProjectClose=null;active=p;source=element;surface.dataset.category=p.category;surface.innerHTML=details(p);surface.style.background=groups.find(g=>g.name===p.category).tone;document.body.classList.add('project-open');presentDialog(dialog);dialog.scrollTop=0;
- if(writeHistory)history.pushState({project:p.id},'','#'+p.id);
+async function openProject(p,element,writeHistory=true){if(busy||dialog.open)return;busy=true;pendingProjectClose=null;active=p;source=element;surface.dataset.category=p.category;surface.innerHTML=details(p);surface.style.background=paper;document.body.classList.add('project-open');presentDialog(dialog);dialog.scrollTop=0;
+ if(writeHistory)pushProject(p.id);
  try{await morph(element,true)}finally{busy=false}
  if(pendingProjectClose!==null){const updateHistory=pendingProjectClose;pendingProjectClose=null;await closeProject(updateHistory);return}surface.querySelector('.detail-close').focus({preventScroll:true})}
-async function closeProject(updateHistory=true){if(!dialog.open)return;if(busy){if(!projectClosing)pendingProjectClose=updateHistory;return}const closeRevision=navigationRevision;busy=true;projectClosing=true;try{if(source?.isConnected)await morph(source,false)}finally{closePreview();dialog.close();document.body.classList.remove('project-open');if(source?.isConnected)source.focus({preventScroll:true});active=null;busy=false;projectClosing=false}if(updateHistory&&closeRevision===navigationRevision)history.replaceState(null,'',location.pathname+location.search)}
+async function closeProject(updateHistory=true){if(!dialog.open)return;if(busy){if(!projectClosing)pendingProjectClose=updateHistory;return}const closeRevision=navigationRevision;busy=true;projectClosing=true;try{if(source?.isConnected)await morph(source,false)}finally{closePreview();dialog.close();document.body.classList.remove('project-open');if(source?.isConnected)source.focus({preventScroll:true});active=null;busy=false;projectClosing=false}if(updateHistory&&closeRevision===navigationRevision)returnToCollection()}
 collection.addEventListener('click',e=>{if(e.target.closest('#clear-search')){document.querySelector('#search').value='';render();document.querySelector('#search').focus();return}const b=e.target.closest('[data-project]');if(b){const p=visibleProjects.find(p=>p.id===b.dataset.project);if(p.category==='Artwork'){openImage(0,b,p)}else openProject(p,b)}});document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b&&b.dataset.filter!==selectedCategory){document.querySelector('#search').value='';render(b.dataset.filter)}});
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});surface.addEventListener('click',e=>{if(e.target.closest('.detail-close'))closeProject();if(e.target.closest('.detail-brand')){e.preventDefault();closeProject()}const b=e.target.closest('.load-preview');if(b&&active?.url)togglePreview()});
 searchInput.addEventListener('input',()=>render());
 searchClear.addEventListener('click',()=>{searchInput.value='';render();searchInput.focus({preventScroll:true})});
 searchInput.addEventListener('keydown',event=>{if(event.key==='Escape'&&searchInput.value){event.preventDefault();searchInput.value='';render()}});
+// Traverse only entries created here. A shared URL must close in place.
+function pushProject(id){
+ history.pushState({project:id,fromCollection:true},'',`#${id}`);
+}
+function returnToCollection(){
+ if(history.state?.fromCollection)history.back();
+ else history.replaceState(null,'',location.pathname+location.search);
+}
 function waitForDialogClose(node,close){
  if(!node.open)return Promise.resolve();
  return new Promise(resolve=>{node.addEventListener('close',resolve,{once:true});close()});
@@ -285,7 +304,7 @@ const imageViewer=document.createElement('dialog');
 imageViewer.className='image-viewer';
 imageViewer.tabIndex=-1;
 imageViewer.setAttribute('aria-label','Project image viewer');
-imageViewer.innerHTML=`<div class="viewer-shell"><header class="viewer-toolbar"><div><span class="viewer-project"></span></div><button class="viewer-close" aria-label="Close image viewer">Close ${controlIcon('close')}</button></header><div class="viewer-stage"><button class="viewer-prev" aria-label="Previous image">${controlIcon('previous')}</button><img class="viewer-image" alt="" draggable="false"><div class="viewer-error" hidden><p>This image couldn’t load.</p><button class="viewer-retry">Try again</button></div><button class="viewer-next" aria-label="Next image">${controlIcon('next')}</button></div><footer class="viewer-footer"><span class="viewer-count" aria-live="polite"></span><div class="viewer-thumbs" aria-label="Choose an image"></div></footer></div>`;
+imageViewer.innerHTML=`<div class="viewer-shell"><header class="viewer-toolbar"><div><span class="viewer-project"></span></div><button class="viewer-close" aria-label="Close image viewer">Close ${controlIcon('close')}</button></header><div class="viewer-stage"><button class="viewer-prev" aria-label="Previous image">${controlIcon('previous')}</button><img class="viewer-image" alt="" draggable="false"><div class="viewer-error" hidden><p role="alert">This image couldn’t load.</p><button class="viewer-retry">Try again</button></div><button class="viewer-next" aria-label="Next image">${controlIcon('next')}</button></div><footer class="viewer-footer"><span class="viewer-count" aria-live="polite"></span><div class="viewer-thumbs" aria-label="Choose an image"></div></footer></div>`;
 document.body.append(imageViewer);
 let imageIndex=0,displayedImageIndex=-1,imageProject=null,imageTrigger=null,touchStart=null,imageRequest=0,suppressImageClick=false;
 const imageAnimations=new Set();
@@ -307,7 +326,7 @@ function imageTransform(from,to){
  return `translate(${from.left+from.width/2-to.left-to.width/2}px,${from.top+from.height/2-to.top-to.height/2}px) scale(${from.width/to.width})`;
 }
 function updateImageControls(){
- if(imageProject.category==='Artwork'&&!closingDialogs.has(imageViewer)){const id=imageProject.media[imageIndex].projectId;if(id&&location.hash!==`#${id}`)history.replaceState({project:id},'',`#${id}`)}
+ if(imageProject.category==='Artwork'&&!closingDialogs.has(imageViewer)){const id=imageProject.media[imageIndex].projectId;if(id&&location.hash!==`#${id}`)history.replaceState({...history.state,project:id},'',`#${id}`)}
  imageViewer.querySelector('.viewer-count').textContent=`${imageIndex+1} / ${imageProject.media.length}`;
  const thumbs = imageViewer.querySelector('.viewer-thumbs');
  thumbs.querySelectorAll('[data-view-image]').forEach((button, index) => {
@@ -329,6 +348,7 @@ function showImage(index,{origin=null,direction=0}={}){
  direction=direction||Math.sign(index-previousIndex);
  const item=imageProject.media[imageIndex],img=imageViewer.querySelector('.viewer-image:not(.viewer-outgoing)'),error=imageViewer.querySelector('.viewer-error');
  const request=++imageRequest,decoded=new Image();decoded.src=item.src;
+ if(error.contains(document.activeElement))imageViewer.querySelector('.viewer-close').focus({preventScroll:true});
  imageViewer.classList.add('image-loading');error.hidden=true;
  decoded.decode().then(()=>{
   if(request!==imageRequest||!imageProject||closingDialogs.has(imageViewer))return;
@@ -375,7 +395,7 @@ function openImage(index,trigger,project=active){
  imageProject=project;imageTrigger=trigger;displayedImageIndex=-1;suppressImageClick=false;
  const origin=project.category==='Artwork'&&trigger?.querySelector('img')?paintedImageRect(trigger.querySelector('img')):null;
  if(project.category==='Artwork'){
-  if(location.hash!==`#${project.id}`)history.pushState({project:project.id},'',`#${project.id}`);
+  if(location.hash!==`#${project.id}`)pushProject(project.id);
   const visible=Array.from(collection.querySelectorAll('[data-project]')).map(b=>visibleProjects.find(p=>p.id===b.dataset.project)).filter(p=>p?.category==='Artwork');
   const artworks=visible.some(p=>p.id===project.id)?visible:visibleProjects.filter(p=>p.category==='Artwork');
   index=Math.max(0,artworks.findIndex(p=>p.id===project.id));
@@ -425,7 +445,7 @@ async function closeImage(updateHistory=true){
    imageTrigger.focus({preventScroll:true});
   }
   imageProject=null;touchStart=null;displayedImageIndex=-1;img.removeAttribute('src');
-  if(updateHistory&&closeRevision===navigationRevision&&location.hash&&visibleProjects.find(p=>p.id===location.hash.slice(1))?.category==='Artwork')history.replaceState(null,'',location.pathname+location.search);
+  if(updateHistory&&closeRevision===navigationRevision&&location.hash&&visibleProjects.find(p=>p.id===location.hash.slice(1))?.category==='Artwork')returnToCollection();
  });
 }
 surface.addEventListener('click',e=>{const link=e.target.closest('[data-image-index]');if(link){e.preventDefault();openImage(Number(link.dataset.imageIndex),link)}});
@@ -474,7 +494,7 @@ function closePreview(){
  ++previewRevision;previewAnimation?.cancel();previewHintAnimation?.cancel();previewAnimation=null;previewHintAnimation=null;
  const container=surface.querySelector('#preview-frame');if(!container)return;
  container.replaceChildren();container.hidden=true;surface.querySelector('.embed-hint')?.remove();
- const button=surface.querySelector('.load-preview');if(button){button.setAttribute('aria-expanded','false');button.textContent='Load preview ↗'}
+ const button=surface.querySelector('.load-preview');if(button){button.setAttribute('aria-expanded','false');button.textContent='Load preview'}
 }
 
 const clockFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Gibraltar',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
@@ -487,39 +507,64 @@ collection.addEventListener('click',e=>{const c=e.target.closest('[data-channel]
 const contactDialog=document.querySelector('#contact-dialog');
 const contactTrigger=document.querySelector('#open-contact');
 function closeContact(){flowClose(contactDialog,()=>contactTrigger.focus({preventScroll:true}))}
-contactTrigger.addEventListener('click',()=>{presentDialog(contactDialog);flowIn(contactDialog);document.querySelector('#contact-status').hidden=true;contactDialog.scrollTop=0;
- if(!matchMedia('(pointer:coarse)').matches)contactDialog.querySelector('input').focus({preventScroll:true});enterContact()});
+contactTrigger.addEventListener('click',()=>{presentDialog(contactDialog);flowIn(contactDialog);if(!invalidField)contactStatus.hidden=true;contactDialog.scrollTop=0;
+ if(!matchMedia('(pointer:coarse)').matches)(invalidField||contactDialog.querySelector('input')).focus();enterContact()});
 document.querySelector('#close-contact').addEventListener('click',closeContact);
 contactDialog.addEventListener('cancel',e=>{e.preventDefault();closeContact()});
 contactDialog.addEventListener('click',e=>{if(e.target===contactDialog){const r=contactDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeContact()}});
 const contactForm=document.querySelector('#contact-form');
 const contactStatus=document.querySelector('#contact-status');
-contactForm.addEventListener('input',event=>{
- if(event.target.matches('input,textarea')){event.target.setCustomValidity('');event.target.removeAttribute('aria-invalid')}
+const {name:nameField,email:emailField,message:messageField}=contactForm.elements;
+let invalidField=null;
+contactForm.noValidate=true;
+function fieldError(field){
+ if(field===nameField&&!field.value.trim())return 'Add your name so I know who’s writing.';
+ if(field===emailField&&!field.validity.valid)return 'Enter an email address I can reply to.';
+ if(field===messageField&&!field.value.trim())return 'Write a message before continuing.';
+ return '';
+}
+function clearContactError(){
+ invalidField?.removeAttribute('aria-invalid');
+ invalidField?.removeAttribute('aria-describedby');
+ invalidField=null;
  contactStatus.hidden=true;
+}
+contactForm.addEventListener('input',event=>{
+ if(!invalidField||(event.target===invalidField&&!fieldError(invalidField)))clearContactError();
 });
 contactForm.addEventListener('submit',event=>{
  event.preventDefault();
- const form=event.currentTarget,nameField=form.elements.namedItem('name'),messageField=form.elements.namedItem('message');
- const name=nameField.value.trim(),email=form.elements.namedItem('email').value.trim(),message=messageField.value.trim();
- const invalid=!name?nameField:!message?messageField:null;
- if(invalid){
-  const copy=invalid===nameField?'Add your name so I know who’s writing.':'Write a message before continuing.';
-  invalid.setCustomValidity(copy);invalid.setAttribute('aria-invalid','true');
-  contactStatus.hidden=false;contactStatus.textContent=copy;invalid.reportValidity();return;
+ clearContactError();
+ invalidField=[nameField,emailField,messageField].find(fieldError);
+ if(invalidField){
+  invalidField.setAttribute('aria-invalid','true');
+  invalidField.setAttribute('aria-describedby',contactStatus.id);
+  invalidField.closest('.contact-field').append(contactStatus);
+  contactStatus.textContent=fieldError(invalidField);
+  contactStatus.hidden=false;
+  invalidField.focus();
+  return;
  }
+ const name=nameField.value.trim(),email=emailField.value.trim(),message=messageField.value.trim();
+ contactForm.append(contactStatus);
  const subject='Portfolio message from '+name,body=message+'\n\n'+name+'\n'+email;
  location.href='mailto:leolunedesign@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  contactStatus.hidden=false;contactStatus.textContent='Your email app should open with a draft. Send it there. If nothing opens, use my email address below.';
 });
 
-const mediaDialog=document.createElement('dialog');mediaDialog.className='media-viewer';mediaDialog.setAttribute('aria-label','Video player');mediaDialog.innerHTML=`<div class="media-view-bar"><span>LEO LUNE / MEDIA</span><button class="media-view-close" aria-label="Close video player">Close ${controlIcon('close')}</button></div><div id="media-screen" class="media-screen"></div><div id="media-context"></div>`;document.body.append(mediaDialog);function closeMedia(updateHistory=true){const closeRevision=navigationRevision;const frame=mediaDialog.querySelector('iframe');if(frame)frame.style.pointerEvents='none';flowClose(mediaDialog,()=>{mediaDialog.querySelector('#media-screen').replaceChildren();const owner=mediaDialog.dataset.owner;document.querySelector(`[data-channel="${owner}"]`)?.focus({preventScroll:true});if(updateHistory&&closeRevision===navigationRevision&&location.hash===`#${owner}`)history.replaceState(null,'',location.pathname+location.search)})}mediaDialog.querySelector('.media-view-close').addEventListener('click',closeMedia);mediaDialog.addEventListener('cancel',e=>{e.preventDefault();closeMedia()});mediaDialog.addEventListener('click',e=>{const v=e.target.closest('[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video));if(e.target===mediaDialog){const r=mediaDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia()}});
+const mediaDialog=document.createElement('dialog');mediaDialog.className='media-viewer';mediaDialog.setAttribute('aria-label','Video player');mediaDialog.innerHTML=`<div class="media-view-bar"><span>LEO LUNE / MEDIA</span><button class="media-view-close" aria-label="Close video player">Close ${controlIcon('close')}</button></div><div id="media-screen" class="media-screen"></div><div id="media-context"></div>`;document.body.append(mediaDialog);function closeMedia(updateHistory=true){const closeRevision=navigationRevision;const frame=mediaDialog.querySelector('iframe');if(frame)frame.style.pointerEvents='none';flowClose(mediaDialog,()=>{mediaDialog.querySelector('#media-screen').replaceChildren();const owner=mediaDialog.dataset.owner;document.querySelector(`[data-channel="${owner}"]`)?.focus({preventScroll:true});if(updateHistory&&closeRevision===navigationRevision&&location.hash===`#${owner}`)returnToCollection()})}mediaDialog.querySelector('.media-view-close').addEventListener('click',closeMedia);mediaDialog.addEventListener('cancel',e=>{e.preventDefault();closeMedia()});mediaDialog.addEventListener('click',e=>{const v=e.target.closest('[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video));if(e.target===mediaDialog){const r=mediaDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia()}});
 
 // Restore shared project links after all viewers are ready.
 const initial=visibleProjects.find(p=>p.id===location.hash.slice(1));
 render(initial?.category);
 if(initial)openLinkedProject(initial);
 function openLinkedProject(p){
+ if(isListing(p)){
+  searchInput.value='';render('Web');
+  collection.querySelector(`[data-listing="${p.id}"]`).scrollIntoView({block:'center',behavior:'instant'});
+  returnToCollection();
+  return;
+ }
  if(selectedCategory!==p.category||!collection.querySelector('[data-project="'+p.id+'"],[data-channel="'+p.id+'"]')){
   searchInput.value='';render(p.category);
  }
