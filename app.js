@@ -65,6 +65,12 @@ function controlIcon(name) {
  };
  return `<svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
 }
+// The log opens at the page edge. Reveal its entries without moving the summary out of reach.
+const updates=document.querySelector('#updates');
+updates.addEventListener('toggle',()=>{
+ if(updates.open)updates.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+});
+
 const searchInput=document.querySelector('#search');
 const searchClear=document.querySelector('#search-clear');
 const searchLabels={Branding:'Search branding',Web:'Search websites',Artwork:'Search artwork',Media:'Search films & channels'};

@@ -17,7 +17,7 @@ Use this guide to generate and critique UI for the Leo Lune portfolio, a public 
 - Start with the dark, rounded hero. Anchor the logo upper left, socials upper right, and the headline and contact invitation lower left. Keep the Gibraltar clock lower right on wide screens. Let the hero grow with its content. On short landscape screens from 601px wide, arrange social links in a row to keep the introduction visible.
 - Follow with the sticky discipline switcher, search, results, and count. Keep the category heading available to assistive technology.
 - Use the existing `1260px` main shell, `1080px` Web index, and `850px` project-detail content maximums. Reuse their gutters.
-- Give project artwork room to breathe. Keep the footer to copyright and **Apps & experiments**.
+- Give project artwork room to breathe. Place **Update log** opposite the collection count, above the copyright and **Apps & experiments** footer. Keep it collapsed initially. Add a dated entry for meaningful changes, newest first, and retain the latest four. Use a short sentence and verify details against the published work.
 
 ## 4. Token and visual-system guidance
 
@@ -83,6 +83,8 @@ Pair identity boards in two columns and group website screenshots below. Use the
 - Give meaningful images alt text and icon controls accessible names. Hide decorative icons and animation copies from assistive technology. Test contrast, zoom, and long text.
 - Keep existing `44px` minimum targets on key close, gallery, and preview controls. Provide buttons alongside gestures. Respect `prefers-reduced-motion` for CSS and JavaScript.
 - Formal accessibility standard and conformance level are [NEEDS TEAM INPUT].
+- Use the native details disclosure for the update log. Keep its 44px summary reachable by keyboard and touch. Reveal the entries when opened and respect reduced motion.
+- Keep native scrolling. Fine-pointer browsers can show a faint thumb with a clearer hover state. Retain platform defaults for touch and higher contrast preferences.
 
 ## 9. Responsive behavior
 
