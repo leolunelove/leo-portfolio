@@ -46,15 +46,23 @@ for(let i=artworkSlots.length-1;i>0;i--){
  const a=artworkSlots[i],b=artworkSlots[j];
  [visibleProjects[a],visibleProjects[b]]=[visibleProjects[b],visibleProjects[a]];
 }
+const byId=new Map(visibleProjects.map(p=>[p.id,p]));
 const paper=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
 const collection=document.querySelector('#collection'),dialog=document.querySelector('#project-dialog'),surface=document.querySelector('#project-surface');
 let navigationRevision=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,source=null,busy=false,projectClosing=false,pendingProjectClose=null;
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Set sizes before srcset, then src, so the browser chooses one appropriate preview.
 function imageSources(src,small,width,sizes){
- return `src="${escapeHTML(src)}"${small&&small!==src?` srcset="${escapeHTML(small)} 480w, ${escapeHTML(src)} ${width}w" sizes="auto, ${sizes}"`:''}`;
+ const candidates=small&&small!==src?` data-srcset="${escapeHTML(small)} 480w, ${escapeHTML(src)} ${width}w" sizes="auto, ${sizes}"`:'';
+ return `data-src="${escapeHTML(src)}"${candidates}`;
 }
-function icon(p){return p.icon?`<img ${imageSources(p.icon,p.iconSmall,p.iconWidth,'(max-width:600px) calc((100vw - 54px)/2), (max-width:950px) calc((100vw - 96px)/2), 400px')} alt="" loading="lazy" decoding="async" ${p.width?`width="${p.width}" height="${p.height}"`:""}>`:`<span>${p.symbol}</span>`}
+function icon(p){
+ if(!p.icon)return '';
+ const size='(max-width:600px) calc((100vw - 52px)/2), (max-width:950px) calc((100vw - 92px)/2), 400px';
+ const source=imageSources(p.icon,p.iconSmall,p.iconWidth,size);
+ return `<img ${source} class="asset-waiting" alt="" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">`;
+}
 function controlIcon(name) {
  const paths = {
   previous: '<path d="m14.5 7-5 5 5 5"/>',
@@ -103,14 +111,29 @@ document.addEventListener('error',event=>{
  img.removeAttribute('srcset');
 },true);
 
-function prepareImages(root){
- root.querySelectorAll('img').forEach(img=>{
-  if(img.complete&&img.naturalWidth)return;
-  img.classList.add('asset-waiting');
-  const ready=()=>{img.classList.remove('asset-waiting');img.removeEventListener('load',ready);img.removeEventListener('error',ready)};
-  img.addEventListener('load',ready,{once:true});img.addEventListener('error',ready,{once:true});
- });
+// Keep only a short lead on the current scroll position, even on fast connections.
+function previewObserver(root=null,rootMargin='360px 0px'){
+ return new IntersectionObserver((entries,observer)=>{
+  for(const {target:img,isIntersecting} of entries){
+   if(!isIntersecting||!img.isConnected||!img.dataset.src)continue;
+   observer.unobserve(img);
+   if(img.dataset.srcset)img.srcset=img.dataset.srcset;
+   img.src=img.dataset.src;
+   delete img.dataset.srcset;
+   delete img.dataset.src;
+  }
+ },{root,rootMargin});
 }
+const tileImages=previewObserver();
+const detailImages=previewObserver(dialog);
+function observeImages(observer,container){
+ container.querySelectorAll('img[data-src]').forEach(img=>observer.observe(img));
+}
+function revealPreview(event){
+ if(event.target instanceof HTMLImageElement)event.target.classList.remove('asset-waiting');
+}
+collection.addEventListener('load',revealPreview,true);
+collection.addEventListener('error',revealPreview,true);
 
 function projectTile(p){
  const description=p.category==='Artwork'?` aria-describedby="desc-${p.id}"`:'';
@@ -122,23 +145,49 @@ function projectTile(p){
  </button>`;
 }
 const searchText=value=>value.toLowerCase().replace(/[’']/g,'').trim();
+const searchIndex=new Map(visibleProjects.map(p=>[p,searchText([p.name,p.description,p.tagline].join(' '))]));
+let currentResults=[];
 function render(category=selectedCategory){
  const swapping=category!==selectedCategory;
  const restoreTop=swapping&&searchInput.getBoundingClientRect().top<filterNav.getBoundingClientRect().bottom;
- ++revealGeneration;revealObserver?.disconnect();
- selectedCategory=category;
- searchInput.placeholder=searchLabels[category];
- searchClear.hidden=!searchInput.value.length;
- collection.setAttribute('aria-label',category+' projects');
  const query=searchText(searchInput.value);
- const shown=visibleProjects.filter(p=>p.category===category&&(!query||searchText([p.name,p.description,p.tagline].join(' ')).includes(query)));
- collection.className='collection layout-'+category.toLowerCase();
- collection.innerHTML=category==='Media'?mediaLibrary(shown):category==='Web'?webLibrary(shown):shown.map(projectTile).join('');
- if(!shown.length)collection.innerHTML=`<div class="empty"><strong>${emptyLabels[category]}</strong><p>Try a different name or clear your search.</p><button id="clear-search">Clear search</button></div>`;
+ searchClear.hidden=!searchInput.value.length;
+ const shown=visibleProjects.filter(p=>p.category===category&&(!query||searchIndex.get(p).includes(query)));
+ const first=swapping||!collection.childElementCount;
+ if(!first&&shown.length===currentResults.length&&shown.every((p,i)=>p===currentResults[i]))return;
+ currentResults=shown;
+ ++revealGeneration;
+ revealObserver?.disconnect();
+ selectedCategory=category;
+ if(first){
+  searchInput.placeholder=searchLabels[category];
+  collection.setAttribute('aria-label',category+' projects');
+  collection.className='collection layout-'+category.toLowerCase();
+  document.querySelector('#collection-title').textContent=category;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+  positionFilter(swapping);
+ }
+ const empty=`<div class="empty"><strong>${emptyLabels[category]}</strong><p>Try a different name or clear your search.</p><button id="clear-search">Clear search</button></div>`;
+ if(category==='Artwork'||category==='Branding'){
+  // Keep decoded tiles and their order while filtering. Hidden tiles never intersect.
+  if(first){
+   tileImages.disconnect();
+   collection.innerHTML=visibleProjects.filter(p=>p.category===category).map(projectTile).join('')+empty;
+   observeImages(tileImages,collection);
+  }
+  const matches=new Set(shown.map(p=>p.id));
+  for(const card of collection.querySelectorAll('[data-project]')){
+   card.classList.remove('reveal-pending');
+   const hide=!matches.has(card.dataset.project);
+   if(card.hidden!==hide)card.hidden=hide;
+  }
+  collection.querySelector('.empty').hidden=shown.length>0;
+ }else{
+  tileImages.disconnect();
+  collection.innerHTML=!shown.length?empty:category==='Media'?mediaLibrary(shown):webLibrary(shown);
+  if(category==='Media')observeImages(tileImages,collection);
+ }
  document.querySelector('#count').textContent=shown.length+(category==='Artwork'?(shown.length===1?' artwork':' artworks'):(shown.length===1?' project':' projects'));
- document.querySelector('#collection-title').textContent=category;
- document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
- positionFilter(swapping);prepareImages(collection);
  if(!swapping)return;
  if(restoreTop){
   const top=scrollY+searchInput.closest('.search').getBoundingClientRect().top-filterNav.getBoundingClientRect().height-36;
@@ -153,11 +202,14 @@ function revealCollection(){
  revealObserver?.disconnect();
  if(reduced.matches)return;
  const artwork=selectedCategory==='Artwork';
- const cards=[...collection.querySelectorAll('.item,.media-project-card,[data-listing]')];
+ const cards=collection.querySelectorAll('.item:not([hidden]),.media-project-card,[data-listing]');
  cards.forEach(card=>card.classList.add('reveal-pending'));
  revealObserver=new IntersectionObserver(entries=>{
   if(generation!==revealGeneration)return;
-  const visible=entries.filter(entry=>entry.isIntersecting).map(entry=>entry.target).sort((a,b)=>{const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();return Math.abs(ar.top-br.top)>25?ar.top-br.top:ar.left-br.left});
+  const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>{
+   const ar=a.boundingClientRect,br=b.boundingClientRect;
+   return Math.abs(ar.top-br.top)>25?ar.top-br.top:ar.left-br.left;
+  }).map(entry=>entry.target);
   visible.forEach(card=>revealObserver.unobserve(card));
   // Reveal frames independently. Each thumbnail fades in when it is ready.
   visible.forEach((card,index)=>{
@@ -183,9 +235,9 @@ function webLibrary(items){
   return `<button class="item web-row" data-project="${p.id}" aria-haspopup="dialog">${summary}<span class="web-arrow" aria-hidden="true">${controlIcon('next')}</span></button>`;
  }).join('');
 }
-function mediaLibrary(items){const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}"><span class="media-poster"><img src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:''}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid media-film-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
+function mediaLibrary(items){const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}"><span class="media-poster"><img class="asset-waiting" data-src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:''}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid media-film-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
 function selectMedia(id,videoIndex=0){
- const p=visibleProjects.find(p=>p.id===id),video=p?.videos?.[videoIndex];
+ const p=byId.get(id),video=p?.videos?.[videoIndex];
  if(!video||closingDialogs.has(mediaDialog))return;
  const changing=mediaDialog.open&&mediaDialog.dataset.owner===id;
  if(changing&&Number(mediaDialog.dataset.video)===videoIndex)return;
@@ -195,8 +247,9 @@ function selectMedia(id,videoIndex=0){
  mountVideo(screen,video);
  const meta=`<div class="watch-meta"><div><span>${escapeHTML(p.name)}</span><h3>${escapeHTML(video.title)}</h3></div><a href="https://www.youtube.com/watch?v=${video.youtubeId}" target="_blank" rel="noopener noreferrer">View on YouTube ↗</a></div>`;
  if(changing){context.querySelector('.watch-meta').outerHTML=meta;}
- else context.innerHTML=meta+(p.videos.length>1?`<div class="video-queue" data-queue-label="${p.mediaType==='channel'?'From the channel':'In this project'} · ${p.videos.length}" aria-label="Videos in ${escapeHTML(p.name)}">${p.videos.map((v,i)=>`<button data-video="${i}" data-owner="${p.id}" aria-pressed="${i===videoIndex}"><img src="https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span>${escapeHTML(v.title)}</span></button>`).join('')}</div>`:'');
+ else context.innerHTML=meta+(p.videos.length>1?`<div class="video-queue" data-queue-label="${p.mediaType==='channel'?'From the channel':'In this project'} · ${p.videos.length}" aria-label="Videos in ${escapeHTML(p.name)}">${p.videos.map((v,i)=>`<button data-video="${i}" data-owner="${p.id}" aria-pressed="${i===videoIndex}"><img data-src="https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span>${escapeHTML(v.title)}</span></button>`).join('')}</div>`:'');
  context.querySelectorAll('[data-video]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.video)===videoIndex)));
+ if(!changing)observeImages(queueImages,context);
  if(!mediaDialog.open){if(location.hash!==`#${id}`)pushProject(id);presentDialog(mediaDialog);mediaDialog.scrollTop=0;flowIn(mediaDialog);mediaDialog.querySelector('.media-view-close').focus({preventScroll:true})}
  else flowIn(context.querySelector('.watch-meta'));
 }
@@ -221,9 +274,11 @@ function projectGallery(project) {
  project.media.forEach((image, index) => {
   const src = escapeHTML(image.src);
   const preview = image.preview || image.src;
-  const size = image.width && image.height ? ` width="${image.width}" height="${image.height}"` : '';
-  const sizes = project.category === 'Branding' && project.media.length > 1 ? '(max-width:600px) calc((100vw - 54px)/2), 425px' : '(max-width:600px) calc(100vw - 40px), 850px';
-  const figure = `<figure><a href="${src}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img ${imageSources(preview,image.small,image.previewWidth,sizes)} alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async"${size}><span class="image-expand" aria-hidden="true">${controlIcon('expand')}</span></a></figure>`;
+  const size = `width="${image.width}" height="${image.height}"`;
+  const sizes = image.kind==='website' ? '(max-width:600px) calc((100vw - 50px)/2), 275px'
+   : project.category==='Branding' && project.media.length>1 ? '(max-width:600px) calc((100vw - 50px)/2), 418px'
+   : '(max-width:600px) calc(100vw - 40px), 850px';
+  const figure = `<figure><a href="${src}" style="aspect-ratio:${image.width}/${image.height}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img ${imageSources(preview,image.small,image.previewWidth,sizes)} alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async" ${size}><span class="image-expand" aria-hidden="true">${controlIcon('expand')}</span></a></figure>`;
   (image.kind === 'website' ? screenshots : identity).push(figure);
  });
 
@@ -238,11 +293,11 @@ function projectGallery(project) {
  </section>`;
 }
 
-function details(p) {
+function details(p,cover) {
  return `<div class="detail-content">
   <div class="detail-nav"><a class="detail-brand" href="./">${controlIcon('previous')} Back to ${p.category}</a><button class="detail-close" aria-label="Close project details">Close</button></div>
   <div class="detail-heading">
-   <span class="detail-icon" style="background:${p.bg}">${icon(p)}</span>
+   ${p.icon?`<span class="detail-icon" style="background:${p.bg}"><img src="${escapeHTML(cover||p.iconSmall||p.icon)}" alt="" decoding="async"></span>`:''}
    <h2 id="project-title">${escapeHTML(p.name)}</h2>
    <p class="tagline">${escapeHTML(p.tagline)}</p>
    ${p.detail ? `<p class="project-overview">${escapeHTML(p.detail)}</p>` : ''}
@@ -269,12 +324,12 @@ const reveal=animateSafely(content,opening?[{opacity:0,transform:'translateY(8px
 const backdrop=animateSafely(dialog,opening?[{'--veil':'0'},{'--veil':'1'}]:[{'--veil':'1'},{'--veil':'0'}],{duration,easing:motion.ease});
 try{await Promise.all([shape.finished,reveal.finished,contentClip.finished,...pairs.map(p=>p.animation.finished)])}catch{}finally{surface.style.background=tone;for(const pair of pairs){pair.from.style.visibility='';pair.to.style.visibility='';pair.clone.remove()}shape.cancel();reveal.cancel();contentClip.cancel();backdrop.cancel();layer.remove();dialog.classList.remove('is-morphing')}
 }
-async function openProject(p,element,writeHistory=true){if(busy||dialog.open)return;busy=true;pendingProjectClose=null;active=p;source=element;surface.dataset.category=p.category;surface.innerHTML=details(p);surface.style.background=paper;document.body.classList.add('project-open');presentDialog(dialog);dialog.scrollTop=0;
+async function openProject(p,element,writeHistory=true){if(busy||dialog.open)return;busy=true;pendingProjectClose=null;active=p;source=element;surface.dataset.category=p.category;surface.innerHTML=details(p,element?.querySelector('img')?.currentSrc);observeImages(detailImages,surface);surface.style.background=paper;document.body.classList.add('project-open');presentDialog(dialog);dialog.scrollTop=0;
  if(writeHistory)pushProject(p.id);
  try{await morph(element,true)}finally{busy=false}
  if(pendingProjectClose!==null){const updateHistory=pendingProjectClose;pendingProjectClose=null;await closeProject(updateHistory);return}surface.querySelector('.detail-close').focus({preventScroll:true})}
-async function closeProject(updateHistory=true){if(!dialog.open)return;if(busy){if(!projectClosing)pendingProjectClose=updateHistory;return}const closeRevision=navigationRevision;busy=true;projectClosing=true;try{if(source?.isConnected)await morph(source,false)}finally{closePreview();dialog.close();document.body.classList.remove('project-open');if(source?.isConnected)source.focus({preventScroll:true});active=null;busy=false;projectClosing=false}if(updateHistory&&closeRevision===navigationRevision)returnToCollection()}
-collection.addEventListener('click',e=>{if(e.target.closest('#clear-search')){document.querySelector('#search').value='';render();document.querySelector('#search').focus();return}const b=e.target.closest('[data-project]');if(b){const p=visibleProjects.find(p=>p.id===b.dataset.project);if(p.category==='Artwork'){openImage(0,b,p)}else openProject(p,b)}});document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b&&b.dataset.filter!==selectedCategory){document.querySelector('#search').value='';render(b.dataset.filter)}});
+async function closeProject(updateHistory=true){if(!dialog.open)return;if(busy){if(!projectClosing)pendingProjectClose=updateHistory;return}const closeRevision=navigationRevision;busy=true;projectClosing=true;try{if(source?.isConnected)await morph(source,false)}finally{detailImages.disconnect();closePreview();dialog.close();surface.replaceChildren();document.body.classList.remove('project-open');if(source?.isConnected)source.focus({preventScroll:true});source=null;active=null;busy=false;projectClosing=false}if(updateHistory&&closeRevision===navigationRevision)returnToCollection()}
+collection.addEventListener('click',e=>{if(e.target.closest('#clear-search')){document.querySelector('#search').value='';render();document.querySelector('#search').focus();return}const b=e.target.closest('[data-project]');if(b){const p=byId.get(b.dataset.project);if(p.category==='Artwork'){openImage(0,b,p)}else openProject(p,b)}});document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b&&b.dataset.filter!==selectedCategory){document.querySelector('#search').value='';render(b.dataset.filter)}});
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});surface.addEventListener('click',e=>{if(e.target.closest('.detail-close'))closeProject();if(e.target.closest('.detail-brand')){e.preventDefault();closeProject()}const b=e.target.closest('.load-preview');if(b&&active?.url)togglePreview()});
 searchInput.addEventListener('input',()=>render());
 searchClear.addEventListener('click',()=>{searchInput.value='';render();searchInput.focus({preventScroll:true})});
@@ -292,7 +347,7 @@ function waitForDialogClose(node,close){
  return new Promise(resolve=>{node.addEventListener('close',resolve,{once:true});close()});
 }
 window.addEventListener('popstate',async()=>{
- const revision=++navigationRevision,p=visibleProjects.find(p=>p.id===location.hash.slice(1));
+ const revision=++navigationRevision,p=byId.get(location.hash.slice(1));
  const currentId=imageViewer.open?(imageProject?.category==='Artwork'?imageProject.media[imageIndex]?.projectId:active?.id):mediaDialog.open?mediaDialog.dataset.owner:dialog.open?active?.id:null;
  const closing=projectClosing||[dialog,imageViewer,mediaDialog].some(node=>closingDialogs.has(node));
  if(p?.id===currentId&&!closing)return;
@@ -313,6 +368,7 @@ imageViewer.setAttribute('aria-label','Project image viewer');
 imageViewer.innerHTML=`<div class="viewer-shell"><header class="viewer-toolbar"><div><span class="viewer-project"></span></div><button class="viewer-close" aria-label="Close image viewer">Close ${controlIcon('close')}</button></header><div class="viewer-stage"><button class="viewer-prev" aria-label="Previous image">${controlIcon('previous')}</button><img class="viewer-image" alt="" draggable="false"><div class="viewer-error" hidden><p role="alert">This image couldn’t load.</p><button class="viewer-retry">Try again</button></div><button class="viewer-next" aria-label="Next image">${controlIcon('next')}</button></div><footer class="viewer-footer"><span class="viewer-count" aria-live="polite"></span><div class="viewer-thumbs" aria-label="Choose an image"></div></footer></div>`;
 document.body.append(imageViewer);
 let imageIndex=0,displayedImageIndex=-1,imageProject=null,imageTrigger=null,touchStart=null,imageRequest=0,suppressImageClick=false;
+const stripImages=previewObserver(imageViewer.querySelector('.viewer-thumbs'),'0px 120px');
 const imageAnimations=new Set();
 function stopImageMotion(){
  for(const animation of imageAnimations)animation.cancel();imageAnimations.clear();
@@ -346,8 +402,16 @@ function updateImageControls(){
   }
  });
 }
+let warmTask;
+function cancelWarmup(){
+ if(warmTask===undefined)return;
+ if('cancelIdleCallback' in window)window.cancelIdleCallback(warmTask);
+ else clearTimeout(warmTask);
+ warmTask=undefined;
+}
 function showImage(index,{origin=null,direction=0}={}){
  if(!imageProject?.media?.length||closingDialogs.has(imageViewer))return;
+ cancelWarmup();
  const previousIndex=imageIndex;
  imageIndex=(index+imageProject.media.length)%imageProject.media.length;
  if(displayedImageIndex===imageIndex&&!imageViewer.classList.contains('image-failed')&&!imageViewer.classList.contains('image-preview')){++imageRequest;imageViewer.classList.remove('image-loading');return;}
@@ -383,12 +447,13 @@ function showImage(index,{origin=null,direction=0}={}){
   const connection=navigator.connection;
   if(imageProject.media.length>1&&!connection?.saveData&&!/2g/.test(connection?.effectiveType||'')){
    const warmNext=()=>{
+    warmTask=undefined;
     if(request!==imageRequest||!imageProject||!imageViewer.open||document.hidden||closingDialogs.has(imageViewer))return;
     const next=imageProject.media[(imageIndex+1)%imageProject.media.length];
     const preload=new Image();preload.fetchPriority='low';preload.src=next.src;
    };
-   if('requestIdleCallback' in window)window.requestIdleCallback(warmNext,{timeout:1500});
-   else setTimeout(warmNext,500);
+   if('requestIdleCallback' in window)warmTask=window.requestIdleCallback(warmNext,{timeout:1500});
+   else warmTask=setTimeout(warmNext,500);
   }
  }).catch(()=>{
   if(request!==imageRequest||closingDialogs.has(imageViewer))return;
@@ -402,8 +467,7 @@ function openImage(index,trigger,project=active){
  const origin=project.category==='Artwork'&&trigger?.querySelector('img')?paintedImageRect(trigger.querySelector('img')):null;
  if(project.category==='Artwork'){
   if(location.hash!==`#${project.id}`)pushProject(project.id);
-  const visible=Array.from(collection.querySelectorAll('[data-project]')).map(b=>visibleProjects.find(p=>p.id===b.dataset.project)).filter(p=>p?.category==='Artwork');
-  const artworks=visible.some(p=>p.id===project.id)?visible:visibleProjects.filter(p=>p.category==='Artwork');
+  const artworks=currentResults;
   index=Math.max(0,artworks.findIndex(p=>p.id===project.id));
   imageProject={name:'Artwork',category:'Artwork',media:artworks.flatMap(p=>p.media.map(m=>({...m,preview:m.preview||p.icon,projectId:p.id})))};
  }
@@ -414,7 +478,8 @@ function openImage(index,trigger,project=active){
  imageViewer.querySelector('.viewer-prev').disabled=single;
  imageViewer.querySelector('.viewer-next').disabled=single;
  imageViewer.classList.remove('image-failed','image-preview');
- imageViewer.querySelector('.viewer-thumbs').innerHTML=project.category==='Artwork'?'':imageProject.media.map((m,i)=>`<button data-view-image="${i}" aria-label="View image ${i+1}: ${escapeHTML(m.caption)}" aria-pressed="false"><img src="${escapeHTML(m.small || m.preview || m.src)}" alt="" loading="lazy"></button>`).join('');
+ imageViewer.querySelector('.viewer-thumbs').innerHTML=project.category==='Artwork'||single?'':imageProject.media.map((m,i)=>`<button data-view-image="${i}" aria-label="View image ${i+1}: ${escapeHTML(m.caption)}" aria-pressed="false"><img data-src="${escapeHTML(m.small || m.preview || m.src)}" alt="" loading="lazy"></button>`).join('');
+ observeImages(stripImages,imageViewer);
  imageViewer.classList.toggle('artwork-viewer',imageProject.category==='Artwork');imageViewer.classList.toggle('single-image',single);presentDialog(imageViewer);imageViewer.scrollTop=0;
  // Paint the cached feed image immediately while its original decodes.
  const item=imageProject.media[index],cached=trigger?.querySelector('img')?.currentSrc;
@@ -433,6 +498,7 @@ function openImage(index,trigger,project=active){
 async function closeImage(updateHistory=true){
  if(!imageViewer.open||closingDialogs.has(imageViewer))return;
  const closeRevision=navigationRevision;
+ cancelWarmup();
  ++imageRequest;
  const img=imageViewer.querySelector('.viewer-image:not(.viewer-outgoing)'),item=imageProject?.media[displayedImageIndex];
  const target=item?.projectId?collection.querySelector(`[data-project="${item.projectId}"]`):null;
@@ -450,8 +516,10 @@ async function closeImage(updateHistory=true){
   stopImageMotion();if(imageTrigger?.isConnected){
    imageTrigger.focus({preventScroll:true});
   }
-  imageProject=null;touchStart=null;displayedImageIndex=-1;img.removeAttribute('src');
-  if(updateHistory&&closeRevision===navigationRevision&&location.hash&&visibleProjects.find(p=>p.id===location.hash.slice(1))?.category==='Artwork')returnToCollection();
+  stripImages.disconnect();
+  imageViewer.querySelector('.viewer-thumbs').replaceChildren();
+  imageProject=null;imageTrigger=null;touchStart=null;displayedImageIndex=-1;img.removeAttribute('src');
+  if(updateHistory&&closeRevision===navigationRevision&&location.hash&&byId.get(location.hash.slice(1))?.category==='Artwork')returnToCollection();
  });
 }
 surface.addEventListener('click',e=>{const link=e.target.closest('[data-image-index]');if(link){e.preventDefault();openImage(Number(link.dataset.imageIndex),link)}});
@@ -506,7 +574,19 @@ function closePreview(){
 const clockFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Gibraltar',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
 const clockLabel=document.querySelector('#gi-clock');
 function updateClock(){clockLabel.textContent=clockFormat.format(new Date()).toUpperCase()}
-updateClock();setInterval(()=>{if(!document.hidden)updateClock()},1000);
+let clockTimer,clockView=false;
+function syncClock(){
+ clearInterval(clockTimer);
+ if(document.hidden||!clockView)return;
+ updateClock();
+ clockTimer=setInterval(updateClock,1000);
+}
+new IntersectionObserver(([entry])=>{
+ clockView=entry.isIntersecting;
+ syncClock();
+},{rootMargin:'80px'}).observe(clockLabel.closest('.hero-clock'));
+document.addEventListener('visibilitychange',syncClock);
+updateClock();
 
 collection.addEventListener('click',e=>{const c=e.target.closest('[data-channel]');if(c)selectMedia(c.dataset.channel)});
 
@@ -558,10 +638,14 @@ contactForm.addEventListener('submit',event=>{
  contactStatus.hidden=false;contactStatus.textContent='Your email app should open with a draft. Send it there. If nothing opens, use my email address below.';
 });
 
-const mediaDialog=document.createElement('dialog');mediaDialog.className='media-viewer';mediaDialog.setAttribute('aria-label','Video player');mediaDialog.innerHTML=`<div class="media-view-bar"><span>LEO LUNE / MEDIA</span><button class="media-view-close" aria-label="Close video player">Close ${controlIcon('close')}</button></div><div id="media-screen" class="media-screen"></div><div id="media-context"></div>`;document.body.append(mediaDialog);function closeMedia(updateHistory=true){const closeRevision=navigationRevision;const frame=mediaDialog.querySelector('iframe');if(frame)frame.style.pointerEvents='none';flowClose(mediaDialog,()=>{mediaDialog.querySelector('#media-screen').replaceChildren();const owner=mediaDialog.dataset.owner;document.querySelector(`[data-channel="${owner}"]`)?.focus({preventScroll:true});if(updateHistory&&closeRevision===navigationRevision&&location.hash===`#${owner}`)returnToCollection()})}mediaDialog.querySelector('.media-view-close').addEventListener('click',closeMedia);mediaDialog.addEventListener('cancel',e=>{e.preventDefault();closeMedia()});mediaDialog.addEventListener('click',e=>{const v=e.target.closest('[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video));if(e.target===mediaDialog){const r=mediaDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia()}});
+const queueImages=previewObserver(null,'150px 150px');
+const mediaDialog=document.createElement('dialog');mediaDialog.className='media-viewer';mediaDialog.setAttribute('aria-label','Video player');mediaDialog.innerHTML=`<div class="media-view-bar"><span>LEO LUNE / MEDIA</span><button class="media-view-close" aria-label="Close video player">Close ${controlIcon('close')}</button></div><div id="media-screen" class="media-screen"></div><div id="media-context"></div>`;document.body.append(mediaDialog);function closeMedia(updateHistory=true){const closeRevision=navigationRevision;const frame=mediaDialog.querySelector('iframe');if(frame)frame.style.pointerEvents='none';flowClose(mediaDialog,()=>{queueImages.disconnect();
+ mediaDialog.querySelector('#media-screen').replaceChildren();
+ mediaDialog.querySelector('#media-context').replaceChildren();
+ const owner=mediaDialog.dataset.owner;document.querySelector(`[data-channel="${owner}"]`)?.focus({preventScroll:true});if(updateHistory&&closeRevision===navigationRevision&&location.hash===`#${owner}`)returnToCollection()})}mediaDialog.querySelector('.media-view-close').addEventListener('click',closeMedia);mediaDialog.addEventListener('cancel',e=>{e.preventDefault();closeMedia()});mediaDialog.addEventListener('click',e=>{const v=e.target.closest('[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video));if(e.target===mediaDialog){const r=mediaDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia()}});
 
 // Restore shared project links after all viewers are ready.
-const initial=visibleProjects.find(p=>p.id===location.hash.slice(1));
+const initial=byId.get(location.hash.slice(1));
 render(initial?.category);
 if(initial)openLinkedProject(initial);
 function openLinkedProject(p){
@@ -571,7 +655,7 @@ function openLinkedProject(p){
   returnToCollection();
   return;
  }
- if(selectedCategory!==p.category||!collection.querySelector('[data-project="'+p.id+'"],[data-channel="'+p.id+'"]')){
+ if(selectedCategory!==p.category||!currentResults.includes(p)){
   searchInput.value='';render(p.category);
  }
  const trigger=collection.querySelector('[data-project="'+p.id+'"],[data-channel="'+p.id+'"]');

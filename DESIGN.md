@@ -50,6 +50,9 @@ Pair identity boards in two columns and group website screenshots below. Use the
 ## 6. Interaction states and behavior
 
 - Search project names, descriptions and short summaries within the active discipline. Clear the query when changing disciplines. Keep the active filter a no-op when selected again.
+- Filter Branding and Artwork in place. Preserve the current shuffle and limit lightbox navigation to matching work.
+- Reserve image proportions before loading. Fetch responsive previews within 360px of the viewport and release gallery, thumbnail and playlist elements when their viewer closes.
+- Pause the Gibraltar clock when it is offscreen or the page is hidden. Refresh it immediately on return.
 - Name the active discipline in the search placeholder and empty state. Offer **Clear search** beside a filled query and in empty results. Return focus to search after clearing. Let Escape clear a query before it dismisses anything else.
 - Stagger visible cards on discipline changes by 32ms, capped at 128ms. Reveal frames independently so one slow download cannot hold up its neighbours. If the visitor has scrolled beyond search, return to the start of the new collection. Keep the card frame still on hover. Use the existing image scale, arrow, or underline feedback.
 - Keep the contact close control visible while its form scrolls on short screens. Reject whitespace-only name and message entries with specific recovery copy.
