@@ -205,23 +205,83 @@ const projects = [
   },
   {
     "id": "calpernia",
-    "name": "Calpernia",
+    "name": "Calpernia Planters",
     "category": "Branding",
-    "description": "Branding & Identity",
+    "description": "Brand Refresh & Graphics",
     "tagline": "A refreshed identity for an affordable hemp and CBD lifestyle shop.",
     "detail": "",
     "icon": "assets/branding/calpernia/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "assets/branding/calpernia/01.webp",
-        "caption": "Calpernia",
-        "alt": "Calpernia — Branding & Identity",
-        "width": 1400,
-        "height": 1096,
-        "preview": "assets/branding/calpernia/01-preview.webp",
+        "src": "assets/branding/calpernia/identity-01.webp",
+        "caption": "Soft rebrand and graphics",
+        "alt": "Green leaf emblem above the stacked Calpernia Planters name on a white field framed in green.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-01-preview.webp",
         "previewWidth": 800,
-        "small": "assets/branding/calpernia/01-small.webp"
+        "small": "assets/branding/calpernia/identity-01-small.webp"
+      },
+      {
+        "src": "assets/branding/calpernia/identity-02.webp",
+        "caption": "Logo comparison",
+        "alt": "The original black circular logo beside the simplified green leaf and two-line wordmark.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-02-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/identity-02-small.webp"
+      },
+      {
+        "src": "assets/branding/calpernia/identity-03.webp",
+        "caption": "Colour palette",
+        "alt": "Three colour swatches labelled Harvest Green (#009B4D), Linen White (#F7FFFB) and Hemp Root (#0B1F17).",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-03-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/identity-03-small.webp"
+      },
+      {
+        "src": "assets/branding/calpernia/identity-04.webp",
+        "caption": "Logo sticker",
+        "alt": "A white-edged Calpernia Planters sticker centred across a split background of bright and dark green.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-04-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/identity-04-small.webp"
+      },
+      {
+        "src": "assets/branding/calpernia/identity-06.webp",
+        "caption": "Photography and graphics",
+        "alt": "A close-up of hemp leaves beside the logo sticker on a torn paper edge.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-06-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/identity-06-small.webp"
+      },
+      {
+        "src": "assets/branding/calpernia/identity-07.webp",
+        "caption": "Product graphic",
+        "alt": "A white product panel with green rules and a price strip beside rows of black disposable vapes.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-07-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/identity-07-small.webp"
+      },
+      {
+        "src": "assets/branding/calpernia/identity-08.webp",
+        "caption": "In-store display",
+        "alt": "A television showing a product information panel alongside three green and white packs of hemp cigarettes.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/calpernia/identity-08-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/calpernia/identity-08-small.webp"
       }
     ],
     "url": null,
