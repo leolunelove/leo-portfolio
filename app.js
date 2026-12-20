@@ -279,13 +279,23 @@ function projectGallery(project) {
    : project.category==='Branding' && project.media.length>1 ? '(max-width:600px) calc((100vw - 50px)/2), 418px'
    : '(max-width:600px) calc(100vw - 40px), 850px';
   const figure = `<figure><a href="${src}" style="aspect-ratio:${image.width}/${image.height}" data-image-index="${index}" aria-haspopup="dialog" aria-label="View full image: ${escapeHTML(image.caption)}"><img ${imageSources(preview,image.small,image.previewWidth,sizes)} alt="${escapeHTML(image.alt)}" loading="lazy" decoding="async" ${size}><span class="image-expand" aria-hidden="true">${controlIcon('expand')}</span></a></figure>`;
-  (image.kind === 'website' ? screenshots : identity).push(figure);
+  if(image.kind==='website')screenshots.push(figure);
+  else identity.push({figure,ratio:image.width/image.height});
  });
 
  const pairedIdentity = project.category === 'Branding' && identity.length > 1;
+ // Give mixed-format boards equal height within each pair without cropping the artwork.
+ const rows=[];
+ for(let i=0;i<identity.length;i++){
+  const left=identity[i],right=identity[i+1];
+  if(pairedIdentity && project.matchRowHeights && right){
+   rows.push(`<div class="media-grid" style="grid-column:1/-1;grid-template-columns:${left.ratio}fr ${right.ratio}fr">${left.figure}${right.figure}</div>`);
+   i++;
+  }else rows.push(left.figure);
+ }
  return `<section class="media-section portfolio-media" aria-label="Project images">
   ${pairedIdentity ? '<h3>Visual identity</h3>' : ''}
-  <div class="media-grid${pairedIdentity ? ' identity-grid' : ''}">${identity.join('')}</div>
+  <div class="media-grid${pairedIdentity ? ' identity-grid' : ''}">${rows.join('')}</div>
   ${screenshots.length ? `<section class="project-screenshots" aria-labelledby="project-screenshots-title">
    <h3 id="project-screenshots-title">On the website</h3>
    <div class="project-screenshot-grid">${screenshots.join('')}</div>

@@ -45,7 +45,7 @@ Formal type, spacing, radius, and elevation scales are [NEEDS TEAM INPUT].
 | Browse Media | Separate **Individual projects** from **Channel collections**. Use `16:9` posters and the fullscreen player. Add a playlist when a project contains multiple videos. |
 | Contact Leo | Use **Drop me a line** to open the contact dialog. Show name, email, message, and the direct email fallback. |
 
-Pair identity boards in two columns and group website screenshots below. Use the paper image viewer for project images, with uncropped artwork, arrows and a thumbnail strip. Hide arrows, counter, and thumbnails for single-image projects. A data-table pattern is [NEEDS TEAM INPUT]. Keep Web as an editorial list.
+Pair identity boards in two columns and group website screenshots below. For presentations with mixed proportions, set `matchRowHeights` on the project so each pair shares a height and keeps its original aspect ratios. Use the paper image viewer for project images, with uncropped artwork, arrows and a thumbnail strip. Hide arrows, counter, and thumbnails for single-image projects. A data-table pattern is [NEEDS TEAM INPUT]. Keep Web as an editorial list.
 
 ## 6. Interaction states and behavior
 

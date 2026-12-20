@@ -321,23 +321,194 @@ const projects = [
   },
   {
     "id": "flowstone",
+    "matchRowHeights": true,
     "name": "Flowstone",
     "category": "Branding",
     "description": "Branding & Identity",
-    "tagline": "Brand identity and packaging for a hemp and CBD lifestyle brand.",
+    "tagline": "Brand identity and packaging for a modern apothecary and treatment studio.",
     "detail": "",
     "icon": "assets/branding/flowstone/01-preview.webp",
     "bg": "#eceae5",
     "media": [
       {
-        "src": "assets/branding/flowstone/01.webp",
-        "caption": "Flowstone",
-        "alt": "Flowstone — Branding & Identity",
+        "src": "assets/branding/flowstone/identity-01.webp",
+        "caption": "Flowstone logo",
+        "alt": "A cream spiral above the thin lowercase Flowstone wordmark on a dark blue background.",
         "width": 1920,
         "height": 1080,
-        "preview": "assets/branding/flowstone/01-preview.webp",
+        "preview": "assets/branding/flowstone/identity-01-preview.webp",
         "previewWidth": 800,
-        "small": "assets/branding/flowstone/01-small.webp"
+        "small": "assets/branding/flowstone/identity-01-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-02.webp",
+        "caption": "Branding presentation",
+        "alt": "Leo Lune × Flowstone. A modern apothecary and treatment studio drawing on traditional practices.",
+        "width": 1920,
+        "height": 1214,
+        "preview": "assets/branding/flowstone/identity-02-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-02-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-03.webp",
+        "caption": "Purpose, mission and vision",
+        "alt": "Three statements about daily care, therapeutic blends and combining ancient wisdom with contemporary treatments.",
+        "width": 1920,
+        "height": 1307,
+        "preview": "assets/branding/flowstone/identity-03-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-03-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-04.webp",
+        "caption": "Main colours",
+        "alt": "Four pebble-shaped swatches labelled Raisin Stone, White Sand, Grounded Grey and Spacial Cream.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/flowstone/identity-04-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-04-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-05.webp",
+        "caption": "Inspiration",
+        "alt": "“Let the beauty of what you love be what you do” set over a grey heart.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/flowstone/identity-05-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-05-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-06.webp",
+        "caption": "Supporting colours",
+        "alt": "Sage Green for Balance, Soft Thistle for Peace, Gracie Blue for Rest and Sunny Leo for Ease.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/flowstone/identity-06-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-06-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-07.webp",
+        "caption": "Typography",
+        "alt": "Helvetica Neue and Fixel Text shown in weights from thin to medium, with bold crossed out.",
+        "width": 1920,
+        "height": 1753,
+        "preview": "assets/branding/flowstone/identity-07-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-07-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-08.webp",
+        "caption": "Spiral mark",
+        "alt": "The cream spiral sits inside a dark, irregular stone shape.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/flowstone/identity-08-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-08-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-09.webp",
+        "caption": "Brand personality",
+        "alt": "“Ancient Wisdom, Modern Care” above four balanced stones, illustrating a wise, caring and intuitive personality.",
+        "width": 1920,
+        "height": 1608,
+        "preview": "assets/branding/flowstone/identity-09-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-09-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-10.webp",
+        "caption": "Graphic elements",
+        "alt": "Rounded organic shapes and curved page dividers in cream on dark blue.",
+        "width": 1920,
+        "height": 2238,
+        "preview": "assets/branding/flowstone/identity-10-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-10-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-11.webp",
+        "caption": "Textures",
+        "alt": "Dark and light samples of speckled stone and parchment textures.",
+        "width": 1920,
+        "height": 2065,
+        "preview": "assets/branding/flowstone/identity-11-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-11-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-12.webp",
+        "caption": "Audience",
+        "alt": "Four audiences for Flowstone’s blends and rituals. Wellness seekers, working professionals, holistic thinkers and curious explorers.",
+        "width": 1920,
+        "height": 2057,
+        "preview": "assets/branding/flowstone/identity-12-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-12-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-13.webp",
+        "caption": "Brand positioning",
+        "alt": "A statement about thoughtful self-care appears over a dark heart on slate grey.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/flowstone/identity-13-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-13-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-14.webp",
+        "caption": "Tone of voice",
+        "alt": "Clear, warm and reassuring language alongside examples of jargon, clinical language and sales pressure to avoid.",
+        "width": 1920,
+        "height": 1311,
+        "preview": "assets/branding/flowstone/identity-14-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-14-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-15.webp",
+        "caption": "Earth and Ritual moodboard",
+        "alt": "Six photographs of leaf shadows, a shell at the shoreline, bedding, ceramics, notebooks and a bicycle in soft light.",
+        "width": 1920,
+        "height": 2682,
+        "preview": "assets/branding/flowstone/identity-15-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-15-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-16.webp",
+        "caption": "Social media",
+        "alt": "Flowstone profile mockup with the spiral avatar and illustrated highlights for rituals, blends and tips.",
+        "width": 1920,
+        "height": 1273,
+        "preview": "assets/branding/flowstone/identity-16-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-16-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-17.webp",
+        "caption": "Landing page mockup",
+        "alt": "A website concept pairs “Modern Wellness, Rooted in Wisdom” with hands holding a dropper and bottle.",
+        "width": 1920,
+        "height": 1410,
+        "preview": "assets/branding/flowstone/identity-17-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-17-small.webp"
+      },
+      {
+        "src": "assets/branding/flowstone/identity-18.webp",
+        "caption": "Closing slide",
+        "alt": "“Thank you for your time” in cream on dark blue.",
+        "width": 1920,
+        "height": 1080,
+        "preview": "assets/branding/flowstone/identity-18-preview.webp",
+        "previewWidth": 800,
+        "small": "assets/branding/flowstone/identity-18-small.webp"
       }
     ],
     "url": null,
