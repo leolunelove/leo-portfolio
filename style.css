@@ -125,7 +125,7 @@ html:not(.keyboard-navigation) .layout-artwork .item:focus-visible:not(:hover) .
 .media-viewer .watch-meta{padding:20px 0;gap:16px}.media-viewer .watch-meta h3{font-size:clamp(18px,2vw,26px);color:#f0f0e9}.media-viewer .watch-meta a{color:#a6a79e}
 .media-viewer .video-queue{display:flex;overflow-x:auto;max-height:none;gap:12px;padding:0 0 12px;scroll-snap-type:x proximity}
 .media-viewer .video-queue button{flex:0 0 172px;display:flex;flex-direction:column;gap:8px;padding:6px;border:1px solid transparent;border-radius:10px;color:#a6a79e;background:transparent;text-align:left;scroll-snap-align:start}
-.media-viewer .video-queue button img{width:100%;object-fit:cover;border-radius:6px}.media-viewer .video-queue button span{font-size:12px;padding:0 2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.media-viewer .video-queue button img{width:100%;object-fit:cover;border-radius:6px}.media-viewer .video-queue button > span:last-child{font-size:12px;padding:0 2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .media-viewer .video-queue button[aria-pressed=true]{border-color:#ffffff45;background:#ffffff0b;color:#fff;box-shadow:inset 0 -2px #fff}
 @media(min-width:1000px) and (min-height:601px){
  .media-viewer .video-queue button[aria-pressed=true]{box-shadow:inset 2px 0 #fff}
@@ -202,7 +202,23 @@ footer a{text-underline-offset:4px;text-decoration-color:#c9c5bc;min-height:44px
  transition:transform var(--flow-enter) var(--flow-ease),filter var(--flow-enter) var(--flow-ease);
 }
 /* Leave centred logos and film titles clear on individual project posters. */
-.media-film-grid .poster-play{left:calc(100% - 38px);top:calc(100% - 38px)}
+.media-film-grid .poster-play{left:38px;top:calc(100% - 38px)}
+.runtime{font-variant-numeric:tabular-nums;white-space:nowrap}
+.runtime.poster-badge{background:#111e;font-weight:500;line-height:1.2}
+.media-film-grid .runtime{right:16px;bottom:16px}
+.queue-poster{display:block;position:relative;width:100%;flex:none}
+.queue-poster .runtime{right:4px;bottom:4px;border-radius:3px;padding:2px 4px;font-size:10px}
+.detail-actions:has(.project-animation){flex-wrap:wrap;gap:10px}
+.launch.project-animation{gap:8px;background:transparent;color:var(--ink);border:1px solid #d6d4ce;padding:10px 15px}
+.project-animation svg{width:16px;height:16px}
+.project-animation time{color:var(--muted);font-size:12px;font-weight:400}
+@media(hover:hover) and (pointer:fine){
+ .launch.project-animation:hover{background:#eeede9}
+}
+@media(max-width:390px){
+ .detail-actions:has(.project-animation){gap:8px}
+ .detail-actions:has(.project-animation) .launch{padding-inline:8px;gap:5px;font-size:12px}
+}
 .poster-play{
  transition:transform var(--flow-enter) var(--flow-ease),background-color var(--flow-fast) var(--flow-ease),border-color var(--flow-fast) var(--flow-ease),box-shadow var(--flow-enter) var(--flow-ease);
 }
@@ -302,7 +318,7 @@ img.asset-waiting{opacity:0}
  .media-viewer .video-queue::before{content:attr(data-queue-label);font:10px ui-monospace,monospace;color:#999b91;letter-spacing:.5px;padding:0 6px 12px}
  .media-viewer .video-queue button{display:grid;grid-template-columns:88px minmax(0,1fr);flex:0 0 auto;align-items:center;gap:10px;padding:7px;min-height:72px}
  .media-viewer .video-queue button img{width:88px;height:auto;border-radius:4px}
- .media-viewer .video-queue button span{padding:0;font-size:11px;line-height:1.5;-webkit-line-clamp:3}
+ .media-viewer .video-queue button > span:last-child{padding:0;font-size:11px;line-height:1.5;-webkit-line-clamp:3}
 }
 @media(max-height:600px){
  .media-viewer .media-screen,.media-viewer.has-queue .media-screen{width:min(100%,max(260px,calc((100dvh - 132px)*16/9)));margin:0 auto}

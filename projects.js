@@ -198,6 +198,7 @@ const projects = [
         "small": "assets/branding/brandbun/17-small.webp"
       }
     ],
+    "animationId": "film-9vWir4YbbJ8",
     "url": "https://brandbun.ink/",
     "role": "Brand identity, product design and development.",
     "iconSmall": "assets/branding/brandbun/11-small.webp",
@@ -1380,7 +1381,8 @@ const projects = [
     "videos": [
       {
         "title": "era. | logo reveal",
-        "youtubeId": "O7T1Rf-2kI8"
+        "youtubeId": "O7T1Rf-2kI8",
+        "duration": 13
       }
     ],
     "url": "https://www.youtube.com/watch?v=O7T1Rf-2kI8",
@@ -1399,7 +1401,8 @@ const projects = [
     "videos": [
       {
         "title": "brandbun | logo animation",
-        "youtubeId": "9vWir4YbbJ8"
+        "youtubeId": "9vWir4YbbJ8",
+        "duration": 8
       }
     ],
     "url": "https://www.youtube.com/watch?v=9vWir4YbbJ8",
@@ -1418,7 +1421,8 @@ const projects = [
     "videos": [
       {
         "title": "you. are. left.",
-        "youtubeId": "nu6ck5VoM3U"
+        "youtubeId": "nu6ck5VoM3U",
+        "duration": 52
       }
     ],
     "url": "https://www.youtube.com/watch?v=nu6ck5VoM3U",
@@ -1437,11 +1441,13 @@ const projects = [
     "videos": [
       {
         "title": "TWO EIGHTEEN | SHORT FILM",
-        "youtubeId": "nkNwwCuu94E"
+        "youtubeId": "nkNwwCuu94E",
+        "duration": 260
       },
       {
         "title": "TWO EIGHTEEN | TEASER",
-        "youtubeId": "fdxEiVy-p94"
+        "youtubeId": "fdxEiVy-p94",
+        "duration": 26
       }
     ],
     "url": "https://www.youtube.com/watch?v=nkNwwCuu94E",
@@ -1464,123 +1470,153 @@ const projects = [
     "videos": [
       {
         "title": "Paper Skies - Atmosphere ft Cluda",
-        "youtubeId": "QKdHFNuzSYk"
+        "youtubeId": "QKdHFNuzSYk",
+        "duration": 229
       },
       {
         "title": "Passion Pit - Sleepyhead (Two Friends Remix)",
-        "youtubeId": "8FjgwoaFiuM"
+        "youtubeId": "8FjgwoaFiuM",
+        "duration": 172
       },
       {
         "title": "Squalzz X Rickie Nolls - Different Now Ft Elle Vee",
-        "youtubeId": "v8oBV7hTLKw"
+        "youtubeId": "v8oBV7hTLKw",
+        "duration": 208
       },
       {
         "title": "Undertale - Megalovania (Oscar Santos Remix) 🎃",
-        "youtubeId": "sBo3a247_tE"
+        "youtubeId": "sBo3a247_tE",
+        "duration": 235
       },
       {
         "title": "Red Roses Realm - 1000 Scars 🌹",
-        "youtubeId": "wX0Wh0adqm4"
+        "youtubeId": "wX0Wh0adqm4",
+        "duration": 208
       },
       {
         "title": "Breathless - Hooked On You ♥",
-        "youtubeId": "J84q1YQBsRQ"
+        "youtubeId": "J84q1YQBsRQ",
+        "duration": 198
       },
       {
         "title": "Sawphonics & Neofall - Besnow",
-        "youtubeId": "TM0Ak_tKfO4"
+        "youtubeId": "TM0Ak_tKfO4",
+        "duration": 272
       },
       {
         "title": "Flume & Galantis - Runaway x You & Me (Herobust Mashup)",
-        "youtubeId": "-tL-fmsAo8I"
+        "youtubeId": "-tL-fmsAo8I",
+        "duration": 286
       },
       {
         "title": "Eloi El - Frozen 🧊",
-        "youtubeId": "DPm71gyOEws"
+        "youtubeId": "DPm71gyOEws",
+        "duration": 198
       },
       {
         "title": "BabyJake - Cigarettes on Patios",
-        "youtubeId": "zHSyEzXni9A"
+        "youtubeId": "zHSyEzXni9A",
+        "duration": 208
       },
       {
         "title": "Cash Cash - Kiss The Sky 💲",
-        "youtubeId": "vb2xO9H7goI"
+        "youtubeId": "vb2xO9H7goI",
+        "duration": 226
       },
       {
         "title": "Elephante - Diamond Days ❤",
-        "youtubeId": "jHtFxsjEjDM"
+        "youtubeId": "jHtFxsjEjDM",
+        "duration": 258
       },
       {
         "title": "Loona - Vamos A La Playa (Milk N Cooks Remix) [CLASSIC]",
-        "youtubeId": "kWzWv7TKxCc"
+        "youtubeId": "kWzWv7TKxCc",
+        "duration": 293
       },
       {
         "title": "Anki - Adrift",
-        "youtubeId": "4syQbmq-XzQ"
+        "youtubeId": "4syQbmq-XzQ",
+        "duration": 292
       },
       {
         "title": "Daniel Simmons X 6TH STREET - Back In Love",
-        "youtubeId": "lQNIaGcBILI"
+        "youtubeId": "lQNIaGcBILI",
+        "duration": 211
       },
       {
         "title": "Gattuso & Disco Killerz - Million Things (Squalzz Remix)",
-        "youtubeId": "h3815YrcLKY"
+        "youtubeId": "h3815YrcLKY",
+        "duration": 176
       },
       {
         "title": "Breathless - Bloom 🌸",
-        "youtubeId": "kOsstILHAbI"
+        "youtubeId": "kOsstILHAbI",
+        "duration": 181
       },
       {
         "title": "Spinner Sunny - Shankara",
-        "youtubeId": "ajcXXda8F1A"
+        "youtubeId": "ajcXXda8F1A",
+        "duration": 191
       },
       {
         "title": "Madeon - All My Friends (Redza Remix)",
-        "youtubeId": "ORvUO8Hk1MI"
+        "youtubeId": "ORvUO8Hk1MI",
+        "duration": 150
       },
       {
         "title": "Hoobs - Make It Easy (feat. Madeline Rosene)",
-        "youtubeId": "4_fjnAnotN0"
+        "youtubeId": "4_fjnAnotN0",
+        "duration": 281
       },
       {
         "title": "Good Gasoline - Heart in Tokyo",
-        "youtubeId": "d93OnaLQdIw"
+        "youtubeId": "d93OnaLQdIw",
+        "duration": 226
       },
       {
         "title": "Fackle - Call Me",
-        "youtubeId": "yYZo7f_YhFk"
+        "youtubeId": "yYZo7f_YhFk",
+        "duration": 226
       },
       {
         "title": "Codeko - All Night (Feat. Trevor Jackson)",
-        "youtubeId": "I8nMHDqqdQs"
+        "youtubeId": "I8nMHDqqdQs",
+        "duration": 183
       },
       {
         "title": "Said The Sky & Kwesi - All I Got (GhostDragon Remix)",
-        "youtubeId": "VLvxsDbF7PM"
+        "youtubeId": "VLvxsDbF7PM",
+        "duration": 313
       },
       {
         "title": "The Chainsmokers - This Feeling (Pilton Remix)",
-        "youtubeId": "D6aKVhqsfcY"
+        "youtubeId": "D6aKVhqsfcY",
+        "duration": 189
       },
       {
         "title": "The Chainsmokers - Somebody (Pilton remix)",
-        "youtubeId": "-hilAP0jBSY"
+        "youtubeId": "-hilAP0jBSY",
+        "duration": 189
       },
       {
         "title": "Neovaii - Chase Pop",
-        "youtubeId": "LG0HP6mP378"
+        "youtubeId": "LG0HP6mP378",
+        "duration": 211
       },
       {
         "title": "Prince Fox - Trust",
-        "youtubeId": "zh1ufxB2Yys"
+        "youtubeId": "zh1ufxB2Yys",
+        "duration": 204
       },
       {
         "title": "Lauv Ft. Julia Michaels - There's No Way (LZRD Remix)",
-        "youtubeId": "mmwfYpfynZk"
+        "youtubeId": "mmwfYpfynZk",
+        "duration": 237
       },
       {
         "title": "Ninski - Saint (ft. Malik Elijah)",
-        "youtubeId": "0lSeXPI8cB4"
+        "youtubeId": "0lSeXPI8cB4",
+        "duration": 196
       }
     ]
   },
@@ -1595,71 +1631,88 @@ const projects = [
     "videos": [
       {
         "title": "Life in Ghana 🇬🇭",
-        "youtubeId": "RO8JbEFOc1E"
+        "youtubeId": "RO8JbEFOc1E",
+        "duration": 2235
       },
       {
         "title": "Exploring & Boxing in Ghana 🇬🇭",
-        "youtubeId": "DGXAbUM5zk0"
+        "youtubeId": "DGXAbUM5zk0",
+        "duration": 1507
       },
       {
         "title": "Beach Days in Ghana 🇬🇭",
-        "youtubeId": "2yClrP_QaGA"
+        "youtubeId": "2yClrP_QaGA",
+        "duration": 1458
       },
       {
         "title": "🇬🇭 Ghana be a good one",
-        "youtubeId": "wbgNF-R2Zhk"
+        "youtubeId": "wbgNF-R2Zhk",
+        "duration": 831
       },
       {
         "title": "Please stop scrolling.",
-        "youtubeId": "AxC4dDxUh50"
+        "youtubeId": "AxC4dDxUh50",
+        "duration": 1249
       },
       {
         "title": "Surviving Fatal Fury London 🥊",
-        "youtubeId": "rbkMqH59ASU"
+        "youtubeId": "rbkMqH59ASU",
+        "duration": 406
       },
       {
         "title": "Fishing & Thai BBQ 🎣🔥🇹🇭 #thailand",
-        "youtubeId": "mcykWgYJpBg"
+        "youtubeId": "mcykWgYJpBg",
+        "duration": 1035
       },
       {
         "title": "48 Hours in a Thai Monastery 🏯🧘‍♂️",
-        "youtubeId": "sfmzVZxWJM4"
+        "youtubeId": "sfmzVZxWJM4",
+        "duration": 1587
       },
       {
         "title": "Chasing Waterfalls & Throwing Punches in Pai 🥊💦",
-        "youtubeId": "97YhVnpPvbU"
+        "youtubeId": "97YhVnpPvbU",
+        "duration": 508
       },
       {
         "title": "Pai to Chiang Mai! 🚨🇹🇭  THAILAND JOURNEY",
-        "youtubeId": "VpNULGYdZ6k"
+        "youtubeId": "VpNULGYdZ6k",
+        "duration": 721
       },
       {
         "title": "I got the NOROVIRUS in Thailand...",
-        "youtubeId": "jF4D6SkrZwE"
+        "youtubeId": "jF4D6SkrZwE",
+        "duration": 247
       },
       {
         "title": "Skate Friends in Thailand",
-        "youtubeId": "mWnm6WMx3x0"
+        "youtubeId": "mWnm6WMx3x0",
+        "duration": 219
       },
       {
         "title": "Muay Thai Thailand",
-        "youtubeId": "iNn8L9B5KVs"
+        "youtubeId": "iNn8L9B5KVs",
+        "duration": 180
       },
       {
         "title": "(THAILAND) Spending £1 in 7-Eleven",
-        "youtubeId": "7ubv3T7SHUE"
+        "youtubeId": "7ubv3T7SHUE",
+        "duration": 376
       },
       {
         "title": "First week in Thailand",
-        "youtubeId": "WzipKMuY-v4"
+        "youtubeId": "WzipKMuY-v4",
+        "duration": 496
       },
       {
         "title": "Friday Morning (Day 4) in Thailand!",
-        "youtubeId": "w9855x8PYwQ"
+        "youtubeId": "w9855x8PYwQ",
+        "duration": 117
       },
       {
         "title": "They're Making a Documentary on Me.",
-        "youtubeId": "PXhcSmqZLXY"
+        "youtubeId": "PXhcSmqZLXY",
+        "duration": 1156
       }
     ],
     "url": "https://www.youtube.com/@mikeyrollHD",
@@ -1682,123 +1735,153 @@ const projects = [
     "videos": [
       {
         "title": "Lofiverse - Back To 🌧️",
-        "youtubeId": "r-JbG1-aWtw"
+        "youtubeId": "r-JbG1-aWtw",
+        "duration": 158
       },
       {
         "title": "Mugensoul - Clouds in My 30s 🌧️",
-        "youtubeId": "Ryqbwx2au1E"
+        "youtubeId": "Ryqbwx2au1E",
+        "duration": 127
       },
       {
         "title": "Kendrick Lamar - N95 (Lee Rawne Remix) (Lo-Fi) 🌧️",
-        "youtubeId": "ZDjButTqBQc"
+        "youtubeId": "ZDjButTqBQc",
+        "duration": 171
       },
       {
         "title": "Sharmz - Invincible (but it's lofi hip-hop) 🌧️",
-        "youtubeId": "0XhmoIgD7Yw"
+        "youtubeId": "0XhmoIgD7Yw",
+        "duration": 129
       },
       {
         "title": "60Rats - neglectful (Vocaloid Lo-Fi) 🌧️",
-        "youtubeId": "bMy5hEo1mW4"
+        "youtubeId": "bMy5hEo1mW4",
+        "duration": 139
       },
       {
         "title": "BUZZCUT - Pixel Jazz 🌧️",
-        "youtubeId": "FLPeKnWRyFw"
+        "youtubeId": "FLPeKnWRyFw",
+        "duration": 251
       },
       {
         "title": "NoViCe - w e e k e n d. 🌧️",
-        "youtubeId": "zrVFNur6_NI"
+        "youtubeId": "zrVFNur6_NI",
+        "duration": 123
       },
       {
         "title": "Cry At The Disco - Aegean Sea 🌧️",
-        "youtubeId": "l7wWwepjmJs"
+        "youtubeId": "l7wWwepjmJs",
+        "duration": 215
       },
       {
         "title": "Brody Wyatt - My Home 🌧️",
-        "youtubeId": "USD4prYoxJI"
+        "youtubeId": "USD4prYoxJI",
+        "duration": 105
       },
       {
         "title": "Scanwave - Space Cowboy 🌧️",
-        "youtubeId": "ZNB7jJdW6zg"
+        "youtubeId": "ZNB7jJdW6zg",
+        "duration": 136
       },
       {
         "title": "AtomicMan - A3RO 🌧️",
-        "youtubeId": "OxRz93CUtyo"
+        "youtubeId": "OxRz93CUtyo",
+        "duration": 272
       },
       {
         "title": "Kyoto Lo-Fi - Lipstick 🌧️",
-        "youtubeId": "ldiCFsAW0tQ"
+        "youtubeId": "ldiCFsAW0tQ",
+        "duration": 290
       },
       {
         "title": "Shipwreck Paradise - lofi anime v2",
-        "youtubeId": "L1L-vWnF73g"
+        "youtubeId": "L1L-vWnF73g",
+        "duration": 125
       },
       {
         "title": "RIVEN - Rainy Warmth Lo-Fi",
-        "youtubeId": "hUM1OgkO-k4"
+        "youtubeId": "hUM1OgkO-k4",
+        "duration": 473
       },
       {
         "title": "JiveRufus - Anthem",
-        "youtubeId": "m7wI3iOFn_E"
+        "youtubeId": "m7wI3iOFn_E",
+        "duration": 147
       },
       {
         "title": "YersiPes - Lo-Fi Girl Under Rain",
-        "youtubeId": "8Vr94G_HLFo"
+        "youtubeId": "8Vr94G_HLFo",
+        "duration": 350
       },
       {
         "title": "$innaday - LightSpeedLofi",
-        "youtubeId": "dB6R8g1X_zw"
+        "youtubeId": "dB6R8g1X_zw",
+        "duration": 256
       },
       {
         "title": "Brody Wyatt - Ocarina Lofi",
-        "youtubeId": "uJeJhlcXWNw"
+        "youtubeId": "uJeJhlcXWNw",
+        "duration": 86
       },
       {
         "title": "trek star - haunted",
-        "youtubeId": "wKu0hzV4VVM"
+        "youtubeId": "wKu0hzV4VVM",
+        "duration": 144
       },
       {
         "title": "VirtueXII - Don't share my secrets",
-        "youtubeId": "9ftmQARvqo8"
+        "youtubeId": "9ftmQARvqo8",
+        "duration": 173
       },
       {
         "title": "Silken - Goodbye Kiss",
-        "youtubeId": "UlInx33wRyQ"
+        "youtubeId": "UlInx33wRyQ",
+        "duration": 115
       },
       {
         "title": "Scanwave - Heart Like Hero",
-        "youtubeId": "-AQXl2erQc0"
+        "youtubeId": "-AQXl2erQc0",
+        "duration": 146
       },
       {
         "title": "Captain Jack - Sal & Amanda",
-        "youtubeId": "1lhtjsqPBlI"
+        "youtubeId": "1lhtjsqPBlI",
+        "duration": 296
       },
       {
         "title": "Dreadboii - Don't Know (Anymore)",
-        "youtubeId": "KWxQMRKgFNc"
+        "youtubeId": "KWxQMRKgFNc",
+        "duration": 154
       },
       {
         "title": "BombTropica - Life",
-        "youtubeId": "QYWu0zC008A"
+        "youtubeId": "QYWu0zC008A",
+        "duration": 98
       },
       {
         "title": "ap7nas - Goodbye",
-        "youtubeId": "56jr9zWtXtE"
+        "youtubeId": "56jr9zWtXtE",
+        "duration": 182
       },
       {
         "title": "3x - Quiet hell (Prod. 3X)",
-        "youtubeId": "CqlHMTRYYTQ"
+        "youtubeId": "CqlHMTRYYTQ",
+        "duration": 187
       },
       {
         "title": "DJ Cones - Stillness Speaks",
-        "youtubeId": "kZ22SaSV_Oo"
+        "youtubeId": "kZ22SaSV_Oo",
+        "duration": 130
       },
       {
         "title": "Silken - We Work",
-        "youtubeId": "WVTmFQPDjXQ"
+        "youtubeId": "WVTmFQPDjXQ",
+        "duration": 154
       },
       {
         "title": "Titteebounce - Babydoll",
-        "youtubeId": "_8MfKYt2aKA"
+        "youtubeId": "_8MfKYt2aKA",
+        "duration": 220
       }
     ]
   },
@@ -1817,35 +1900,43 @@ const projects = [
     "videos": [
       {
         "title": "The Bat Whispers (1930) | Full Movie | American pre-Code mystery film directed by Roland West",
-        "youtubeId": "IYFmneATcLA"
+        "youtubeId": "IYFmneATcLA",
+        "duration": 5116
       },
       {
         "title": "House on Haunted Hill (1959) | Full Movie | William Castle’s Cult Classic Starring Vincent Price",
-        "youtubeId": "s4MociUzsWM"
+        "youtubeId": "s4MociUzsWM",
+        "duration": 4442
       },
       {
         "title": "Carnival of Souls (1962) | Full Movie | Herk Harvey’s Cult Classic Horror Film",
-        "youtubeId": "c4hiYCM5Pr8"
+        "youtubeId": "c4hiYCM5Pr8",
+        "duration": 4948
       },
       {
         "title": "Night of the Living Dead (1968) | Full Movie | George A. Romero’s Classic Horror Film",
-        "youtubeId": "eURgwfLb7Qs"
+        "youtubeId": "eURgwfLb7Qs",
+        "duration": 5756
       },
       {
         "title": "The Man From Beyond (1922) | Silent Fantasy Drama Starring Harry Houdini | Full Movie",
-        "youtubeId": "ZmzaYV8vw84"
+        "youtubeId": "ZmzaYV8vw84",
+        "duration": 3645
       },
       {
         "title": "Salomé (1922) | Full Movie with Musical Score | Silent Experimental Fantasy | Starring Alla Nazimova",
-        "youtubeId": "zx7fBNCb_rs"
+        "youtubeId": "zx7fBNCb_rs",
+        "duration": 4411
       },
       {
         "title": "Now You’re Talking (1927) | Silent Animated Telephone Instructional Short",
-        "youtubeId": "1piB8x77bPo"
+        "youtubeId": "1piB8x77bPo",
+        "duration": 535
       },
       {
         "title": "The General (1926) – Buster Keaton Silent Film (HD with Musical Score)",
-        "youtubeId": "Elg5nP8HxaU"
+        "youtubeId": "Elg5nP8HxaU",
+        "duration": 4724
       }
     ]
   },
@@ -1860,7 +1951,8 @@ const projects = [
     "videos": [
       {
         "title": "Just Punch Harder",
-        "youtubeId": "cR0mrdPaqfg"
+        "youtubeId": "cR0mrdPaqfg",
+        "duration": 229
       }
     ],
     "url": "https://www.youtube.com/watch?v=cR0mrdPaqfg",
@@ -1879,19 +1971,23 @@ const projects = [
     "videos": [
       {
         "title": "TWO EIGHTEEN | Short film",
-        "youtubeId": "nkNwwCuu94E"
+        "youtubeId": "nkNwwCuu94E",
+        "duration": 260
       },
       {
         "title": "TWO EIGHTEEN | Official Teaser",
-        "youtubeId": "fdxEiVy-p94"
+        "youtubeId": "fdxEiVy-p94",
+        "duration": 26
       },
       {
         "title": "Johan Wickholm Talks “A Conversation Between Friends” | MKCTV exclusive",
-        "youtubeId": "IqYOxdueVFo"
+        "youtubeId": "IqYOxdueVFo",
+        "duration": 749
       },
       {
         "title": "A Conversation Between Friends (2026) | Official Short Film",
-        "youtubeId": "rJcOox3ayHU"
+        "youtubeId": "rJcOox3ayHU",
+        "duration": 836
       }
     ],
     "url": "https://www.youtube.com/@Monkey4MediaTV/videos",

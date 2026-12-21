@@ -235,7 +235,17 @@ function webLibrary(items){
   return `<button class="item web-row" data-project="${p.id}" aria-haspopup="dialog">${summary}<span class="web-arrow" aria-hidden="true">${controlIcon('next')}</span></button>`;
  }).join('');
 }
-function mediaLibrary(items){const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}"><span class="media-poster"><img class="asset-waiting" data-src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:''}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid media-film-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
+function runtime(video, badge=false){
+ const seconds=video.duration;
+ if(!seconds)return '';
+ const hours=Math.floor(seconds/3600),minutes=Math.floor(seconds/60)%60;
+ const pad=n=>String(n).padStart(2,'0');
+ const label=(hours?hours+':'+pad(minutes):minutes)+':'+pad(seconds%60);
+ return `<time class="runtime${badge?' poster-badge':''}" datetime="PT${seconds}S">${label}</time>`;
+}
+
+function mediaLibrary(items){
+ const card=p=>`<button class="media-project-card" data-channel="${p.id}" aria-haspopup="dialog" aria-label="Watch ${escapeHTML(p.name)}${p.mediaType==='film'&&p.videos[0].duration?', '+p.videos[0].duration+' seconds':''}"><span class="media-poster"><img class="asset-waiting" data-src="https://i.ytimg.com/vi/${p.videos[0].youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">${controlIcon('play')}</span>${p.mediaType==='channel'?`<span class="poster-badge">${p.videos.length} videos</span>`:runtime(p.videos[0],true)}</span><span class="media-card-title">${escapeHTML(p.name)}</span><span class="media-card-type">${escapeHTML(p.description)}</span></button>`;const films=items.filter(p=>p.mediaType==='film'),series=items.filter(p=>p.mediaType==='channel');return `${films.length?`<section class="media-project-section"><div class="media-section-label"><h3>Individual projects</h3><span>${films.length}</span></div><div class="media-project-grid media-film-grid">${films.map(card).join('')}</div></section>`:''}${series.length?`<section class="media-project-section"><div class="media-section-label"><h3>Channel collections</h3><span>${series.length}</span></div><div class="media-project-grid">${series.map(card).join('')}</div></section>`:''}`}
 function selectMedia(id,videoIndex=0){
  const p=byId.get(id),video=p?.videos?.[videoIndex];
  if(!video||closingDialogs.has(mediaDialog))return;
@@ -245,9 +255,9 @@ function selectMedia(id,videoIndex=0){
  const screen=mediaDialog.querySelector('#media-screen'),context=mediaDialog.querySelector('#media-context');
  mediaDialog.classList.toggle('has-queue',p.videos.length>1);
  mountVideo(screen,video);
- const meta=`<div class="watch-meta"><div><span>${escapeHTML(p.name)}</span><h3>${escapeHTML(video.title)}</h3></div><a href="https://www.youtube.com/watch?v=${video.youtubeId}" target="_blank" rel="noopener noreferrer">View on YouTube ↗</a></div>`;
+ const meta=`<div class="watch-meta"><div><span>${escapeHTML(p.name)}${video.duration?' · '+runtime(video):''}</span><h3>${escapeHTML(video.title)}</h3></div><a href="https://www.youtube.com/watch?v=${video.youtubeId}" target="_blank" rel="noopener noreferrer">View on YouTube ↗</a></div>`;
  if(changing){context.querySelector('.watch-meta').outerHTML=meta;}
- else context.innerHTML=meta+(p.videos.length>1?`<div class="video-queue" data-queue-label="${p.mediaType==='channel'?'From the channel':'In this project'} · ${p.videos.length}" aria-label="Videos in ${escapeHTML(p.name)}">${p.videos.map((v,i)=>`<button data-video="${i}" data-owner="${p.id}" aria-pressed="${i===videoIndex}"><img data-src="https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span>${escapeHTML(v.title)}</span></button>`).join('')}</div>`:'');
+ else context.innerHTML=meta+(p.videos.length>1?`<div class="video-queue" data-queue-label="${p.mediaType==='channel'?'From the channel':'In this project'} · ${p.videos.length}" aria-label="Videos in ${escapeHTML(p.name)}">${p.videos.map((v,i)=>`<button data-video="${i}" data-owner="${p.id}" aria-pressed="${i===videoIndex}"><span class="queue-poster"><img data-src="https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">${runtime(v,true)}</span><span>${escapeHTML(v.title)}</span></button>`).join('')}</div>`:'');
  context.querySelectorAll('[data-video]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.video)===videoIndex)));
  if(!changing)observeImages(queueImages,context);
  if(!mediaDialog.open){if(location.hash!==`#${id}`)pushProject(id);presentDialog(mediaDialog);mediaDialog.scrollTop=0;flowIn(mediaDialog);mediaDialog.querySelector('.media-view-close').focus({preventScroll:true})}
@@ -304,6 +314,7 @@ function projectGallery(project) {
 }
 
 function details(p,cover) {
+ const animation=byId.get(p.animationId)?.videos?.[0];
  return `<div class="detail-content">
   <div class="detail-nav"><a class="detail-brand" href="./">${controlIcon('previous')} Back to ${p.category}</a><button class="detail-close" aria-label="Close project details">Close</button></div>
   <div class="detail-heading">
@@ -311,7 +322,10 @@ function details(p,cover) {
    <h2 id="project-title">${escapeHTML(p.name)}</h2>
    <p class="tagline">${escapeHTML(p.tagline)}</p>
    ${p.detail ? `<p class="project-overview">${escapeHTML(p.detail)}</p>` : ''}
-   ${p.url ? `<div class="detail-actions"><a class="launch" href="${p.url}" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>` : ''}
+   ${p.url || animation ? `<div class="detail-actions">
+    ${p.url ? `<a class="launch" href="${p.url}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}
+    ${animation ? `<button class="launch project-animation" type="button" aria-haspopup="dialog">${controlIcon('play')}Logo animation ${runtime(animation)}</button>` : ''}
+   </div>` : ''}
   </div>
   ${p.media.length ? projectGallery(p) : ''}
   ${p.category === 'Web' && p.url ? `<section class="preview-section">
@@ -340,7 +354,7 @@ async function openProject(p,element,writeHistory=true){if(busy||dialog.open)ret
  if(pendingProjectClose!==null){const updateHistory=pendingProjectClose;pendingProjectClose=null;await closeProject(updateHistory);return}surface.querySelector('.detail-close').focus({preventScroll:true})}
 async function closeProject(updateHistory=true){if(!dialog.open)return;if(busy){if(!projectClosing)pendingProjectClose=updateHistory;return}const closeRevision=navigationRevision;busy=true;projectClosing=true;try{if(source?.isConnected)await morph(source,false)}finally{detailImages.disconnect();closePreview();dialog.close();surface.replaceChildren();document.body.classList.remove('project-open');if(source?.isConnected)source.focus({preventScroll:true});source=null;active=null;busy=false;projectClosing=false}if(updateHistory&&closeRevision===navigationRevision)returnToCollection()}
 collection.addEventListener('click',e=>{if(e.target.closest('#clear-search')){document.querySelector('#search').value='';render();document.querySelector('#search').focus();return}const b=e.target.closest('[data-project]');if(b){const p=byId.get(b.dataset.project);if(p.category==='Artwork'){openImage(0,b,p)}else openProject(p,b)}});document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b&&b.dataset.filter!==selectedCategory){document.querySelector('#search').value='';render(b.dataset.filter)}});
-dialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});surface.addEventListener('click',e=>{if(e.target.closest('.detail-close'))closeProject();if(e.target.closest('.detail-brand')){e.preventDefault();closeProject()}const b=e.target.closest('.load-preview');if(b&&active?.url)togglePreview()});
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});surface.addEventListener('click',e=>{if(e.target.closest('.project-animation'))selectMedia(active.animationId);if(e.target.closest('.detail-close'))closeProject();if(e.target.closest('.detail-brand')){e.preventDefault();closeProject()}const b=e.target.closest('.load-preview');if(b&&active?.url)togglePreview()});
 searchInput.addEventListener('input',()=>render());
 searchClear.addEventListener('click',()=>{searchInput.value='';render();searchInput.focus({preventScroll:true})});
 searchInput.addEventListener('keydown',event=>{if(event.key==='Escape'&&searchInput.value){event.preventDefault();searchInput.value='';render()}});
@@ -361,6 +375,11 @@ window.addEventListener('popstate',async()=>{
  const currentId=imageViewer.open?(imageProject?.category==='Artwork'?imageProject.media[imageIndex]?.projectId:active?.id):mediaDialog.open?mediaDialog.dataset.owner:dialog.open?active?.id:null;
  const closing=projectClosing||[dialog,imageViewer,mediaDialog].some(node=>closingDialogs.has(node));
  if(p?.id===currentId&&!closing)return;
+ // Back and Forward between a brand and its film keep the original project in place.
+ if(dialog.open && active?.animationId && !projectClosing){
+  if(p===active && mediaDialog.open){closeMedia(false);return}
+  if(p?.id===active.animationId && !mediaDialog.open){selectMedia(p.id);return}
+ }
  await Promise.all([
   waitForDialogClose(imageViewer,()=>closeImage(false)),
   waitForDialogClose(mediaDialog,()=>closeMedia(false)),
@@ -652,7 +671,12 @@ const queueImages=previewObserver(null,'150px 150px');
 const mediaDialog=document.createElement('dialog');mediaDialog.className='media-viewer';mediaDialog.setAttribute('aria-label','Video player');mediaDialog.innerHTML=`<div class="media-view-bar"><span>LEO LUNE / MEDIA</span><button class="media-view-close" aria-label="Close video player">Close ${controlIcon('close')}</button></div><div id="media-screen" class="media-screen"></div><div id="media-context"></div>`;document.body.append(mediaDialog);function closeMedia(updateHistory=true){const closeRevision=navigationRevision;const frame=mediaDialog.querySelector('iframe');if(frame)frame.style.pointerEvents='none';flowClose(mediaDialog,()=>{queueImages.disconnect();
  mediaDialog.querySelector('#media-screen').replaceChildren();
  mediaDialog.querySelector('#media-context').replaceChildren();
- const owner=mediaDialog.dataset.owner;document.querySelector(`[data-channel="${owner}"]`)?.focus({preventScroll:true});if(updateHistory&&closeRevision===navigationRevision&&location.hash===`#${owner}`)returnToCollection()})}mediaDialog.querySelector('.media-view-close').addEventListener('click',closeMedia);mediaDialog.addEventListener('cancel',e=>{e.preventDefault();closeMedia()});mediaDialog.addEventListener('click',e=>{const v=e.target.closest('button[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video));if(e.target===mediaDialog){const r=mediaDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia()}});
+ const owner=mediaDialog.dataset.owner;
+ const trigger=dialog.open && active?.animationId===owner
+  ? surface.querySelector('.project-animation')
+  : document.querySelector(`[data-channel="${owner}"]`);
+ trigger?.focus({preventScroll:true});
+ if(updateHistory&&closeRevision===navigationRevision&&location.hash===`#${owner}`)returnToCollection()})}mediaDialog.querySelector('.media-view-close').addEventListener('click',closeMedia);mediaDialog.addEventListener('cancel',e=>{e.preventDefault();closeMedia()});mediaDialog.addEventListener('click',e=>{const v=e.target.closest('button[data-video]');if(v)selectMedia(v.dataset.owner,Number(v.dataset.video));if(e.target===mediaDialog){const r=mediaDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia()}});
 
 // Restore shared project links after all viewers are ready.
 const initial=byId.get(location.hash.slice(1));
