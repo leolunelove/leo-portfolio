@@ -201,6 +201,8 @@ footer a{text-underline-offset:4px;text-decoration-color:#c9c5bc;min-height:44px
 .layout-branding .thumb img,.layout-artwork .thumb img,.media-poster>img{
  transition:transform var(--flow-enter) var(--flow-ease),filter var(--flow-enter) var(--flow-ease);
 }
+/* Leave centred logos and film titles clear on individual project posters. */
+.media-film-grid .poster-play{left:calc(100% - 38px);top:calc(100% - 38px)}
 .poster-play{
  transition:transform var(--flow-enter) var(--flow-ease),background-color var(--flow-fast) var(--flow-ease),border-color var(--flow-fast) var(--flow-ease),box-shadow var(--flow-enter) var(--flow-ease);
 }

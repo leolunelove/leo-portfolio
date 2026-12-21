@@ -1370,6 +1370,63 @@ const projects = [
   artwork("the-last-photograph","The Last Photograph",1080,1350,"A figure holds a camera in deep shadow beside elongated white lettering."),
   artwork("bleach","Bleach",1080,1350,"A yellow and navy portrait is layered with repeated type and binary digits."),
   {
+    "id": "film-O7T1Rf-2kI8",
+    "name": "era.",
+    "category": "Media",
+    "description": "Logo reveal",
+    "tagline": "era. | logo reveal",
+    "detail": "",
+    "mediaType": "film",
+    "videos": [
+      {
+        "title": "era. | logo reveal",
+        "youtubeId": "O7T1Rf-2kI8"
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=O7T1Rf-2kI8",
+    "media": [],
+    "bg": "#e8e7e2",
+    "symbol": "▷"
+  },
+  {
+    "id": "film-9vWir4YbbJ8",
+    "name": "brandbun",
+    "category": "Media",
+    "description": "Logo animation",
+    "tagline": "brandbun | logo animation",
+    "detail": "",
+    "mediaType": "film",
+    "videos": [
+      {
+        "title": "brandbun | logo animation",
+        "youtubeId": "9vWir4YbbJ8"
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=9vWir4YbbJ8",
+    "media": [],
+    "bg": "#e8e7e2",
+    "symbol": "▷"
+  },
+  {
+    "id": "film-nu6ck5VoM3U",
+    "name": "you. are. left.",
+    "category": "Media",
+    "description": "Experimental video",
+    "tagline": "you are left",
+    "detail": "",
+    "mediaType": "film",
+    "videos": [
+      {
+        "title": "you. are. left.",
+        "youtubeId": "nu6ck5VoM3U"
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=nu6ck5VoM3U",
+    "media": [],
+    "bg": "#e8e7e2",
+    "symbol": "▷"
+  },
+  {
     "id": "film-fdxEiVy-p94",
     "name": "TWO EIGHTEEN",
     "category": "Media",
