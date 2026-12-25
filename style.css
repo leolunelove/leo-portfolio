@@ -161,24 +161,8 @@ body:has(.media-viewer[open]){overflow:hidden}
 body:has(.image-viewer[open]){overflow:hidden}.viewer-prev:disabled,.viewer-next:disabled{opacity:.15;pointer-events:none}
 .media-viewer{width:100%;overscroll-behavior:contain}.media-viewer .watch-meta>div{min-width:0}.media-viewer .watch-meta h3{overflow-wrap:anywhere}.media-card-title{font-weight:500}.media-project-card{color:var(--ink)}
 .contact-fields input,.contact-fields textarea{scroll-margin:24px}#contact-form input,#contact-form textarea{font-size:16px}.contact-top button{min-width:44px;min-height:44px}.contact-direct{padding:8px 0}
-/* Keep the update log on the same line as the collection count. */
-.list-bottom{display:grid;align-items:start;grid-template-columns:auto 1fr;font-size:var(--meta-size);color:var(--muted);padding:10px 0 0}
-#count{grid-area:1/1;display:flex;align-items:center;min-height:44px}
-#updates{grid-area:1/1/2/-1;justify-self:end;max-width:100%;width:fit-content;min-width:0;scroll-margin-bottom:min(100px,20vh)}
-#updates summary{display:flex;width:max-content;margin-left:auto;min-height:44px;align-items:center;gap:9px;cursor:pointer;list-style:none;transition:color var(--flow-fast) var(--flow-ease)}
-#updates summary::-webkit-details-marker{display:none}
-#updates summary::after{content:'';width:10px;height:10px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
-#updates[open] summary::after{background-size:100% 1px,1px 0}
-#updates[open] summary,#updates summary:is(:hover,:focus-visible){color:var(--ink)}
-#updates ol{list-style:none;padding:6px 0 14px;margin:0;display:grid;gap:12px}
-#updates li{display:grid;grid-template-columns:11ch minmax(0,1fr);gap:20px;align-items:baseline;line-height:1.55}
-#updates time{font-variant-numeric:tabular-nums;white-space:nowrap}
-#updates li span{font-size:13px;color:var(--ink);text-wrap:pretty;overflow-wrap:anywhere}
-@media(max-width:600px){
- #updates{width:100%}
- #updates li{grid-template-columns:1fr;gap:2px}
- #updates ol{gap:16px}
-}
+.list-bottom{font-size:var(--meta-size);color:var(--muted);padding:10px 0 0}
+#count{display:flex;align-items:center;min-height:44px}
 footer a{text-underline-offset:4px;text-decoration-color:#c9c5bc;min-height:44px;display:inline-flex;align-items:center}footer>span{display:flex;align-items:center}
 @media(max-width:600px){.shell{padding-left:20px;padding-right:20px}.list-heading{padding-bottom:18px}.list-heading h2{font-size:30px}.layout-branding{gap:24px 12px}.layout-branding .item-name{font-size:15px}nav button{min-height:44px;padding:9px 10px}.detail-content{padding-left:20px;padding-right:20px}.detail-heading{padding-top:28px}.detail-footer{flex-wrap:wrap}.media-viewer .watch-meta{flex-direction:column;gap:4px;padding:16px 0 10px}.media-viewer .watch-meta a{font-size:12px;min-height:44px;display:flex;align-items:center}.media-viewer .video-queue{padding-bottom:18px}.web-domain{color:var(--muted)}}
 
@@ -498,9 +482,7 @@ html.keyboard-navigation #search-clear:focus{outline-offset:-5px}
 .contact-field #contact-status{margin-top:6px;color:var(--ink)}
 /* Film covers and contact dialog. */
 
-.media-film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){
- .media-film-grid{grid-template-columns:minmax(0,1fr)}
  #contact-dialog{scrollbar-gutter:auto}
 }
 .media-viewer .watch-meta a{font-size:12px;min-height:44px;display:inline-flex;align-items:center}

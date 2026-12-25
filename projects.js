@@ -1371,6 +1371,66 @@ const projects = [
   artwork("the-last-photograph","The Last Photograph",1080,1350,"A figure holds a camera in deep shadow beside elongated white lettering."),
   artwork("bleach","Bleach",1080,1350,"A yellow and navy portrait is layered with repeated type and binary digits."),
   {
+    "id": "film-6M4x3Sq4g-w",
+    "name": "Doctor Doom",
+    "category": "Media",
+    "description": "Hell Answers To Me",
+    "tagline": "Doctor Doom | Hell Answers To Me | Avengers: Doomsday [4K]",
+    "detail": "",
+    "mediaType": "film",
+    "videos": [
+      {
+        "title": "Doctor Doom | Hell Answers To Me | Avengers: Doomsday [4K]",
+        "youtubeId": "6M4x3Sq4g-w",
+        "duration": 50
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=6M4x3Sq4g-w",
+    "media": [],
+    "bg": "#e8e7e2",
+    "symbol": "▷"
+  },
+  {
+    "id": "film-ZseW1AJuUBE",
+    "name": "Clint Eastwood",
+    "category": "Media",
+    "description": "Tribute",
+    "tagline": "Clint Eastwood (1930 - 2026) 🕊️",
+    "detail": "",
+    "mediaType": "film",
+    "videos": [
+      {
+        "title": "Clint Eastwood (1930 - 2026) 🕊️",
+        "youtubeId": "ZseW1AJuUBE",
+        "duration": 37
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=ZseW1AJuUBE",
+    "media": [],
+    "bg": "#e8e7e2",
+    "symbol": "▷"
+  },
+  {
+    "id": "film-qGpBQkOEbh8",
+    "name": "Have you heard of Gibraltar?",
+    "category": "Media",
+    "description": "Short film",
+    "tagline": "Have you heard of Gibraltar?",
+    "detail": "",
+    "mediaType": "film",
+    "videos": [
+      {
+        "title": "Have you heard of Gibraltar?",
+        "youtubeId": "qGpBQkOEbh8",
+        "duration": 60
+      }
+    ],
+    "url": "https://www.youtube.com/watch?v=qGpBQkOEbh8",
+    "media": [],
+    "bg": "#e8e7e2",
+    "symbol": "▷"
+  },
+  {
     "id": "film-O7T1Rf-2kI8",
     "name": "era.",
     "category": "Media",
